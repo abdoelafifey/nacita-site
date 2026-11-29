@@ -625,5 +625,7 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 [dir=rtl] .tl-count{align-self:flex-start}
 [dir=rtl] .q-year{direction:ltr}
 @media (min-width:821px){
-  .p-tab,[dir=rtl] .p-tab{left:0;right:0;inset-inline-start:0;margin-inline:auto;width:max-content;transform:rotate(180deg)}
+  .p-tab,[dir=rtl] .p-tab{left:50%;right:auto;inset-inline-start:auto;margin:0;width:auto;transform:translateX(-50%) rotate(180deg)}
 }
+[dir=rtl] .ev-in{direction:rtl;text-align:right}
+[dir=rtl] .yr{direction:rtl;text-align:right}
