@@ -629,3 +629,4 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 }
 [dir=rtl] .ev-in{direction:rtl;text-align:right}
 [dir=rtl] .yr{direction:rtl;text-align:right}
+[dir=rtl] .num{text-align:right}
