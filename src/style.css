@@ -614,3 +614,16 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 .pin.hp i{left:-8px;top:-8px;width:16px;height:16px;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.14)}
 .pin.hp.hot i{background:var(--green);box-shadow:0 0 0 6px rgba(0,170,79,.3)}
 .net-glow{opacity:.7}
+
+/* v5: RTL + map fixes */
+[dir=rtl] .p-tab{direction:ltr}
+[dir=rtl] .bars b{transform-origin:right}
+[dir=rtl] .fld input{text-align:right}
+[dir=rtl] .fld input::placeholder{text-align:right}
+.buy-in{min-width:0;width:100%}
+.buy .lead{max-width:100%}
+[dir=rtl] .tl-count{align-self:flex-start}
+[dir=rtl] .q-year{direction:ltr}
+@media (min-width:821px){
+  .p-tab,[dir=rtl] .p-tab{left:0;right:0;inset-inline-start:0;margin-inline:auto;width:max-content;transform:rotate(180deg)}
+}

@@ -258,7 +258,7 @@ function buildMap() {
   const hubXY = HUBS.map((c) => proj(c.lon, c.lat));
   const cairo = hubXY[0];
   const dots: { x: number; y: number; d: number; n: boolean; h: number }[] = [];
-  const step = 0.085;
+  const step = 0.11;
   for (let lat = 21.95; lat <= 31.7; lat += step) for (let lon = 24.7; lon <= 36.9; lon += step) {
     const [x, y] = proj(lon, lat);
     if (!inEG(x, y)) continue;
@@ -277,15 +277,37 @@ function buildMap() {
     ctx.setTransform(cv.width / 1000, 0, 0, cv.height / 900, 0, 0);
     ctx.clearRect(0, 0, 1000, 900);
     const front = st.p * (maxD + 90);
+    const R = 330;
+    const path = new Path2D();
+    for (const poly of EGP) { poly.forEach(([x, y], i) => (i ? path.lineTo(x, y) : path.moveTo(x, y))); path.closePath(); }
+    // land fill + coverage glow, clipped to the country shape
+    ctx.save(); ctx.clip(path);
+    const lf = ctx.createLinearGradient(0, 0, 0, 900); lf.addColorStop(0, 'rgba(255,255,255,0.07)'); lf.addColorStop(1, 'rgba(255,255,255,0.02)');
+    ctx.fillStyle = lf; ctx.fillRect(0, 0, 1000, 900);
+    if (st.ga > 0) {
+      const g = ctx.createRadialGradient(st.gx, st.gy, 0, st.gx, st.gy, R);
+      g.addColorStop(0, `rgba(0,190,90,${0.5 * st.ga})`); g.addColorStop(0.5, `rgba(0,170,79,${0.16 * st.ga})`); g.addColorStop(1, 'rgba(0,170,79,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 900);
+    }
+    ctx.restore();
+    // outline
+    ctx.save(); ctx.globalAlpha = Math.min(1, st.p * 2);
+    ctx.shadowColor = 'rgba(0,200,100,.55)'; ctx.shadowBlur = 14; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.4; ctx.lineJoin = 'round'; ctx.stroke(path);
+    ctx.restore();
+    // coverage ring
+    if (st.ga > 0) {
+      ctx.save(); ctx.clip(path); ctx.strokeStyle = `rgba(255,255,255,${0.28 * st.ga})`; ctx.lineWidth = 1.2; ctx.setLineDash([2, 8]);
+      ctx.beginPath(); ctx.arc(st.gx, st.gy, R * 0.62, 0, 6.283); ctx.stroke(); ctx.restore();
+    }
     for (const d of dots) {
       if (d.d > front) continue;
       const near = Math.max(0, 1 - Math.abs(d.d - front) / 70);
-      const a1 = (d.h === st.cur ? 1 : 0) * st.t + (d.h === st.prev ? 1 : 0) * (1 - st.t);
-      let r = 1.7 + a1 * 0.5, col = `rgba(${Math.round(255 - a1 * 255)},${Math.round(255 - a1 * 85)},${Math.round(255 - a1 * 176)},${0.16 + a1 * 0.62 + (d.n ? 0.14 : 0)})`;
-      if (near > 0.05 && st.p < 1) { r += near * 2; col = `rgba(0,220,105,${0.4 + near * 0.6})`; }
+      const k = Math.max(0, 1 - Math.hypot(d.x - st.gx, d.y - st.gy) / R), a1 = k * k * (3 - 2 * k);
+      let r = 1.05 + a1 * 0.8, col = `rgba(255,255,255,${0.07 + a1 * 0.5 + (d.n ? 0.18 : 0)})`;
+      if (near > 0.05 && st.p < 1) { r += near * 1.6; col = `rgba(0,220,105,${0.4 + near * 0.6})`; }
       if (mouse.on) {
         const md = Math.hypot(d.x - mouse.x, d.y - mouse.y);
-        if (md < 60) { const k = 1 - md / 60; r += k * 2.2; col = `rgba(255,255,255,${0.35 + k * 0.6})`; }
+        if (md < 60) { const kk = 1 - md / 60; r += kk * 2; col = `rgba(255,255,255,${0.35 + kk * 0.6})`; }
       }
       ctx.fillStyle = col; ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, 6.283); ctx.fill();
     }
@@ -331,7 +353,7 @@ function buildMap() {
     hubPins.forEach((p, k) => p.classList.toggle('hot', k === i));
     cityPins.forEach((p, k) => p.classList.toggle('hot', CITIES[k].h === i));
     st.prev = st.cur; st.cur = i; st.t = 0;
-    if (reduce) { st.t = 1; req(); } else gsap.to(st, { t: 1, duration: 0.8, ease: 'power2.out', onUpdate: req });
+    if (reduce) { st.gx = hubXY[i][0]; st.gy = hubXY[i][1]; req(); } else gsap.to(st, { gx: hubXY[i][0], gy: hubXY[i][1], duration: 1.1, ease: 'power3.inOut', onUpdate: req });
   };
   hubBtns.forEach((b, i) => { b.addEventListener('click', () => setHub(i, true)); b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) setHub(i, true); }); });
   hubPins.forEach((p, i) => p.addEventListener('click', () => setHub(i, true)));
