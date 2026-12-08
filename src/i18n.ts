@@ -55,7 +55,7 @@ export const ar: Record<string, string> = {
   'fm.ok': 'وصل طلبك.', 'fm.okp': 'سيتصل بك مكتب الأعمال خلال يوم عمل واحد.', 'fm.again': 'إرسال طلب آخر',
   'by.h': 'إطارات تُركَّب اليوم، في فرع أو عند بابك.',
   'by.p': 'اعثر على إطاراتك بحسب السيارة أو المقاس، ثم اختر الفرع أو الورشة المتنقلة.', 'by.call': 'اتصل 19725',
-  'ft.p': 'إطارات وبطاريات وزيوت وخدمة سيارات منذ 1944. تُركَّب في فروعنا أو أينما كنت.',
+  'ft.p': 'إطارات وبطاريات وزيوت وخدمة سيارات منذ 2010. تُركَّب في فروعنا أو أينما كنت.',
   'ft.call': 'اتصل 19725', 'ft.shop': 'تسوّق', 'ft.care': 'العناية بالسيارة', 'ft.offers': 'العروض',
   'ft.serv': 'الخدمات', 'ft.all': 'كل الخدمات', 'ft.insp': 'فحص السيارة', 'ft.book': 'احجز خدمة',
   'ft.biz': 'الأعمال', 'ft.fleet': 'عرض سعر للأسطول',
@@ -65,15 +65,7 @@ export const ar: Record<string, string> = {
   'ft.pay': 'بطاقة · تقسيط بنكي · تطبيقات التقسيط'
 };
 
-export const branches = {
-  cairo: [
-    ['Zayed', 'زايد'], ['Smart Village', 'سمارت فيليدج'], ['El Mohandseen', 'المهندسين'], ['Maadi', 'المعادي'],
-    ['Shubra', 'شبرا'], ['Sheraton', 'شيراتون'], ['Abo Bakr', 'أبو بكر'], ['El Faroukeya', 'الفاروقية'],
-    ['Katameya', 'القطامية'], ['Obour', 'العبور'], ['Al Rehab', 'الرحاب'], ['El Tagamoaa', 'التجمع'],
-    ['Madinaty', 'مدينتي'], ['Heliopolis', 'مصر الجديدة']
-  ],
-  alex: [['Smouha', 'سموحة'], ['San Stefano', 'سان ستيفانو']]
-};
+export { branches } from './branches';
 
 export const pickAr = {
   title: (b: string) => `الفرع المختار: ${b}`,

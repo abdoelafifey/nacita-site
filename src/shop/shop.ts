@@ -1,4 +1,5 @@
 import './shop.css';
+import { branches } from '../branches';
 
 const ar: Record<string, string> = {
   // promo + header
@@ -35,7 +36,7 @@ const ar: Record<string, string> = {
   // services
   'sv.h': 'خدمات بأسعار واضحة من الأول.', 'sv.all': 'كل الخدمات', 'sv.from': 'من', 'sv.book': 'احجز', 'sv.req': 'عند الطلب', 'pk1': 'فحص مجاني للعربية مع كل خدمة', 'pk2': 'تعبئة فريون التكييف من 500 جنيه',
   // branches
-  'bn.h': '15 فرع في القاهرة والجيزة والإسكندرية.', 'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختار فرعك', 'bn.t': 'اختار الفرع اللي هتركّب فيه', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع', 'bn.go': 'اختار الفرع',
+  'bn.h': '16 فرع في القاهرة والجيزة والإسكندرية.', 'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختار فرعك', 'bn.t': 'اختار الفرع اللي هتركّب فيه', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع', 'bn.go': 'اختار الفرع',
   // business
   'bz.eye': 'للشركات', 'bz.h': 'عندك أسطول<br>أو ورشة؟', 'bz.p': 'أسعار للشركات وتوريد بالجملة، مباشرة من ناسيتا. اختار اللي يناسبك.', 'bz.inc': 'يشمل',
   'bz.f.chip': 'للأساطيل', 'bz.f.h': 'للأساطيل', 'bz.f.p': 'عربيات شركات أو توصيل أو رايد هيلنج. عرض سعر واحد لكل عربياتك، والتركيب في المكان المناسب لك.', 'bz.f1': 'أسعار شركات على الإطارات والبطاريات والزيوت', 'bz.f2': 'التركيب في الفرع أو مع الورشة المتنقلة', 'bz.f3': 'فاتورة شهرية لشركتك', 'bz.f.cta': 'اطلب عرض سعر للأسطول', 'bz.f.or': 'أو اتصل على 19725',
@@ -43,7 +44,7 @@ const ar: Record<string, string> = {
   // brands
   'bd.h': 'الماركات اللي بنركّبها.', 'bd.cp': 'شريك كاسترول الرسمي',
   // footer
-  'ft.p': 'إطارات وبطاريات وزيوت وصيانة للعربيات من 2009. بنركّب في فروعنا أو مكانك.', 'ft.call': 'اتصل على 19725', 'ft.shop': 'المتجر', 'ft.insp': 'فحص العربية', 'ft.biz': 'للشركات', 'ft.fleet': 'عرض سعر للأسطول', 'ft.cw': 'كاسترول جملة', 'ft.co': 'الشركة',
+  'ft.p': 'إطارات وبطاريات وزيوت وصيانة للعربيات من 2010. بنركّب في فروعنا أو مكانك.', 'ft.call': 'اتصل على 19725', 'ft.shop': 'المتجر', 'ft.insp': 'فحص العربية', 'ft.biz': 'للشركات', 'ft.fleet': 'عرض سعر للأسطول', 'ft.cw': 'كاسترول جملة', 'ft.co': 'الشركة',
   'ft.about': 'عن ناسيتا', 'ft.brands': 'الماركات اللي بنبيعها', 'ft.tips': 'نصائح وأخبار', 'ft.sn': 'أخبار سايلون', 'ft.faq': 'الأسئلة الشائعة', 'ft.contact': 'تواصل معنا',
   'ft.copy': '© 2026 ناسيتا أوتو كير', 'ft.tax': 'رقم التسجيل الضريبي', 'ft.ship': 'الشحن', 'ft.ret': 'الاسترجاع', 'ft.terms': 'الشروط', 'ft.priv': 'الخصوصية', 'ft.pay': 'كارت · تقسيط بنكي · تطبيقات التقسيط',
   'tr.t': 'إطارات متحدّدة للمقارنة', 'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
@@ -71,6 +72,7 @@ function setLang(next: Lang) {
   $$('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === next));
   try { localStorage.setItem('nacita-lang', next); } catch { /* ignore */ }
   updateTray(); syncFind();
+  dispatchEvent(new Event('langchange'));
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
 
@@ -159,6 +161,27 @@ $('#trayClear')!.addEventListener('click', () => { $$<HTMLInputElement>('.cmp in
 // ---- reveal on scroll ----
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 $$('.sec-t,.bs-h,.pc,.step,.tile,.sc,.perk,.door,.how,.tph,.tcopy>div:first-child,.br-copy>*,.br-map,.biz-h,.br-h,.mw-card,.inst').forEach((el, i) => { el.classList.add('rv'); (el as HTMLElement).style.setProperty('--d', `${(i % 4) * 0.07}s`); io.observe(el); });
+
+// ---- branch picker (shared with the Group page through localStorage) ----
+const flat = [...branches.cairo.map(([e, a]) => ({ e, a, g: 1 })), ...branches.alex.map(([e, a]) => ({ e, a, g: 2 }))];
+let sel: number | null = null;
+try { const v = localStorage.getItem('nacita-branch'); if (v !== null && flat[+v]) sel = +v; } catch { /* ignore */ }
+const bdlg = $('#bdlg') as HTMLElement;
+const bname = () => (sel === null ? '' : lang === 'ar' ? flat[sel].a : flat[sel].e);
+function paintBranch() {
+  ['#bd1', '#bd2'].forEach((q, gi) => { const box = $(q)!; box.innerHTML = ''; flat.forEach((b, i) => { if (b.g !== gi + 1) return; const c = document.createElement('button'); c.type = 'button'; c.className = 'chip' + (sel === i ? ' on' : ''); c.textContent = lang === 'ar' ? b.a : b.e; c.addEventListener('click', () => { sel = i; try { localStorage.setItem('nacita-branch', String(i)); } catch { /* ignore */ } paintBranch(); closeB(); }); box.appendChild(c); }); });
+  const f = $('#fitBranch')!, bt = $('#bTitle')!;
+  if (sel === null) { f.setAttribute('data-i18n', 'f.branch'); bt.setAttribute('data-i18n', 'bn.t'); f.innerHTML = lang === 'ar' ? ar['f.branch'] : en.get(f) ?? 'Choose branch'; bt.innerHTML = lang === 'ar' ? ar['bn.t'] : en.get(bt) ?? 'Pick the branch you fit at'; }
+  else { f.removeAttribute('data-i18n'); bt.removeAttribute('data-i18n'); f.textContent = bname(); bt.textContent = lang === 'ar' ? `الفرع المختار: ${bname()}` : `Selected branch: ${bname()}`; }
+}
+function openB() { bdlg.hidden = false; document.body.style.overflow = 'hidden'; }
+function closeB() { bdlg.hidden = true; document.body.style.overflow = ''; }
+$$('[data-pick-branch]').forEach((b) => b.addEventListener('click', openB));
+$('#fitt [data-fit=branch]')!.addEventListener('click', openB);
+$$('[data-close]', bdlg).forEach((b) => b.addEventListener('click', closeB));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bdlg.hidden) closeB(); });
+window.addEventListener('langchange', paintBranch);
+paintBranch();
 
 // ---- boot ----
 let saved: string | null = null;

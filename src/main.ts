@@ -21,6 +21,7 @@ Object.assign(en, { 'ct.cairo': 'Cairo', 'ct.alex': 'Alexandria', 'ct.assiut': '
 const dict = { en, ar };
 let lang: Lang = 'en';
 let selected: number | null = null; // index in flat branch list
+try { const v = localStorage.getItem('nacita-branch'); if (v !== null && +v >= 0 && +v < 16) selected = +v; } catch { /* ignore */ }
 
 function splitWords(el: HTMLElement) {
   const words = el.textContent!.trim().split(/\s+/);
@@ -44,7 +45,7 @@ function buildBranches() {
       btn.className = 'bc' + (selected === i ? ' on' : '');
       btn.textContent = lang === 'ar' ? b.a : b.e;
       btn.setAttribute('aria-pressed', String(selected === i));
-      btn.addEventListener('click', () => { selected = i; buildBranches(); renderPick(); });
+      btn.addEventListener('click', () => { selected = i; try { localStorage.setItem('nacita-branch', String(i)); } catch { /* ignore */ } buildBranches(); renderPick(); });
       box.appendChild(btn);
     });
   });
@@ -446,7 +447,7 @@ function preloader(done: () => void) {
 let saved: string | null = null;
 try { saved = localStorage.getItem('nacita-lang'); } catch (e) { /* ignore */ }
 buildMap();
-buildBranches();
+buildBranches(); renderPick();
 splitWords($('#heroH'));
 if (saved === 'ar') applyLang('ar', false);
 accordion(); form(); intent(); extras(); reviews(); chrome(); counters(); scrollFx(); setupTimeline();
