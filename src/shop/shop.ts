@@ -1,43 +1,54 @@
+import './shop.css';
+
 const ar: Record<string, string> = {
-  'u.track': 'تتبّع طلبك', 'u.biz': 'للشركات', 'u.deliv': 'خصم 25% على كل الإطارات، يتطبّق عند الدفع', 'u.wa': 'واتساب',
-  's.ph': 'ابحث بمقاس الإطار أو اسم العربية أو المنتج', 's.phm': 'ابحث بالمقاس أو العربية',
-  't.branch': 'الفرع', 't.branchv': 'المعادي', 't.mycar': 'عربيتي', 't.mycarv': 'أضف عربيتك',
-  'n.tires': 'الإطارات', 'n.parts': 'البطاريات والزيوت', 'n.svc': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض',
-  'n.grp': 'مجموعة ناسيتا', 'n.book': 'احجز خدمة',
-  'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شوف العروض',
-  'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع', 'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات',
-  'm.bycar': 'دوّر بالعربية', 'm.bysize': 'دوّر بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'إزاي أقرا المقاس؟',
-  'm.promo2': 'طاقة وحماية', 'm.promop2': 'بطاريات Hugel وDurana وYuasa، وزيوت Castrol وMobil.',
-  'm.batt': 'البطاريات', 'm.oil': 'زيوت المحرك', 'm.care': 'سوائل أخرى', 'm.allb': 'كل البطاريات', 'm.allo': 'كل الزيوت', 'm.c4': 'سائل تبريد',
-  'm.promo3': 'تركيب مظبوط', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة',
-  'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
-  's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط زوايا', 's5': 'نفخ نيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص العربية',
-  'h.eye': 'إطارات · بطاريات · زيوت · خدمة', 'h.h1': 'إطارات جديدة، نركّبها لك أينما كنت.',
-  'h.p': 'اشترِ أونلاين، وركّب في أي فرع من فروع ناسيتا أوتوكير أو عند بابك مع الورشة المتنقلة.',
+  // promo + header
+  'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شوف الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
+  's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'عربيتي', 't.mycarv': 'أضف عربيتك',
+  'n.grp': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.svc2': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.mw2': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
+  'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شوف العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
+  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'دوّر بالعربية', 'm.bysize': 'دوّر بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'إزاي أقرا المقاس؟',
+  'm.promo3': 'تركيب مظبوط', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة', 'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
+  's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط الزوايا', 's4': 'إصلاح الإطارات', 's5': 'نفخ بالنيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص العربية',
+  // hero
+  'h.eye': 'إطارات · بطاريات · زيوت · خدمة', 'h.h1': 'إطارات جديدة،<br>نركّبها لك أينما كنت.', 'h.p': 'اشترِ أونلاين، وركّب في أي فرع من فروع ناسيتا أو في بيتك مع الورشة المتنقلة.',
   'c.tires': 'الإطارات', 'c.bat': 'البطاريات', 'c.oil': 'الزيوت', 'c.svc': 'الخدمات', 'c.bycar': 'بالعربية', 'c.bysize': 'بالمقاس',
-  'f.make': 'الماركة', 'f.model': 'الموديل', 'f.year': 'السنة', 'f.fit': 'مكان التركيب', 'f.fit1': 'فرع المعادي', 'f.fit2': 'الورشة المتنقلة، عندي',
-  'f.fit3': 'من غير تركيب', 'f.width': 'العرض', 'f.ratio': 'النسبة', 'f.rim': 'القطر', 'f.service': 'الخدمة', 'f.where': 'فين',
-  'c.find': 'دوّر على إطارات', 'c.findb': 'دوّر على بطاريات', 'c.findo': 'دوّر على زيوت', 'c.pop': 'مقاسات شائعة', 'c.read': 'مش عارف مقاسك؟',
-  'd1.t': 'خصم على كل الإطارات', 'd1.p': 'بيتطبّق تلقائيًا في السلة وعند الدفع.', 'd2.t': 'اشترِ 3 وخد الرابع مجانًا', 'd2.p': 'ضيف 4 إطارات متطابقة للسلة والخصم بيتطبّق لوحده.',
-  'd3.t': 'تركيب مجاني في فروع مختارة', 'd3.p': 'اشترِ أونلاين، واختار الفرع، ونحن نركّب.',
-  'cat.h': 'عربيتك محتاجة إيه؟', 'cat.all': 'تسوّق كل المنتجات', 'cat.t': '11 ماركة، من Nexen لحد Michelin', 'cat.b': 'Hugel وDurana وYuasa', 'cat.oil': 'زيوت المحرك', 'cat.o': 'Castrol وMobil', 'cat.s': 'تركيب وترصيص وضبط زوايا وخدمة بطاريات وفحص',
-  'bs.h': 'الأكثر طلبًا', 'bs.all': 'الكل', 'bs.note': 'الأسعار شاملة الضريبة، والمخزون المعروض مباشر من متجر ناسيتا.',
-  'sg.eye': 'دليل المقاس', 'sg.h': 'مش عارف مقاسك؟ اقراه من الإطار نفسه.', 'sg.p': 'مكتوب على جنب الإطار. اضغط على كل جزء وشوف معناه.', 'sg.cta': 'دوّر بالمقاس', 'sg.cta2': 'دوّر بالعربية',
-  'sg.0t': 'العرض · 205 مم', 'sg.0p': 'عرض الإطار من جنب لجنب.', 'sg.1t': 'نسبة الارتفاع · 55', 'sg.1p': 'ارتفاع جنب الإطار كنسبة من العرض.',
-  'sg.2t': 'قطر الجنط · 16 بوصة', 'sg.2p': 'مقاس الجنط اللي الإطار بيركب عليه. حرف R معناه راديال.', 'sg.3t': 'الحمولة والسرعة · 91V', 'sg.3p': 'الرقم 91 هو مؤشر الحمولة، والحرف V أقصى سرعة، 240 كم/س.',
-  'ft.h': 'بنركّب في الفرع، أو عند بابك.', 'mw.h': 'إحنا بنجيلك.', 'mw.p': 'إطارات وبطاريات وفحص سريع، في بيتك أو مكتبك.', 'mw.cta': 'اطلب زيارة', 'mw.ph': '01X XXXX XXXX', 'mw.n': 'هنكلمك نأكد الميعاد والمكان.',
-  'b.pick': 'اختار فرع التركيب', 'b.maadi': 'المعادي', 'b.maadia': 'محطة موبيل، شارع 9، قدّام مترو المعادي',
-  'b.shoubra': 'شبرا', 'b.shoubraa': '158 شارع جسر البحر، جنب ميدان الخلفاوي',
-  'b.z1': 'زايد 1، بيفرلي هيلز', 'b.z1a': 'محطة توتال، قدّام بوابة بيفرلي هيلز، 6 أكتوبر',
-  'b.z2': 'زايد 2، دهشور', 'b.z2a': 'محطة شل أوت، طريق دهشور الرابط، مقابل مدخل زايد 3',
-  'b.mer': 'المرغني', 'b.mera': 'محطة مصر للبترول، شارع المرغني، قدّام بوابة 8 لنادي هليوبوليس', 'b.all': 'كل الفروع',
-  'bd.h': 'تسوّق حسب الماركة',
-  'tr.t': 'إطارات للمقارنة', 'tr.clear': 'مسح', 'tr.go': 'قارن',
-  'ft.p': 'إطارات وبطاريات وزيوت وصيانة، في الفرع أو عندك.', 'ft.shop': 'تسوّق', 'ft.about': 'عن ناسيتا', 'ft.brands': 'علاماتنا', 'ft.faq': 'الأسئلة الشائعة',
-  'ft.help': 'المساعدة', 'ft.contact': 'تواصل معنا', 'ft.ship': 'الشحن', 'ft.ret': 'الاسترجاع', 'ft.terms': 'الشروط', 'ft.priv': 'الخصوصية',
-  'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
-  'p.off': 'خصم 25%', 'p.left': 'متبقي {n}', 'p.add': 'أضف', 'p.cmp': 'قارن', 'p.added': 'اتضاف للسلة', 'p.w1': 'ضمان سنة', 'p.w18': 'ضمان 18 شهر', 'p.syn': 'تخليقي بالكامل', 'p.diesel': 'ديزل',
+  'f.make': 'الماركة', 'f.model': 'الموديل', 'f.year': 'السنة', 'f.width': 'العرض', 'f.ratio': 'النسبة', 'f.rim': 'القطر', 'f.fitat': 'مكان التركيب', 'f.branch': 'اختار الفرع', 'f.home': 'في البيت',
+  'c.find': 'دوّر على إطارات', 'c.save': 'احفظ العربية في «عربيتي»', 'c.savep': 'هنعرض لك الإطارات والبطاريات المناسبة ليها بس.', 'c.read': 'إزاي أقرا مقاس الإطار؟', 'c.pop': 'مقاسات شائعة:',
+  // mobile workshop
+  'mw.engine': 'المحرك', 'mw.oil': 'تغيير الزيت', 'mw.wash': 'غسيل العربية', 'mw.h': 'إحنا<br>بنجيلك.', 'mw.p': 'إطارات وبطاريات وزيوت وفحص للمحرك وغسيل، في بيتك أو مكتبك. من غير ما تروح فرع.',
+  'mw.fee': 'رسوم الزيارة من — جنيه', 'mw.req': 'اطلب زيارة', 'mw.call': 'أو اتصل على 19725', 'mw.live': 'مباشر · العربيات خارجة دلوقتي', 'mw.stuck': 'عربيتك وقفت؟ كاوتش مفشوش أو بطارية فاضية؟',
+  'mw.eta': 'أقرب عربية النهارده', 'mw.time': 'النهارده · 4:30 م', 'mw.book': 'احجز أونلاين', 'mw.wa': 'ابعتلنا موقعك على واتساب', 'mw.c': 'اتصل على 19725',
+  'st1.t': 'اطلب زيارة', 'st1.p': 'أونلاين في دقيقة، أو على واتساب، أو اتصل على 19725.', 'st2.t': 'بنأكد معاك الميعاد', 'st2.p': 'فريقنا بيتصل بيك عشان نحدد الوقت والمكان.',
+  'st3.t': 'بنوصلك لحد عندك', 'st3.p': 'التركيب في بيتك أو مكتبك. من غير ما تروح فرع.', 'st4.t': 'بتشتري إطارات أونلاين؟', 'st4.p': 'اختار «في البيت» من البحث فوق. هنجيب لك الإطارات ونركّبها مكانك.',
+  // categories
+  'cat.h': 'عربيتك<br>محتاجة إيه؟', 'cat.p': 'كل اللي تحتاجه للطريق، بيتفحص ويتركّب على إيد فنيينا.', 'cat.most': 'الأكثر شراءً', 'cat.pop': 'شائع',
+  'ty1': 'ملاكي', 'ty2': 'SUV و4×4', 'ty3': 'نقل خفيف', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك', 'ty6': 'نقل وأتوبيس', 'cat.shopall': 'تسوّق كل الإطارات',
+  'cat.oil': 'الزيوت والسوائل', 'cat.care': 'العناية بالعربية', 'cat.carep': 'إكسسوارات · تنظيف',
+  // best sellers
+  'bs.h': 'الأكثر مبيعًا', 'bs.all': 'الكل', 'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'p.cmp': 'قارن', 'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا',
+  'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف',
+  'in.t': 'قسّط مع',
+  // trust
+  'rv.n': 'من أكتر من 3,000 تقييم على جوجل', 'rv.q': '«شكر خاص لمحمود الفني، اللي أنقذني من شراء عربية فيها عيوب كتير مستخبية.»', 'rv.by': 'أدهم إبراهيم · تقييم على خرائط جوجل', 'rv.all': 'اقرأ كل التقييمات على جوجل',
+  'wy.eye': 'ليه ناسيتا', 'wy.h': 'اشترِ أونلاين،<br>وركّب صح.', 'hw.eye': 'إزاي بيشتغل',
+  'hw1.t': 'اختار إطارك', 'hw1.p': 'دوّر بالمقاس أو بالعربية. مش متأكد؟ اتصل على 19725.', 'hw2.t': 'اطلب أونلاين', 'hw2.p': 'بالكارت أو بالتقسيط. بتشوف السعر كامل قبل ما تدفع.', 'hw3.t': 'ركّبه', 'hw3.p': 'في الفرع، أو في بيتك مع الورشة المتنقلة. الفحص مجاني.',
+  // services
+  'sv.h': 'خدمات بأسعار واضحة من الأول.', 'sv.all': 'كل الخدمات', 'sv.from': 'من', 'sv.book': 'احجز', 'sv.req': 'عند الطلب', 'pk1': 'فحص مجاني للعربية مع كل خدمة', 'pk2': 'تعبئة فريون التكييف من 500 جنيه',
+  // branches
+  'bn.h': '15 فرع في القاهرة والجيزة والإسكندرية.', 'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختار فرعك', 'bn.t': 'اختار الفرع اللي هتركّب فيه', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع', 'bn.go': 'اختار الفرع',
+  // business
+  'bz.eye': 'للشركات', 'bz.h': 'عندك أسطول<br>أو ورشة؟', 'bz.p': 'أسعار للشركات وتوريد بالجملة، مباشرة من ناسيتا. اختار اللي يناسبك.', 'bz.inc': 'يشمل',
+  'bz.f.chip': 'للأساطيل', 'bz.f.h': 'للأساطيل', 'bz.f.p': 'عربيات شركات أو توصيل أو رايد هيلنج. عرض سعر واحد لكل عربياتك، والتركيب في المكان المناسب لك.', 'bz.f1': 'أسعار شركات على الإطارات والبطاريات والزيوت', 'bz.f2': 'التركيب في الفرع أو مع الورشة المتنقلة', 'bz.f3': 'فاتورة شهرية لشركتك', 'bz.f.cta': 'اطلب عرض سعر للأسطول', 'bz.f.or': 'أو اتصل على 19725',
+  'bz.w.chip': 'للورش', 'bz.w.h': 'للورش', 'bz.w.p': 'جراجات ومراكز صيانة محتاجة زيوت وقطع غيار بالجملة بأسعار التجار.', 'bz.w1': 'زيوت كاسترول بأسعار الجملة', 'bz.w2': 'عبوات كبيرة: 4 لتر و5 لتر', 'bz.w3': 'توصيل لحد ورشتك', 'bz.w.cta': 'اطلب أسعار الجملة', 'bz.w.or': 'شوف تشكيلة كاسترول',
+  // brands
+  'bd.h': 'الماركات اللي بنركّبها.', 'bd.cp': 'شريك كاسترول الرسمي',
+  // footer
+  'ft.p': 'إطارات وبطاريات وزيوت وصيانة للعربيات من 2009. بنركّب في فروعنا أو مكانك.', 'ft.call': 'اتصل على 19725', 'ft.shop': 'المتجر', 'ft.insp': 'فحص العربية', 'ft.biz': 'للشركات', 'ft.fleet': 'عرض سعر للأسطول', 'ft.cw': 'كاسترول جملة', 'ft.co': 'الشركة',
+  'ft.about': 'عن ناسيتا', 'ft.brands': 'الماركات اللي بنبيعها', 'ft.tips': 'نصائح وأخبار', 'ft.sn': 'أخبار سايلون', 'ft.faq': 'الأسئلة الشائعة', 'ft.contact': 'تواصل معنا',
+  'ft.copy': '© 2026 ناسيتا أوتو كير', 'ft.tax': 'رقم التسجيل الضريبي', 'ft.ship': 'الشحن', 'ft.ret': 'الاسترجاع', 'ft.terms': 'الشروط', 'ft.priv': 'الخصوصية', 'ft.pay': 'كارت · تقسيط بنكي · تطبيقات التقسيط',
+  'tr.t': 'إطارات متحدّدة للمقارنة', 'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
 };
+const t = { added: { en: 'Added to cart', ar: 'اتضاف للسلة' } };
 
 type Lang = 'en' | 'ar';
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
@@ -54,22 +65,14 @@ function setLang(next: Lang) {
   lang = next;
   document.documentElement.lang = next;
   document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
-  document.title = next === 'ar' ? 'متجر ناسيتا أوتوكير — إطارات وبطاريات وزيوت وصيانة' : 'NACITA AutoCare Shop — tires, batteries, oil and service';
+  document.title = next === 'ar' ? 'متجر ناسيتا أوتو كير — إطارات وبطاريات وزيوت وصيانة' : 'NACITA AutoCare Shop — tires, batteries, oil and service';
   $$('[data-i18n]').forEach((e) => { const k = e.getAttribute('data-i18n')!; e.innerHTML = next === 'ar' && ar[k] ? ar[k] : en.get(e)!; });
   $$('[data-i18n-ph]').forEach((e) => { const k = e.getAttribute('data-i18n-ph')!; (e as HTMLInputElement).placeholder = next === 'ar' && ar[k] ? ar[k] : enPh.get(e)!; });
   $$('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === next));
   try { localStorage.setItem('nacita-lang', next); } catch { /* ignore */ }
-  document.dispatchEvent(new Event('langchange'));
+  updateTray(); syncFind();
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
-let saved: string | null = null;
-try { saved = localStorage.getItem('nacita-lang'); } catch { /* ignore */ }
-if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar');
-
-// header: utility bar collapses on scroll
-const hd = $('#hd')!;
-const onScroll = () => hd.classList.toggle('min', scrollY > 80);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // mega menus: hover (desktop) + click/keyboard
 const items = $$('#nav > li[data-mega]');
@@ -83,6 +86,7 @@ items.forEach((li) => {
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); closeDrawer(); } });
 document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
+$$('.mega a').forEach((a) => a.addEventListener('click', closeAll));
 
 // mobile drawer
 const drawer = $('#drawer')!;
@@ -92,78 +96,67 @@ $('#dclose')!.addEventListener('click', closeDrawer);
 $('#dbd')!.addEventListener('click', closeDrawer);
 $$('#drawer a').forEach((a) => a.addEventListener('click', closeDrawer));
 
-// hero console: category tabs + by car / by size
-$$('.tabs [data-tab]').forEach((b) => b.addEventListener('click', () => {
-  $$('.tabs [data-tab]').forEach((x) => x.classList.toggle('on', x === b));
-  $$('.pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === b.dataset.tab));
-}));
-$$('.modes [data-mode]').forEach((b) => b.addEventListener('click', () => {
-  $$('.modes [data-mode]').forEach((x) => x.classList.toggle('on', x === b));
-  $$('[data-mode-pane]').forEach((p) => ((p as HTMLElement).hidden = p.dataset.modePane !== b.dataset.mode));
-}));
-$$('.ptabs button').forEach((b) => b.addEventListener('click', () => $$('.ptabs button').forEach((x) => x.classList.toggle('on', x === b))));
-
-// ---- products (real data from the live NACITA store) ----
-type P = { id: string; k: 'tires' | 'bat' | 'oil'; brand: string; name: string; spec: string; spec_ar: string; price: number; was?: number; left?: number; img: string };
-const CDN = 'https://cdn.shopify.com/s/files/1/0674/7586/5910/files/';
-const products: P[] = [
-  { id: 'kumho-hs63', k: 'tires', brand: 'Kumho', name: 'HS63', spec: '205/65 R16 · H', spec_ar: '205/65 R16 · H', price: 4886.25, was: 6515, left: 4, img: CDN + 'tL7Kcq08Ze4Ti7E_PbYzAblUPUY0uTdjuhKFT4g6zurKIw0iwtYDdGcqvhkfLCKBJ9mVSCsJnv3dRFsiuoOCTniCMrWG-Jj-cN-_w3xHqm4xAASGPsDaVYF0uFPm_yUYI1oU4MZa-LDn0SYurCq2WkKUGcPv9TihzhvKvO4Q8bhOhix5pkbgugR_a8844124-9cd3-4609-ba5a-4d4f6bf57185.jpg?v=1795699437' },
-  { id: 'conti-uc', k: 'tires', brand: 'Continental', name: 'UltraContact', spec: '195/65 R15 · H', spec_ar: '195/65 R15 · H', price: 4220.25, was: 5627, left: 4, img: CDN + 'tL7Kcq08Ze4Ti7E_PbYzAblUPUY0uTdjuhKFT4g6zurKIw0iwtYDdGcqvhkfLCKBJ9mVSCsJnv3dRFsiuoOCTniCMrWG-Jj-cN-_w3xHqm4xAASGPsDaVYF0uFPm_yUYI1oU4MZa-LDn0SYurCq2WkKUGcPv9TihzhvKvO4Q8bhOhix5pkbgugR.jpg?v=1795351584' },
-  { id: 'michelin-p5', k: 'tires', brand: 'Michelin', name: 'Primacy 5', spec: '215/60 R17 · H', spec_ar: '215/60 R17 · H', price: 7005.75, was: 9341, left: 2, img: CDN + 'Michelin_Primacy_5_Tire_Showcase.png?v=1794396203' },
-  { id: 'kumho-ta21', k: 'tires', brand: 'Kumho', name: 'TA21', spec: '195/60 R15 · H', spec_ar: '195/60 R15 · H', price: 3330, was: 4440, left: 8, img: CDN + 'tL7Kcq08Ze4Ti7E_PbYzAblUPUY0uTdjuhKFT4g6zurKIw0iwtYDdGcqvhkfLCKBJ9mVSCsJnv3dRFsiuoOCTniCMrWG-Jj-cN-_w3xHqm4xAASGPsDaVYF0uFPm_yUYI1oU4MZa-LDn0SYurCq2WkKUGcPv9TihzhvKvO4Q8bhOhix5pkbgugR_8661ff9b-20a0-408c-a7f1-54af1192654c.jpg?v=1795699293' },
-  { id: 'durana-n80', k: 'bat', brand: 'Durana', name: 'N80 · 80A CMF', spec: 'N80 · 12V', spec_ar: 'N80 · 12 فولت', price: 2651.25, was: 3535, left: 6, img: CDN + 'n80_abad6d47-2f41-4af7-8a16-5237db228ac7.png?v=1784542683' },
-  { id: 'hugel-td70l', k: 'bat', brand: 'Hugel', name: 'TD70L EFB', spec: '60A · EFB', spec_ar: '60 أمبير · EFB', price: 3963, was: 5284, left: 4, img: CDN + 'rn-image_picker_lib_temp_88c6c66d-636e-4f41-81d8-8a852183b575.jpg?v=1784552799' },
-  { id: 'castrol-edge-1l', k: 'oil', brand: 'Castrol', name: 'EDGE 5W-40 A3/B4', spec: '1 L · Full synthetic', spec_ar: '1 لتر · تخليقي بالكامل', price: 866, img: CDN + 'Castrol_Edge_5W40_12X1L.jpg?v=1778661583' },
-  { id: 'castrol-crb', k: 'oil', brand: 'Castrol', name: 'CRB Multi 20W-50 CH-4', spec: '22 L · Diesel', spec_ar: '22 لتر · ديزل', price: 5422, img: CDN + 'CRB_Multi_20W-50_22L__jpg.jpg?v=1781691798' },
-];
-const egp = (n: number) => 'EGP ' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-const tr = (k: string, v: Record<string, string | number> = {}) => (lang === 'ar' ? ar[k] : { 'p.off': '25% off', 'p.left': '{n} left', 'p.add': 'Add', 'p.cmp': 'Compare', 'p.added': 'Added to cart', 'tr.t': 'tires selected to compare' }[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => String(v[x]));
-let filter: 'all' | 'tires' | 'bat' | 'oil' = 'all';
-const grid = $('#grid')!;
-const cmpSet = new Set<string>();
-let cartN = 2;
-function renderGrid() {
-  grid.innerHTML = products.filter((p) => filter === 'all' || p.k === filter).map((p) => `
-    <article class="pc rv in" data-id="${p.id}">
-      ${p.was ? `<span class="tag">${tr('p.off')}</span>` : ''}
-      <div class="img"><img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy"></div>
-      <div><div class="br">${p.brand}</div><h3 class="ltr">${p.name}</h3></div>
-      <div class="sp ${p.k === 'tires' ? '' : 'specs'}" style="${p.k === 'tires' ? '' : 'font-family:inherit;direction:inherit'}">${lang === 'ar' ? p.spec_ar : p.spec}</div>
-      ${p.left ? `<span class="low">${tr('p.left', { n: p.left })}</span>` : '<span class="stock">' + (lang === 'ar' ? 'متاح' : 'In stock') + '</span>'}
-      ${p.k === 'tires' ? `<label class="cmp"><input type="checkbox" ${cmpSet.has(p.id) ? 'checked' : ''}><span>${tr('p.cmp')}</span></label>` : ''}
-      <div class="pr"><b class="ltr">${egp(p.price)}</b>${p.was ? `<s class="ltr">${egp(p.was)}</s>` : ''}</div>
-      <div class="act"><button class="btn btn-g sm" type="button" data-add>${tr('p.add')}</button></div>
-    </article>`).join('');
+// ---- hero search console ----
+let tab: 'tires' | 'bat' | 'oil' | 'svc' = 'tires';
+let mode: 'car' | 'size' = 'car';
+const label = { tires: ['Find tires', 'دوّر على إطارات'], bat: ['Find batteries', 'دوّر على بطاريات'], oil: ['Find oil', 'دوّر على زيت'], svc: ['Book a service', 'احجز خدمة'] } as const;
+function syncFind() {
+  const lbl = $('#findLbl')!; lbl.removeAttribute('data-i18n'); lbl.textContent = label[tab][lang === 'ar' ? 1 : 0];
+  const carFields = ['make', 'model', 'year']; const sizeFields = ['width', 'ratio', 'rim'];
+  const showSize = tab === 'tires' && mode === 'size';
+  $$('#fields .cell[data-f]').forEach((c) => {
+    const f = c.dataset.f!;
+    if (tab === 'svc') (c as HTMLElement).hidden = !(f === 'make' || f === 'model');
+    else (c as HTMLElement).hidden = showSize ? !sizeFields.includes(f) : !carFields.includes(f);
+  });
+  const modes = $('#modes')!; modes.hidden = tab !== 'tires';
+  ($('#findBtn') as HTMLAnchorElement).href = tab === 'svc' ? '#fit' : '#best';
 }
-const toast = $('#toast')!;
-let toastT: number | undefined;
-function say(m: string) { toast.textContent = m; toast.classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(() => toast.classList.remove('on'), 1800); }
-grid.addEventListener('click', (e) => {
+$$('.ctab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab as typeof tab; $$('.ctab').forEach((x) => x.classList.toggle('on', x === b)); syncFind(); }));
+$$('.mode').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode as typeof mode; $$('.mode').forEach((x) => x.classList.toggle('on', x === b)); syncFind(); }));
+$$('#fields select').forEach((s) => s.addEventListener('change', () => { s.parentElement!.querySelector('.val')!.textContent = (s as HTMLSelectElement).value; }));
+$$('#fitt button').forEach((b) => b.addEventListener('click', () => $$('#fitt button').forEach((x) => x.classList.toggle('on', x === b))));
+$('#findBtn')!.addEventListener('click', () => { if (tab === 'tires' || tab === 'bat') setFilter(tab === 'bat' ? 'bat' : 'tires'); });
+syncFind();
+
+// ---- best sellers: filter, carousel, compare, cart ----
+let filter = 'all';
+const prods = $('#prods')!;
+function setFilter(f: string) {
+  filter = f;
+  $$('#ptabs .ptab').forEach((x) => x.classList.toggle('on', x.dataset.f === f));
+  $$('.pc', prods).forEach((p) => ((p as HTMLElement).hidden = !(f === 'all' || p.dataset.k === f)));
+  prods.scrollTo({ left: 0 }); navState();
+}
+$$('#ptabs .ptab').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.f!)));
+$$('[data-filter]').forEach((a) => a.addEventListener('click', () => setFilter(a.getAttribute('data-filter')!)));
+const prev = $('#pPrev') as HTMLButtonElement, next = $('#pNext') as HTMLButtonElement;
+const step = () => ($('.pc:not([hidden])', prods) as HTMLElement).offsetWidth + 16;
+function navState() { const max = prods.scrollWidth - prods.clientWidth - 2; prev.disabled = prods.scrollLeft <= 2; next.disabled = prods.scrollLeft >= max; }
+prev.addEventListener('click', () => prods.scrollBy({ left: -step(), behavior: 'smooth' }));
+next.addEventListener('click', () => prods.scrollBy({ left: step(), behavior: 'smooth' }));
+prods.addEventListener('scroll', navState, { passive: true }); addEventListener('resize', navState); navState();
+
+const toast = $('#toast')!; let toastT: number | undefined;
+const say = (m: string) => { toast.textContent = m; toast.classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(() => toast.classList.remove('on'), 1800); };
+let cartN = 2;
+prods.addEventListener('click', (e) => {
   const b = (e.target as Element).closest('[data-add]'); if (!b) return;
   const card = b.closest('.pc')!; card.classList.add('added'); cartN += 1;
-  $$('.badge').forEach((x) => (x.textContent = String(cartN))); say(tr('p.added'));
-  setTimeout(() => card.classList.remove('added'), 1200);
+  $('#cartN')!.textContent = String(cartN); const c = $('#cart')!; c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 300);
+  say(t.added[lang]); setTimeout(() => card.classList.remove('added'), 1200);
 });
-const tray = $('#tray')!, trayN = $('#trayN')!;
-grid.addEventListener('change', (e) => {
-  const i = e.target as HTMLInputElement; if (i.type !== 'checkbox') return;
-  const id = i.closest('.pc')!.getAttribute('data-id')!; i.checked ? cmpSet.add(id) : cmpSet.delete(id);
-  trayN.textContent = String(cmpSet.size); (tray as HTMLElement).hidden = cmpSet.size === 0;
-});
-$('#trayClear')!.addEventListener('click', () => { cmpSet.clear(); renderGrid(); (tray as HTMLElement).hidden = true; });
-function setFilter(f: typeof filter) { filter = f; $$('#ptabs button').forEach((x) => x.classList.toggle('on', x.dataset.f === f)); renderGrid(); }
-$$('#ptabs button').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.f as typeof filter)));
-$$('[data-filter]').forEach((a) => a.addEventListener('click', () => setFilter(a.getAttribute('data-filter') as typeof filter)));
-renderGrid();
-const _setLang = setLang;
-// re-render dynamic content when the language flips
-document.addEventListener('langchange', renderGrid);
+const tray = $('#tray') as HTMLElement, trayN = $('#trayN')!;
+let cmp = 0;
+function updateTray() { trayN.textContent = String(cmp); tray.hidden = cmp === 0; }
+prods.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.type !== 'checkbox') return; cmp += i.checked ? 1 : -1; updateTray(); });
+$('#trayClear')!.addEventListener('click', () => { $$<HTMLInputElement>('.cmp input', prods).forEach((i) => (i.checked = false)); cmp = 0; updateTray(); });
 
-// size guide
-$$('#sgs button').forEach((b) => b.addEventListener('click', () => {
-  $$('#sgs button').forEach((x) => x.classList.toggle('on', x === b));
-  $$('#sgx > div').forEach((d) => d.classList.toggle('on', d.dataset.k === b.dataset.k));
-}));
-// scroll reveal
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-$$('section .sh, .dl, .cat, .sg-card, .mwc, .sv2, .brp, .bgrid a').forEach((e) => { e.classList.add('rv'); io.observe(e); });
+// ---- reveal on scroll ----
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+$$('.sec-t,.bs-h,.pc,.step,.tile,.sc,.perk,.door,.how,.tph,.tcopy>div:first-child,.br-copy>*,.br-map,.biz-h,.br-h,.mw-card,.inst').forEach((el, i) => { el.classList.add('rv'); (el as HTMLElement).style.setProperty('--d', `${(i % 4) * 0.07}s`); io.observe(el); });
+
+// ---- boot ----
+let saved: string | null = null;
+try { saved = localStorage.getItem('nacita-lang'); } catch { /* ignore */ }
+if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar');
