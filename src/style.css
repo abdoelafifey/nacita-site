@@ -69,6 +69,13 @@ ul{padding:0;list-style:none}
 .lang button.on{background:#fff;color:var(--ink)}
 .hdr.solid .lang button.on{background:var(--ink);color:#fff}
 .call{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.sw{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);transition:background .4s}
+.sw a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s,color .25s}
+.sw a.on{background:#fff;color:var(--ink)}
+.sw a:not(.on):hover{background:rgba(255,255,255,.2)}
+.hdr.solid .sw{background:rgba(0,0,0,.06)}
+.hdr.solid .sw a.on{background:var(--ink);color:#fff}
+.hdr.solid .sw a:not(.on):hover{background:rgba(0,0,0,.08)}
 .burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;position:relative;color:inherit}
 .burger i{position:absolute;inset-inline:11px;height:2px;background:currentColor;transition:transform .35s,top .35s}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:25px}
@@ -313,7 +320,7 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
   .ev{scroll-snap-align:center;width:78vw}
   .tl-meta{display:none}
   .counts{gap:36px}
-  .hdr-end .btn{display:none}
+  .hdr-end .btn,.hdr-end .sw{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}

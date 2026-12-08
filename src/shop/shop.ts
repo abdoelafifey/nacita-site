@@ -4,7 +4,7 @@ const ar: Record<string, string> = {
   // promo + header
   'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شوف الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'عربيتي', 't.mycarv': 'أضف عربيتك',
-  'n.grp': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.svc2': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.mw2': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
+  'n.grp': 'مجموعة ناسيتا', 'sw.group': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.svc2': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.mw2': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
   'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شوف العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
   'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'دوّر بالعربية', 'm.bysize': 'دوّر بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'إزاي أقرا المقاس؟',
   'm.promo3': 'تركيب مظبوط', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة', 'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
@@ -88,6 +88,9 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); close
 document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
 $$('.mega a').forEach((a) => a.addEventListener('click', closeAll));
 
+// placeholder links never jump to the top
+document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href="#"]'); if (a) e.preventDefault(); });
+
 // mobile drawer
 const drawer = $('#drawer')!;
 function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
@@ -132,9 +135,10 @@ $$('#ptabs .ptab').forEach((b) => b.addEventListener('click', () => setFilter(b.
 $$('[data-filter]').forEach((a) => a.addEventListener('click', () => setFilter(a.getAttribute('data-filter')!)));
 const prev = $('#pPrev') as HTMLButtonElement, next = $('#pNext') as HTMLButtonElement;
 const step = () => ($('.pc:not([hidden])', prods) as HTMLElement).offsetWidth + 16;
-function navState() { const max = prods.scrollWidth - prods.clientWidth - 2; prev.disabled = prods.scrollLeft <= 2; next.disabled = prods.scrollLeft >= max; }
-prev.addEventListener('click', () => prods.scrollBy({ left: -step(), behavior: 'smooth' }));
-next.addEventListener('click', () => prods.scrollBy({ left: step(), behavior: 'smooth' }));
+const dirf = () => (document.dir === 'rtl' ? -1 : 1);
+function navState() { const max = prods.scrollWidth - prods.clientWidth - 2; const x = Math.abs(prods.scrollLeft); prev.disabled = x <= 2; next.disabled = x >= max; }
+prev.addEventListener('click', () => prods.scrollBy({ left: -step() * dirf(), behavior: 'smooth' }));
+next.addEventListener('click', () => prods.scrollBy({ left: step() * dirf(), behavior: 'smooth' }));
 prods.addEventListener('scroll', navState, { passive: true }); addEventListener('resize', navState); navState();
 
 const toast = $('#toast')!; let toastT: number | undefined;

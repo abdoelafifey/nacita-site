@@ -1,7 +1,7 @@
 // Arabic copy. English is read from the HTML itself, so the two never drift apart.
 export const ar: Record<string, string> = {
   'nav.divisions': 'الأقسام', 'nav.story': 'قصتنا', 'nav.brands': 'العلامات', 'nav.branches': 'الفروع', 'nav.contact': 'تواصل معنا', 'nav.call': 'اتصل 19725',
-  'cta.shop': 'تسوّق', 'cta.shopfull': 'تسوّق الإطارات والبطاريات', 'cta.meet': 'تعرّف على المجموعة',
+  'cta.shop': 'تسوّق', 'sw.group': 'مجموعة ناسيتا', 'cta.shopfull': 'تسوّق الإطارات والبطاريات', 'cta.meet': 'تعرّف على المجموعة',
   'hero.h1': 'المجموعة وراء سيارات مصر.',
   'hero.p': 'إطارات وبطاريات وزيوت من 16 فرعًا في القاهرة والجيزة والإسكندرية، وورشة متنقلة تصلك أينما كنت.',
   'hero.shopby': 'تسوّق حسب',

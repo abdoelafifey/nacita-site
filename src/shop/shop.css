@@ -172,7 +172,7 @@ ul{list-style:none}
 .mw-btns{display:flex;align-items:center;gap:20px;padding-top:8px}
 .mw-btns .tlink{color:#fff}
 .mw-logo{position:absolute;z-index:3;left:1108px;top:205px;width:205px}
-.fchip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.12);font-weight:500;font-size:14px;line-height:1.25;animation:floaty 5s ease-in-out infinite}
+.fchip{position:absolute;left:var(--x);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.12);font-weight:500;font-size:14px;line-height:1.25;animation:floaty 5s ease-in-out infinite}
 .fchip b{background:var(--brand);border-radius:50%;display:grid;place-items:center;width:26px;height:26px;color:#fff}.fchip b .ic{font-size:14px}
 .fchip:nth-of-type(2){animation-delay:-1s}.fchip:nth-of-type(3){animation-delay:-2s}.fchip:nth-of-type(4){animation-delay:-3s}.fchip:nth-of-type(5){animation-delay:-4s}
 @keyframes floaty{50%{transform:translateY(-6px)}}
@@ -480,3 +480,12 @@ ul{list-style:none}
 .hs>div{min-width:0}
 @media (max-width:820px){.hs .lg{flex-wrap:wrap}.hs .lg span{width:76px}.inst .lg{flex-wrap:wrap}}
 [dir=rtl] .call{margin-left:0;margin-right:auto}
+
+/* RTL mirror of the Mobile Workshop card overlays */
+[dir=rtl] .fchip{left:auto;right:var(--rx)}
+[dir=rtl] .mw-logo{left:auto;right:47px}
+[dir=rtl] .stuck{right:auto;left:24px}
+@media (max-width:820px){[dir=rtl] .stuck{left:auto}}
+
+.nav .grp{background:var(--subtle);border-radius:999px;padding:0 12px 0 10px;height:30px!important;transition:background .2s}
+.nav .grp:hover{background:#e0e3dd}.nav>li>a.grp::after{display:none}
