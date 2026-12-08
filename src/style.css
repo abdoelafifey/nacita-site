@@ -650,3 +650,10 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 .trade .btn-g,.trade .btn.green{background:var(--green)}
 /* nx badge + accents use brand lime on dark */
 .nx-badge{background:var(--lime)}
+.nx-lead{color:rgba(255,255,255,.72);max-width:620px;margin:20px 0 clamp(32px,4vw,56px)}
+.nx .own-grid{margin-bottom:clamp(40px,5vw,72px)}
+.tr-partner{margin-top:clamp(28px,3vw,44px);padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.tr-partner h3{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em}
+.tr-partner p{color:rgba(255,255,255,.72);max-width:520px}
+.tr-partner .btn{color:#fff;border:1px solid rgba(255,255,255,.5);background:transparent}
+.tr-partner .btn:hover{background:#fff;color:var(--ink)}

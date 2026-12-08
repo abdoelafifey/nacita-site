@@ -141,7 +141,7 @@ function scrollFx() {
   $$('.reveal').forEach((el) => {
     gsap.fromTo(el, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
-  gsap.from('.marq', { opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.trust', start: 'top 85%', once: true } });
+  gsap.from('.marq', { opacity: 0, duration: 1.2, scrollTrigger: { trigger: '.brands', start: 'top 85%', once: true } });
   gsap.fromTo('.brands-bg img', { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '.brands', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.buy-bg img', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.buy', start: 'top bottom', end: 'center center', scrub: true } });
 }
