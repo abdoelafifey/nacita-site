@@ -1,6 +1,6 @@
 import './cart.css';
 import './compare.css';
-import { $, $$, boot, reg, tr, isAr, esc, gsap, onLang, setTitle, money, compare, cart, stars, originTxt, addToCart } from './shell';
+import { $, $$, boot, reg, tr, isAr, esc, gsap, onLang, setTitle, money, compare, cart, originTxt, addToCart } from './shell';
 import { byId, sale, type Cat, type Product } from './catalog';
 import { reduce } from './motion';
 
@@ -15,7 +15,7 @@ reg({
 let diff = false, cat: Cat = 'tires';
 const org = (p: Product) => tr('or.' + p.origin, p.origin);
 function rows(c: Cat, ps: Product[]): [string, string[], boolean][] {
-  const r: [string, (p: Product) => string][] = [[tr('cp.price', 'Price'), (p) => money(sale(p))], [tr('cp.rating', 'Rating'), (p) => `${stars(p.rating)} <b>${p.rating}</b>`], [tr('sp.brand', 'Brand'), (p) => esc(p.brand)], [tr('sp.origin', 'Made in'), org]];
+  const r: [string, (p: Product) => string][] = [[tr('cp.price', 'Price'), (p) => money(sale(p))], [tr('sp.brand', 'Brand'), (p) => esc(p.brand)], [tr('sp.origin', 'Made in'), org]];
   if (c === 'tires') r.push([tr('sp.size', 'Size'), (p) => `<span class="ltr">${p.size}</span>`], [tr('sp.load', 'Load index'), (p) => `<span class="ltr">${p.load}</span>`], [tr('sp.speed', 'Speed rating'), (p) => `<span class="ltr">${p.speed}</span>`], [tr('sp.type', 'Type'), (p) => tr('sp.' + p.type, p.type!)], [tr('sp.season', 'Season'), (p) => tr('sp.' + p.season, p.season!)]);
   if (c === 'bat') r.push([tr('sp.ah', 'Capacity'), (p) => `<span class="ltr">${p.ah} Ah</span>`], [tr('sp.cca', 'Cold cranking'), (p) => `<span class="ltr">${p.cca} A</span>`], [tr('sp.code', 'Code'), (p) => `<span class="ltr">${esc(p.code ?? '')}</span>`]);
   r.push([tr('sp.warranty', 'Warranty'), (p) => (p.warranty ? `${p.warranty} ${tr('sp.m', 'months')}` : '—')], [tr('cp.stock', 'Availability'), (p) => (p.stock === 'low' ? tr('cp.low', 'Limited stock') : tr('cp.in', 'In stock'))]);

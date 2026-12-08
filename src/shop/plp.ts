@@ -21,7 +21,7 @@ const catList: Cat[] = ['tires', 'bat', 'oil', 'care'];
 const catEn: Record<Cat, string> = { tires: 'Tires', bat: 'Batteries', oil: 'Oil & fluids', care: 'Car care' };
 const catIcon: Record<Cat, string> = { tires: 'i-tire', bat: 'i-bat', oil: 'i-drop', care: 'i-car' };
 const subEn: Record<Cat, string> = { tires: 'Buy online and get them fitted at a branch or at home.', bat: 'Genuine batteries with warranty. We fit them and test the charging.', oil: 'Genuine Castrol oils, our official partner.', care: 'Small things that keep your car looking right.' };
-const sortEn: [string, string][] = [['feat', 'Best match'], ['pa', 'Price: low to high'], ['pd', 'Price: high to low'], ['disc', 'Biggest discount'], ['rate', 'Top rated']];
+const sortEn: [string, string][] = [['feat', 'Best match'], ['pa', 'Price: low to high'], ['pd', 'Price: high to low'], ['disc', 'Biggest discount']];
 const sortKey: Record<string, string> = { feat: 's.feat', pa: 's.pa', pd: 's.pd', disc: 's.disc', rate: 's.rate' };
 
 type S = { c: Cat | 'all'; q: string; brands: Set<string>; types: Set<string>; sizes: Set<string>; seasons: Set<string>; caps: Set<string>; grades: Set<string>; max: number | null; fit: boolean; deal: boolean; stock: boolean; sort: string; size: string };

@@ -24,7 +24,7 @@ export const ar: Record<string, string> = {
   'ty2': 'SUV و4×4', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك',
   'f.make': 'الماركة', 'f.model': 'الموديل', 'f.year': 'السنة', 'f.width': 'العرض', 'f.ratio': 'النسبة', 'f.rim': 'القطر', 'f.fitat': 'مكان التركيب', 'f.branch': 'اختر الفرع', 'f.home': 'في المنزل',
   'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختر فرعك', 'bn.t': 'اختر الفرع الذي ستركّب فيه', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع',
-  'tr.t': 'محدد للمقارنة', 'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
+  'tr.tires': 'قارن الإطارات', 'tr.bat': 'قارن البطاريات', 'tr.prod': 'قارن المنتجات', 'tr.clearall': 'مسح الكل', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
   'mc.t': 'سلتك', 'mc.note': 'التركيب بتحجزه وأنت بتدفع. رسوم التوصيل والتركيب بتظهر قبل الدفع.', 'mc.go': 'اذهب للسلة', 'ct.sub': 'الإجمالي الفرعي',
   'mycar.eye': 'سيارتي', 'mycar.t': 'قولنا سيارتك ونعرض لك المناسب لها', 'mycar.p': 'بنستخدمها علشان نعرض الإطارات والبطاريات المناسبة بس. وبتتحفظ على جهازك.', 'mycar.save': 'احفظ سيارتي', 'mycar.clear': 'إزالة',
   // product cards (shared)
@@ -215,6 +215,30 @@ const flat = [...branches.cairo.map(([e, a]) => ({ e, a, g: 1 })), ...branches.a
 let selB: number | null = null;
 try { const v = localStorage.getItem('nacita-branch'); if (v !== null && flat[+v]) selB = +v; } catch { /* ignore */ }
 export const branchName = () => (selB === null ? null : isAr() ? flat[selB].a : flat[selB].e);
+const svcAr: Record<string, [string, string]> = { 'svc-alignment': ['ضبط زوايا العجل', 'للعربية · في الفرع'], 'svc-balancing': ['ترصيص العجل', 'للعربية · في الفرع'], 'svc-alignment-free': ['ضبط زوايا العجل (مجاني مع 4 إطارات)', 'مشمول في الباقة'] };
+/** Product name/spec for cart lines: services carry Arabic copy, tires and batteries keep their international names. */
+export const lineName = (p: Product) => (isAr() && svcAr[p.id] ? svcAr[p.id][0] : p.name);
+export const lineSpec = (p: Product) => (isAr() && svcAr[p.id] ? svcAr[p.id][1] : p.spec);
+export const priceOrFree = (n: number) => (n === 0 ? tr('free', 'Free') : money(n));
+export const branchIdx = () => selB;
+export const branchLabel = (i: number) => (isAr() ? flat[i].a : flat[i].e);
+export function pickBranch(i: number) { selB = i; try { localStorage.setItem('nacita-branch', String(i)); } catch { /* ignore */ } paintBranchUI(); dispatchEvent(new Event('branchchange')); }
+/** Demo stock per branch: about one branch in nine is out of a given product. The live store reads real stock. */
+export function stockAt(p: Product, i: number): 'in' | 'low' | 'out' {
+  const h = [...p.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return (h + i * 7) % 9 === 0 ? 'out' : p.stock === 'low' ? 'low' : 'in';
+}
+export function otherBranches(p: Product, i: number, n = 3): number[] {
+  const ok = flat.map((b, k) => ({ k, g: b.g })).filter((b) => b.k !== i && stockAt(p, b.k) !== 'out');
+  return [...ok.filter((b) => b.g === flat[i].g), ...ok.filter((b) => b.g !== flat[i].g)].slice(0, n).map((b) => b.k);
+}
+/** Earliest fitting slot, shown as "earliest today 4:30 PM", never as a promise of an exact time. */
+export function earliest(): { day: 'today' | 'tomorrow'; time: string } {
+  const d = new Date(); d.setMinutes(d.getMinutes() + 120); d.setMinutes(d.getMinutes() <= 30 ? 30 : 60, 0, 0);
+  let day: 'today' | 'tomorrow' = 'today';
+  if (d.getHours() >= 20) { day = 'tomorrow'; d.setHours(10, 0, 0, 0); } else if (d.getHours() < 9) d.setHours(10, 0, 0, 0);
+  return { day, time: d.toLocaleTimeString(isAr() ? 'ar-EG-u-nu-latn' : 'en-US', { hour: 'numeric', minute: '2-digit' }) };
+}
 let bdlg: HTMLElement, bOnPick: (() => void) | null = null;
 export function paintBranchUI() {
   if (!bdlg) return;
@@ -267,7 +291,7 @@ export const openMini = () => { mcd.classList.add('open'); mcd.setAttribute('ari
 export const closeMini = () => { if (!mcd.classList.contains('open')) return; mcd.classList.remove('open'); mcd.setAttribute('aria-hidden', 'true'); lockScroll(false); };
 reg({
   'mc.empty': 'سلتك فاضية لسه', 'mc.emptyp': 'اختار إطارات أو بطارية وهنركّبها لك.', 'mc.shop': 'تسوّق الإطارات', 'mc.free1': 'ضيف إطار كمان والرابع مجانًا', 'mc.free2': 'الإطار الرابع مجانًا ✓', 'mc.rm': 'إزالة', 'added': 'اتضاف للسلة', 'view': 'شوف السلة', 'p.free': 'إطار مجاني',
-  'cmp.max': 'تقدر تقارن 4 منتجات بس',
+  'cmp.max': 'تقدر تقارن 4 منتجات بس', 'free': 'مجانًا',
 });
 export function paintCartUI() {
   const n = cart.count(); const b = $('#cartN');
@@ -279,7 +303,7 @@ export function paintCartUI() {
     $('.mc-f', mcd)!.hidden = true; $('#mcShip')!.innerHTML = ''; return;
   }
   $('.mc-f', mcd)!.hidden = false;
-  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(l.p.name)}</a><span class="sp ltr">${esc(l.p.spec)}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${money(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
+  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ltr">${esc(lineSpec(l.p))}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
   const sub = $('#mcSub')!; countTo(sub, t.total, (v) => money(v));
   // 4th tire free nudge
   const tires = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);
@@ -318,12 +342,23 @@ function initCartUI() {
 /* ---------------- compare tray ---------------- */
 export function paintTray() {
   const tray = $('#tray') as HTMLElement | null; if (!tray) return;
-  const n = compare.get().length; $('#trayN')!.textContent = String(n);
+  const ids = compare.get(); const n = ids.length;
+  const ps = ids.map((i) => byId(i)!);
+  const kind = ps.every((x) => x.cat === 'tires') ? tr('tr.tires', 'Compare tires') : ps.every((x) => x.cat === 'bat') ? tr('tr.bat', 'Compare batteries') : tr('tr.prod', 'Compare products');
+  $('#trayT')!.textContent = kind;
+  $('#trayS')!.textContent = isAr() ? `${n} من 4 محدد` : `${n} of 4 selected`;
+  $('#traySlots')!.innerHTML = ps.map((x) => `<span class="ts"><img alt="" src="${x.img}"/><button type="button" data-rmcmp="${x.id}" aria-label="${esc(x.name)}"><svg class="ic"><use href="#i-x"></use></svg></button></span>`).join('') + (n < 4 ? '<span class="ts add" aria-hidden="true"><svg class="ic"><use href="#i-plus"></use></svg></span>' : '');
+  $('#trayClear')!.textContent = tr('tr.clearall', 'Clear all');
+  const go = $('#trayGo') as HTMLAnchorElement; go.textContent = `${tr('tr.go', 'Compare')} (${n})`;
+  const ok = n >= 2; go.classList.toggle('dis', !ok); go.setAttribute('aria-disabled', String(!ok)); if (ok) go.href = '/shop/compare/'; else go.removeAttribute('href');
   tray.hidden = n === 0 || location.pathname.startsWith('/shop/compare');
   $$<HTMLInputElement>('[data-cmp]').forEach((i) => (i.checked = compare.get().includes(i.dataset.cmp!)));
 }
 function initTray() {
   $('#trayClear')!.addEventListener('click', () => compare.clear());
+  $('#traySlots')!.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-rmcmp]'); if (b) compare.toggle(b.dataset.rmcmp!); });
+  $('#trayGo')!.addEventListener('click', (e) => { if ((e.currentTarget as HTMLElement).classList.contains('dis')) e.preventDefault(); });
+  onLang(paintTray);
   addEventListener('comparechange', paintTray);
 }
 

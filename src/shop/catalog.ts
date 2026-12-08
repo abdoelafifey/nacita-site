@@ -30,6 +30,12 @@ export const products: Product[] = [
   { id: 'care-microfiber', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Microfiber kit', spec: '5 cloths', img: E + 'cat-care.webp', list: 220, deal: false, warranty: 0, stock: 'in', rating: 4.5, reviews: 28 },
   { id: 'care-shine', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Tire shine', spec: '500 ml spray', img: E + 'cat-care.webp', list: 150, deal: false, warranty: 0, stock: 'in', rating: 4.2, reviews: 19 },
 ];
-export const byId = (id: string) => products.find((p) => p.id === id);
+/** Add-on services sold from the PDP. Kept out of `products` so they never show in listings, but they travel in the cart like any product. */
+export const services: Product[] = [
+  { id: 'svc-alignment', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Wheel alignment', spec: 'Per car · at the branch', img: E + 'svc-alignment.webp', list: 150, deal: false, warranty: 0, stock: 'in', rating: 0, reviews: 0 },
+  { id: 'svc-balancing', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Wheel balancing', spec: 'Per car · at the branch', img: E + 'svc-balancing.webp', list: 250, deal: false, warranty: 0, stock: 'in', rating: 0, reviews: 0 },
+  { id: 'svc-alignment-free', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Wheel alignment (free with 4 tires)', spec: 'Included in the bundle', img: E + 'svc-alignment.webp', list: 0, deal: false, warranty: 0, stock: 'in', rating: 0, reviews: 0 },
+];
+export const byId = (id: string) => products.find((p) => p.id === id) ?? services.find((p) => p.id === id);
 export const sale = (p: Product) => (p.deal ? Math.round(p.list * 0.75 * 100) / 100 : p.list);
 export const homeIds = ['sailun-eco', 'sailun-elite', 'bat-durana-plus', 'bat-hugel-ultra'];

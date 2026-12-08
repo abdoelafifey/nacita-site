@@ -45,7 +45,7 @@ reg({
   // brands
   'bd.h': 'الماركات التي نركّبها.', 'bd.cp': 'شريك كاسترول الرسمي',
   // footer
-  'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
+  'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
 });
 setTitle('NACITA AutoCare Shop — tires, batteries, oil and service', 'متجر ناسيتا أوتو كير — إطارات وبطاريات وزيوت وصيانة');
 
