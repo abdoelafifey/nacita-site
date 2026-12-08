@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NACITA AutoCare Shop — tires, batteries, oil and service</title>
+<meta name="description" content="Buy tires, batteries and oil online, then get them fitted at a NACITA AutoCare branch or wherever you are.">
+<link rel="icon" type="image/svg+xml" href="/logos/emblem.svg">
+<link rel="stylesheet" href="../src/shop/shop.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 13h.01M17 13h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V5h3v3M14 8V5h3v3M8 14h3M9.5 12.5v3M14 14h3"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 24 24"><path d="M5 20V11l4-3h6l4 3v9zM9 8V5h4M19 11h2M12 12.5s2 2 2 3.5a2 2 0 0 1-4 0c0-1.500 2-3.500 2-3.500z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0 4.800 4.800L21 9.700a6 6 0 0 1-8.200 5.800L6.800 21.500a2.100 2.100 0 0 1-3-3l6-6A6 6 0 0 1 15.500 3.800z"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><path d="M2 17V7h12v10M14 10h4l4 4v3h-8M2 17h2M10 17h4M20 17h2"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.500 10h17"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1.200-1.500-2.200-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2.300z"/></symbol>
+
+  <symbol id="p-tire" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="56" fill="#161c20"/>
+    <g fill="#2a343b"><rect x="55" y="4" width="10" height="12" rx="2"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(30 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(60 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(90 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(120 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(150 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(180 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(210 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(240 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(270 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(300 60 60)"/><rect x="55" y="4" width="10" height="12" rx="2" transform="rotate(330 60 60)"/></g>
+    <circle cx="60" cy="60" r="42" fill="#232c32"/>
+    <circle cx="60" cy="60" r="34" fill="#cfd5d9"/><circle cx="60" cy="60" r="34" fill="none" stroke="#9aa3a9" stroke-width="2"/>
+    <g fill="#8a949a"><rect x="55" y="30" width="10" height="22" rx="5"/><rect x="55" y="30" width="10" height="22" rx="5" transform="rotate(72 60 60)"/><rect x="55" y="30" width="10" height="22" rx="5" transform="rotate(144 60 60)"/><rect x="55" y="30" width="10" height="22" rx="5" transform="rotate(216 60 60)"/><rect x="55" y="30" width="10" height="22" rx="5" transform="rotate(288 60 60)"/></g>
+    <circle cx="60" cy="60" r="9" fill="#14191C"/><circle cx="60" cy="60" r="3.500" fill="#18AE50"/>
+  </symbol>
+  <symbol id="p-bat" viewBox="0 0 120 120">
+    <rect x="14" y="40" width="92" height="56" rx="6" fill="#114D97"/>
+    <rect x="14" y="40" width="92" height="14" rx="6" fill="#0B3366"/>
+    <rect x="26" y="28" width="16" height="14" rx="3" fill="#454F57"/><rect x="78" y="28" width="16" height="14" rx="3" fill="#454F57"/>
+    <rect x="26" y="62" width="68" height="24" rx="4" fill="#fff"/>
+    <path d="M36 74h10M41 69v10" stroke="#14191C" stroke-width="3" stroke-linecap="round"/><path d="M60 74h26" stroke="#18AE50" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="p-oil" viewBox="0 0 120 120">
+    <path d="M30 40h50l10 10v52a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z" fill="#18AE50"/>
+    <path d="M30 40h50V28H64l-6-8H44v8H30z" fill="#0B5E2C"/><rect x="50" y="14" width="14" height="10" rx="2" fill="#454F57"/>
+    <rect x="34" y="60" width="44" height="34" rx="4" fill="#fff"/>
+    <path d="M56 66s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z" fill="#A4CC3A"/>
+  </symbol>
+</svg>
+
+<header class="hd" id="hd">
+  <div class="util"><div class="wrap">
+    <div class="g">
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="ar">عربي</button></span>
+      <a href="#" data-i18n="u.track">Track order</a>
+      <a href="#biz" data-i18n="u.biz">For business</a>
+    </div>
+    <div class="g">
+      <span data-i18n="u.deliv">Delivery and fitting across Greater Cairo</span>
+      <a href="#" style="display:inline-flex;gap:6px;align-items:center"><svg class="ic" style="width:15px;height:15px"><use href="#i-wa"/></svg><span data-i18n="u.wa">WhatsApp</span></a>
+      <a href="tel:19725" class="ltr" style="display:inline-flex;gap:6px;align-items:center"><svg class="ic" style="width:15px;height:15px"><use href="#i-phone"/></svg>19725</a>
+    </div>
+  </div></div>
+
+  <div class="wrap mainbar">
+    <a class="logo" href="/shop/" aria-label="NACITA AutoCare">
+      <img class="l-en" src="/logos/autocare-en.svg" alt="NACITA AutoCare">
+      <img class="l-ar" src="/logos/autocare-ar.svg" alt="ناسيتا أوتوكير">
+    </a>
+    <label class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" data-i18n-ph="s.ph" placeholder="Search by tire size, car or product" aria-label="Search"></label>
+    <div class="tools">
+      <button class="tool hide-m" type="button"><svg class="ic"><use href="#i-pin"/></svg><span class="t"><small data-i18n="t.branch">Branch</small><b class="t" data-i18n="t.branchv">Fifth Settlement</b></span></button>
+      <button class="tool hide-m" type="button"><svg class="ic"><use href="#i-car"/></svg><span class="t"><small data-i18n="t.mycar">My Car</small><b class="t" data-i18n="t.mycarv">Add your car</b></span></button>
+      <button class="tool hide-m" type="button" aria-label="Account"><svg class="ic"><use href="#i-user"/></svg></button>
+      <button class="tool" type="button" aria-label="Cart"><svg class="ic"><use href="#i-cart"/></svg><span class="badge">2</span></button>
+      <button class="burger" type="button" id="burger" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="msearch"><label class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" data-i18n-ph="s.phm" placeholder="Search by size or car" aria-label="Search"></label></div>
+
+  <div class="navrow">
+    <div class="wrap">
+      <ul class="nav" id="nav">
+        <li data-mega="tires"><button class="nl" type="button" aria-expanded="false"><span data-i18n="n.tires">Tires</span><svg class="ic"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="m-tires"><div class="wrap">
+            <a class="promo" href="#best"><b data-i18n="m.promo">Tire offers</b><span data-i18n="m.promop">Discounts and installments on selected brands.</span><span class="lnk" style="color:#fff;font-weight:600;display:inline-flex;gap:6px"><span data-i18n="m.seeoffers">See offers</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"/></svg></span></a>
+            <div><h4 data-i18n="m.brand">By brand</h4><div class="chips"><a class="chip" href="#">Sailun</a><a class="chip" href="#">Pirelli</a><a class="chip" href="#">Michelin</a><a class="chip" href="#">Bridgestone</a><a class="chip" href="#">Continental</a><a class="chip" href="#">Hankook</a><a class="chip" href="#">Kumho</a><a class="chip" href="#">Nexen</a><a class="chip" href="#">Nankang</a><a class="chip" href="#">Firestone</a><a class="chip" href="#">Cooper</a><a class="chip" href="#">Sumitomo</a></div></div>
+            <div><h4 data-i18n="m.type">By type</h4><ul><li><a href="#" data-i18n="m.t1">Passenger</a></li><li><a href="#">SUV &amp; 4x4</a></li><li><a href="#" data-i18n="m.t3">Light truck</a></li><li><a href="#">Run-flat</a></li><li><a href="#">Semi-slick</a></li><li><a href="#" data-i18n="m.t6">Heavy truck (TBR)</a></li><li><a href="#" style="color:var(--blue);font-weight:700" data-i18n="m.all">All tires</a></li></ul></div>
+            <div class="fld"><h4 data-i18n="m.bycar">Search by car</h4>
+              <select class="sel"><option data-i18n="f.make">Make</option><option>Toyota</option><option>Hyundai</option><option>Kia</option></select>
+              <select class="sel"><option data-i18n="f.model">Model</option><option>Corolla</option><option>Elantra</option></select>
+              <select class="sel"><option data-i18n="f.year">Year</option><option>2020</option><option>2021</option></select>
+              <a class="btn btn-g" href="#best" data-i18n="m.showfit">Show what fits</a></div>
+            <div class="fld"><h4 data-i18n="m.bysize">Search by size</h4>
+              <select class="sel ltr"><option data-i18n="f.width">Width</option><option>195</option><option>205</option><option>215</option></select>
+              <select class="sel ltr"><option data-i18n="f.ratio">Ratio</option><option>55</option><option>60</option><option>65</option></select>
+              <select class="sel ltr"><option data-i18n="f.rim">Rim</option><option>R15</option><option>R16</option><option>R17</option></select>
+              <a class="btn btn-g" href="#best" data-i18n="m.showtires">Show tires</a>
+              <a class="hint" href="#" data-i18n="m.howsize">How do I read the size?</a></div>
+          </div></div></li>
+        <li data-mega="parts"><button class="nl" type="button" aria-expanded="false"><span data-i18n="n.parts">Batteries &amp; oil</span><svg class="ic"><use href="#i-chev"/></svg></button>
+          <div class="mega s2" id="m-parts"><div class="wrap">
+            <a class="promo" href="#best"><b data-i18n="m.promo2">Power and protection</b><span data-i18n="m.promop2">Batteries and engine oil, fitted free at our branches.</span><span class="lnk" style="color:#fff;font-weight:600;display:inline-flex;gap:6px"><span data-i18n="m.seeoffers">See offers</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"/></svg></span></a>
+            <div><h4 data-i18n="m.batt">Batteries</h4><ul><li><a href="#">Hugel</a></li><li><a href="#">Durana</a></li><li><a href="#">Yuasa</a></li><li><a href="#">Tudor</a></li><li><a href="#" style="color:var(--blue);font-weight:700" data-i18n="m.allb">All batteries</a></li></ul></div>
+            <div><h4 data-i18n="m.oil">Engine oil</h4><ul><li><a href="#">Castrol</a></li><li><a href="#">Mobil</a></li><li><a href="#">Shell</a></li><li><a href="#">NACITA</a></li><li><a href="#" style="color:var(--blue);font-weight:700" data-i18n="m.allo">All oils</a></li></ul></div>
+            <div><h4 data-i18n="m.care">Care &amp; accessories</h4><ul><li><a href="#" data-i18n="m.c1">Wipers &amp; filters</a></li><li><a href="#" data-i18n="m.c2">Car care</a></li><li><a href="#" data-i18n="m.c3">Accessories</a></li></ul></div>
+          </div></div></li>
+        <li data-mega="svc"><button class="nl" type="button" aria-expanded="false"><span data-i18n="n.svc">Services</span><svg class="ic"><use href="#i-chev"/></svg></button>
+          <div class="mega s2" id="m-svc"><div class="wrap">
+            <a class="promo" href="#svc"><b data-i18n="m.promo3">Fitted properly</b><span data-i18n="m.promop3">Every tire fitted by trained technicians, with a vehicle check.</span><span class="lnk" style="color:#fff;font-weight:600;display:inline-flex;gap:6px"><span data-i18n="m.book">Book a service</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"/></svg></span></a>
+            <div><h4 data-i18n="m.stires">Tire services</h4><ul><li><a href="#" data-i18n="s1">Tire fitting</a></li><li><a href="#" data-i18n="s2">Wheel balancing</a></li><li><a href="#" data-i18n="s3">Wheel alignment</a></li><li><a href="#" data-i18n="s4">Tire repair</a></li><li><a href="#" data-i18n="s5">Nitrogen inflation</a></li></ul></div>
+            <div><h4 data-i18n="m.scar">Car maintenance</h4><ul><li><a href="#" data-i18n="s6">Battery check and change</a></li><li><a href="#" data-i18n="s7">Oil change and service</a></li><li><a href="#" data-i18n="s8">Mechanical repairs</a></li><li><a href="#" data-i18n="s9">A/C recharge</a></li></ul></div>
+            <div><h4 data-i18n="m.more">More</h4><ul><li><a href="#" data-i18n="s10">Used-car inspection</a></li><li><a href="#" data-i18n="n.mw">Mobile Workshop</a></li></ul></div>
+          </div></div></li>
+        <li><a href="#mw" data-i18n="n.mw">Mobile Workshop</a></li>
+        <li><a href="#branches" data-i18n="n.br">Branches</a></li>
+        <li><a href="#best" data-i18n="n.off">Offers</a></li>
+      </ul>
+      <div class="navr">
+        <a class="grplink" href="/"><span data-i18n="n.grp">NACITA Group</span><svg class="ic" style="width:14px;height:14px"><use href="#i-ext"/></svg></a>
+        <a class="btn btn-g sm" href="#svc"><svg class="ic" style="width:16px;height:16px"><use href="#i-cal"/></svg><span data-i18n="n.book">Book a service</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="bd" id="dbd"></div>
+  <nav class="pn">
+    <div class="dh"><span class="logo" style="width:150px;height:28px"><img class="l-en" src="/logos/autocare-en.svg" alt=""><img class="l-ar" src="/logos/autocare-ar.svg" alt=""></span><button class="burger" type="button" id="dclose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <a class="r" href="#hero"><span data-i18n="n.tires">Tires</span><svg class="ic flip"><use href="#i-arr"/></svg></a>
+    <a class="r" href="#best"><span data-i18n="n.parts">Batteries &amp; oil</span><svg class="ic flip"><use href="#i-arr"/></svg></a>
+    <a class="r" href="#svc"><span data-i18n="n.svc">Services</span><svg class="ic flip"><use href="#i-arr"/></svg></a>
+    <a class="r" href="#mw"><span data-i18n="n.mw">Mobile Workshop</span><svg class="ic flip"><use href="#i-arr"/></svg></a>
+    <a class="r" href="#branches"><span data-i18n="n.br">Branches</span><svg class="ic flip"><use href="#i-arr"/></svg></a>
+    <a class="r" href="#best"><span data-i18n="n.off">Offers</span><svg class="ic flip"><use href="#i-arr"/></svg></a>
+    <div style="height:1px;background:var(--line);margin:8px 14px"></div>
+    <a class="sm" href="#biz" data-i18n="u.biz">For business</a>
+    <a class="sm" href="/" data-i18n="n.grp">NACITA Group</a>
+    <a class="sm" href="#" data-i18n="u.track">Track order</a>
+    <div class="dl"><span class="lang" style="background:var(--page)"><button type="button" data-lang="en" class="on" style="color:var(--ink)">EN</button><button type="button" data-lang="ar" style="color:var(--ink)">عربي</button></span><a class="btn btn-g sm ltr" href="tel:19725" style="flex:1">19725</a></div>
+  </nav>
+</div>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-bg"><img src="/img/hero.webp" alt=""></div><div class="hero-sh"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="h.eye">Tires · Batteries · Oil · Service</span>
+    <h1 data-i18n="h.h1">Tires, fitted where you are.</h1>
+    <p class="lead" data-i18n="h.p">Buy online, then get fitted at a NACITA AutoCare branch or at your door with the Mobile Workshop.</p>
+    <div class="console" id="console">
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-tab="tires"><svg class="ic"><use href="#i-tire"/></svg><span data-i18n="c.tires">Tires</span></button>
+        <button type="button" data-tab="bat"><svg class="ic"><use href="#i-bat"/></svg><span data-i18n="c.bat">Batteries</span></button>
+        <button type="button" data-tab="oil"><svg class="ic"><use href="#i-oil"/></svg><span data-i18n="c.oil">Oil</span></button>
+        <button type="button" data-tab="svc"><svg class="ic"><use href="#i-wrench"/></svg><span data-i18n="c.svc">Services</span></button>
+      </div>
+      <div class="pane on" data-pane="tires">
+        <div class="modes"><button type="button" class="on" data-mode="car" data-i18n="c.bycar">By car</button><button type="button" data-mode="size" data-i18n="c.bysize">By size</button></div>
+        <div class="crow" data-mode-pane="car">
+          <label><span data-i18n="f.make">Make</span><select class="sel"><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Chevrolet</option></select></label>
+          <label><span data-i18n="f.model">Model</span><select class="sel"><option>Corolla</option><option>Yaris</option><option>Camry</option></select></label>
+          <label><span data-i18n="f.year">Year</span><select class="sel"><option>2020</option><option>2021</option><option>2022</option><option>2019</option></select></label>
+          <label><span data-i18n="f.fit">Fit at</span><select class="sel"><option data-i18n="f.fit1">Fifth Settlement branch</option><option data-i18n="f.fit2">Mobile Workshop, at my place</option><option data-i18n="f.fit3">No fitting</option></select></label>
+          <button class="btn btn-g" type="button"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="c.find">Find tires</span></button>
+        </div>
+        <div class="crow sz" data-mode-pane="size" hidden>
+          <label><span data-i18n="f.width">Width</span><select class="sel ltr"><option>205</option><option>195</option><option>215</option></select></label>
+          <label><span data-i18n="f.ratio">Ratio</span><select class="sel ltr"><option>55</option><option>60</option><option>65</option></select></label>
+          <label><span data-i18n="f.rim">Rim</span><select class="sel ltr"><option>R16</option><option>R15</option><option>R17</option></select></label>
+          <label><span data-i18n="f.fit">Fit at</span><select class="sel"><option data-i18n="f.fit1">Fifth Settlement branch</option><option data-i18n="f.fit2">Mobile Workshop, at my place</option><option data-i18n="f.fit3">No fitting</option></select></label>
+          <button class="btn btn-g" type="button"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="c.find">Find tires</span></button>
+        </div>
+        <div class="cfoot">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span data-i18n="c.pop">Popular sizes</span><span class="chips"><a class="chip" href="#">195/65 R15</a><a class="chip" href="#">205/55 R16</a><a class="chip" href="#">215/60 R16</a><a class="chip" href="#">225/45 R17</a></span></div>
+          <span class="save"><svg class="ic"><use href="#i-car"/></svg><span data-i18n="c.save">Save this car to My Car</span></span>
+        </div>
+      </div>
+      <div class="pane" data-pane="bat"><div class="crow" style="grid-template-columns:repeat(3,1fr) auto">
+        <label><span data-i18n="f.make">Make</span><select class="sel"><option>Toyota</option><option>Hyundai</option></select></label>
+        <label><span data-i18n="f.model">Model</span><select class="sel"><option>Corolla</option><option>Elantra</option></select></label>
+        <label><span data-i18n="f.year">Year</span><select class="sel"><option>2020</option><option>2021</option></select></label>
+        <button class="btn btn-g" type="button"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="c.findb">Find batteries</span></button></div></div>
+      <div class="pane" data-pane="oil"><div class="crow" style="grid-template-columns:repeat(3,1fr) auto">
+        <label><span data-i18n="f.make">Make</span><select class="sel"><option>Toyota</option><option>Hyundai</option></select></label>
+        <label><span data-i18n="f.model">Model</span><select class="sel"><option>Corolla</option><option>Elantra</option></select></label>
+        <label><span data-i18n="f.year">Year</span><select class="sel"><option>2020</option><option>2021</option></select></label>
+        <button class="btn btn-g" type="button"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="c.findo">Find oil</span></button></div></div>
+      <div class="pane" data-pane="svc"><div class="crow" style="grid-template-columns:1fr 1fr 1fr auto">
+        <label><span data-i18n="f.service">Service</span><select class="sel"><option data-i18n="s1">Tire fitting</option><option data-i18n="s2">Wheel balancing</option><option data-i18n="s3">Wheel alignment</option><option data-i18n="s7">Oil change and service</option></select></label>
+        <label><span data-i18n="f.where">Where</span><select class="sel"><option data-i18n="f.fit1">Fifth Settlement branch</option><option data-i18n="f.fit2">Mobile Workshop, at my place</option></select></label>
+        <label><span data-i18n="f.when">When</span><select class="sel"><option data-i18n="f.today">Today</option><option data-i18n="f.tmr">Tomorrow</option></select></label>
+        <button class="btn btn-g" type="button"><svg class="ic"><use href="#i-cal"/></svg><span data-i18n="n.book">Book a service</span></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="mw" style="padding-bottom:clamp(28px,4vw,56px)"><div class="wrap">
+  <div class="mw">
+    <div class="mw-l">
+      <span class="eyebrow" data-i18n="mw.eye">Mobile Workshop</span>
+      <h2 data-i18n="mw.h">We come to you.</h2>
+      <p data-i18n="mw.p">Tires, batteries, oil and quick checks, done at your home or office by our fitted van.</p>
+      <ul><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="mw.l1">Tires and batteries fitted on the spot</span></li><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="mw.l2">Greater Cairo, 7 days a week</span></li><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="mw.l3">Same prices as the branch, plus a visit fee</span></li></ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-w" href="#svc" data-i18n="mw.cta">Request a visit</a><a class="btn btn-ow ltr" href="tel:19725">19725</a></div>
+    </div>
+    <div class="mw-r"><img src="/img/mobile.webp" alt="">
+      <div class="stuck"><b data-i18n="mw.stuck">Stuck now? Flat or dead battery?</b><small data-i18n="mw.stuckp">Tell us where you are. We send the nearest van.</small><a class="btn btn-d sm" href="#" data-i18n="mw.stuckc">Send my location</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
+  <div class="intent">
+    <a class="ic-card" href="#hero"><span class="n"><svg class="ic"><use href="#i-cal"/></svg></span><h3 data-i18n="i1.t">Request a visit</h3><p data-i18n="i1.p">Book in a minute, online or on WhatsApp.</p></a>
+    <a class="ic-card" href="#svc"><span class="n"><svg class="ic"><use href="#i-check"/></svg></span><h3 data-i18n="i2.t">We confirm the time</h3><p data-i18n="i2.p">Our team calls you to lock the slot and the place.</p></a>
+    <a class="ic-card" href="#mw"><span class="n"><svg class="ic"><use href="#i-van"/></svg></span><h3 data-i18n="i3.t">We come to you</h3><p data-i18n="i3.p">At home, at the office, or at your nearest branch.</p></a>
+    <a class="ic-card dark" href="#hero"><span class="n"><svg class="ic"><use href="#i-bag"/></svg></span><h3 data-i18n="i4.t">Buying online?</h3><p data-i18n="i4.p">Pick “fit it” in the cart and we handle the rest, same day.</p></a>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="h2" data-i18n="cat.h">What does your car need?</h2><p data-i18n="cat.p">Everything for the road, checked and fitted by our own technicians.</p></div>
+  <div class="cats">
+    <a class="cat big" href="#best"><img src="/img/warehouse.webp" alt=""><span class="go"><svg class="ic flip"><use href="#i-arr"/></svg></span><div><h3 data-i18n="n.tires">Tires</h3><small data-i18n="cat.t">Passenger, SUV, light truck and more</small><span class="sz ltr"><span>195/65 R15</span><span>205/55 R16</span><span>225/45 R17</span></span></div></a>
+    <a class="cat" href="#best"><img src="/img/batteries.webp" alt=""><span class="go"><svg class="ic flip"><use href="#i-arr"/></svg></span><div><h3 data-i18n="c.bat">Batteries</h3><small data-i18n="cat.b">Hugel, Durana, Yuasa, Tudor</small></div></a>
+    <a class="cat" href="#best"><img src="/img/castrol.webp" alt=""><span class="go"><svg class="ic flip"><use href="#i-arr"/></svg></span><div><h3 data-i18n="cat.oil">Oil &amp; fluids</h3><small data-i18n="cat.o">Castrol, Mobil, Shell, NACITA</small></div></a>
+    <a class="cat" href="#svc"><img src="/img/team.webp" alt=""><span class="go"><svg class="ic flip"><use href="#i-arr"/></svg></span><div><h3 data-i18n="cat.care">Car care</h3><small data-i18n="cat.c">Wipers, filters, accessories</small></div></a>
+    <a class="cat" href="#svc"><img src="/img/showroom.webp" alt=""><span class="go"><svg class="ic flip"><use href="#i-arr"/></svg></span><div><h3 data-i18n="n.svc">Services</h3><small data-i18n="cat.s">Fitting, balancing, alignment</small></div></a>
+  </div>
+</div></section>
+
+<section class="s" id="best" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="h2" data-i18n="bs.h">Best sellers</h2>
+    <div class="ptabs"><button class="on" type="button" data-i18n="bs.all">All</button><button type="button" data-i18n="n.tires">Tires</button><button type="button" data-i18n="c.bat">Batteries</button><button type="button" data-i18n="c.oil">Oil</button></div></div>
+  <div class="grid4">
+    <article class="pc"><span class="tag" data-i18n="bs.best">Best seller</span><div class="img"><svg viewBox="0 0 120 120"><use href="#p-tire"/></svg></div><div><div class="br">Sailun</div><h3>Atrezzo Eco</h3></div><div class="sp">205/55 R16 91V</div><div class="stock" data-i18n="bs.stock">In stock · Fifth Settlement</div><label class="cmp"><input type="checkbox"><span data-i18n="bs.cmp">Compare</span></label><div class="pr"><b class="ltr">EGP 3,350</b></div><div class="act"><a class="btn btn-o sm" href="#" data-i18n="bs.buy">Buy now</a><a class="btn btn-g sm" href="#" data-i18n="bs.add">Add</a></div></article>
+    <article class="pc"><span class="tag b" data-i18n="bs.fits">Fits your car</span><div class="img"><svg viewBox="0 0 120 120"><use href="#p-tire"/></svg></div><div><div class="br">Pirelli</div><h3>Cinturato P1</h3></div><div class="sp">205/55 R16 91V</div><div class="stock" data-i18n="bs.stock">In stock · Fifth Settlement</div><label class="cmp"><input type="checkbox"><span data-i18n="bs.cmp">Compare</span></label><div class="pr"><b class="ltr">EGP 5,980</b></div><div class="act"><a class="btn btn-o sm" href="#" data-i18n="bs.buy">Buy now</a><a class="btn btn-g sm" href="#" data-i18n="bs.add">Add</a></div></article>
+    <article class="pc"><span class="tag" data-i18n="bs.best">Best seller</span><div class="img"><svg viewBox="0 0 120 120"><use href="#p-bat"/></svg></div><div><div class="br">Hugel</div><h3>70Ah, 12V</h3></div><div class="sp">L3 · 640 CCA</div><div class="stock" data-i18n="bs.stock">In stock · Fifth Settlement</div><label class="cmp"><input type="checkbox"><span data-i18n="bs.cmp">Compare</span></label><div class="pr"><b class="ltr">EGP 2,950</b></div><div class="act"><a class="btn btn-o sm" href="#" data-i18n="bs.buy">Buy now</a><a class="btn btn-g sm" href="#" data-i18n="bs.add">Add</a></div></article>
+    <article class="pc"><div class="img"><svg viewBox="0 0 120 120"><use href="#p-oil"/></svg></div><div><div class="br">Castrol</div><h3>Magnatec 5W-30</h3></div><div class="sp">4 L</div><div class="stock" data-i18n="bs.stock">In stock · Fifth Settlement</div><label class="cmp"><input type="checkbox"><span data-i18n="bs.cmp">Compare</span></label><div class="pr"><b class="ltr">EGP 1,240</b></div><div class="act"><a class="btn btn-o sm" href="#" data-i18n="bs.buy">Buy now</a><a class="btn btn-g sm" href="#" data-i18n="bs.add">Add</a></div></article>
+  </div>
+  <div class="pay"><span data-i18n="bs.pay">Pay in installments with</span><span class="p">valU</span><span class="p">Visa</span><span class="p">Mastercard</span><span data-i18n="bs.cash">or cash at fitting</span></div>
+</div></section>
+
+<section class="s" style="background:#fff"><div class="wrap fit">
+  <div class="fit-img"><img src="/img/team.webp" alt=""><div class="rev"><div><b>4.1</b><span class="stars" aria-hidden="true">★★★★☆</span></div><p data-i18n="rv.p">“Fitted in under an hour, and the technician explained everything.”</p></div></div>
+  <div>
+    <span class="eyebrow" style="color:var(--green-d)" data-i18n="fp.eye">Why NACITA</span>
+    <h2 class="h2" style="margin-top:12px" data-i18n="fp.h">Bought online, fitted properly.</h2>
+    <div class="steps">
+      <div class="step"><i>1</i><div><b data-i18n="fp.1t">Find your tire</b><span data-i18n="fp.1p">Search by size or by car. We show only what fits.</span></div></div>
+      <div class="step"><i>2</i><div><b data-i18n="fp.2t">Order online</b><span data-i18n="fp.2p">Pay by card, in installments, or at fitting.</span></div></div>
+      <div class="step"><i>3</i><div><b data-i18n="fp.3t">Get it fitted</b><span data-i18n="fp.3p">At a branch, or at your door with the Mobile Workshop.</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="svc"><div class="wrap">
+  <div class="sh"><h2 class="h2" data-i18n="sv.h">Services, priced up front.</h2><a class="lnk" href="#"><span data-i18n="sv.all">All services</span><svg class="ic flip"><use href="#i-arr"/></svg></a></div>
+  <div class="svc">
+    <a class="sv" href="#"><div class="im"><img src="/img/team.webp" alt=""></div><div class="t"><b data-i18n="s2">Wheel balancing</b><span data-i18n="sv.1">Smooth ride, even tire wear.</span><em class="ltr">EGP 250</em></div></a>
+    <a class="sv" href="#"><div class="im"><img src="/img/showroom.webp" alt=""></div><div class="t"><b data-i18n="s3">Wheel alignment</b><span data-i18n="sv.2">Computerized, with a printed report.</span><em class="ltr">EGP 400</em></div></a>
+    <a class="sv" href="#"><div class="im"><img src="/img/warehouse.webp" alt=""></div><div class="t"><b data-i18n="s5">Nitrogen inflation</b><span data-i18n="sv.3">Steadier pressure for longer.</span><em class="ltr">EGP 200</em></div></a>
+    <a class="sv" href="#"><div class="im"><img src="/img/hero.webp" alt=""></div><div class="t"><b data-i18n="s4">Tire repair</b><span data-i18n="sv.4">Puncture and sidewall check.</span><em class="ltr">EGP 150</em></div></a>
+  </div>
+  <div class="svnote"><span><svg class="ic"><use href="#i-check"/></svg><span data-i18n="sv.n1">Free vehicle inspection with every service</span></span><span><svg class="ic"><use href="#i-check"/></svg><span data-i18n="sv.n2">Free A/C check; recharge from EGP 500</span></span></div>
+</div></section>
+
+<section class="s br-s" id="branches"><div class="wrap br-in">
+  <div>
+    <span class="eyebrow" data-i18n="b.eye">Our branches</span>
+    <h2 class="h2" style="margin-top:12px" data-i18n="b.h">16 branches across Cairo, Giza and Alexandria.</h2>
+    <div class="br-n"><div><b>14</b><span data-i18n="b.n1">Cairo and Giza</span></div><div><b>2</b><span data-i18n="b.n2">Alexandria</span></div></div>
+    <div class="pick"><b data-i18n="b.pick">Pick the branch that fits you</b><select class="sel"><option data-i18n="b.o1">Fifth Settlement</option><option data-i18n="b.o2">Sheikh Zayed</option><option data-i18n="b.o3">Obour</option><option data-i18n="b.o4">Madinaty</option><option data-i18n="b.o5">Smart Village</option></select><a class="btn btn-g" href="#" data-i18n="b.cta">Choose this branch</a></div>
+  </div>
+  <div class="bl">
+    <a class="bi" href="#"><div><b data-i18n="b.o1">Fifth Settlement</b><span data-i18n="b.h1">Open today until 10 PM</span></div><em data-i18n="b.tag">Tires · Battery · Oil</em></a>
+    <a class="bi" href="#"><div><b data-i18n="b.o2">Sheikh Zayed</b><span data-i18n="b.h1">Open today until 10 PM</span></div><em data-i18n="b.tag">Tires · Battery · Oil</em></a>
+    <a class="bi" href="#"><div><b data-i18n="b.o3">Obour</b><span data-i18n="b.h1">Open today until 10 PM</span></div><em data-i18n="b.tag">Tires · Battery · Oil</em></a>
+    <a class="bi" href="#"><div><b data-i18n="b.o4">Madinaty</b><span data-i18n="b.h1">Open today until 10 PM</span></div><em data-i18n="b.tag">Tires · Battery · Oil</em></a>
+    <a class="bi" href="#"><div><b data-i18n="b.o5">Smart Village</b><span data-i18n="b.h1">Open today until 10 PM</span></div><em data-i18n="b.tag">Tires · Battery · Oil</em></a>
+  </div>
+</div></section>
+
+<section class="s" id="biz"><div class="wrap">
+  <div class="sh"><h2 class="h2" data-i18n="z.h">Running a fleet or a workshop?</h2><p data-i18n="z.p">Business prices and bulk supply, straight from NACITA. Pick the one that fits you.</p></div>
+  <div class="biz">
+    <div class="bz"><img src="/img/partners.webp" alt=""><div><span class="eyebrow" style="color:var(--lime)" data-i18n="z.e">Business</span><h3 data-i18n="z.t1">For fleets</h3><ul><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="z.f1">Quotes for tires, batteries and service</span></li><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="z.f2">Fitted at a branch or by the Mobile Workshop</span></li><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="z.f3">One desk for every vehicle in your company</span></li></ul><div class="row"><a class="btn btn-g" href="#" data-i18n="z.c1">Get a fleet quote</a><a class="btn btn-ow ltr" href="tel:19725">19725</a></div></div></div>
+    <div class="bz"><img src="/img/castrol.webp" alt=""><div><span class="eyebrow" style="color:var(--lime)" data-i18n="z.e">Business</span><h3 data-i18n="z.t2">For workshops and oil shops</h3><ul><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="z.w1">Official Castrol wholesale prices</span></li><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="z.w2">Bulk supply, 5 L and 20 L, petrol and diesel</span></li><li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="z.w3">Delivery to your workshop</span></li></ul><div class="row"><a class="btn btn-g" href="#" data-i18n="z.c2">Get wholesale prices</a></div></div></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="h2" data-i18n="bd.h">The brands we fit.</h2><span class="lnk" style="color:var(--t3)"><span data-i18n="bd.o">Official Castrol distributor</span></span></div>
+  <div class="logos ltr"><span>Sailun</span><span>Pirelli</span><span>Michelin</span><span>Bridgestone</span><span>Continental</span><span>Hankook</span><span>Kumho</span><span>Nexen</span><span>Nankang</span><span>Castrol</span></div>
+</div></section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-b"><img class="l-en" src="/logos/autocare-en-white.svg" alt="NACITA AutoCare"><img class="l-ar" src="/logos/autocare-ar-white.svg" alt="ناسيتا أوتوكير">
+        <p data-i18n="ft.p">Tires, batteries, oil and car service, at our branches or wherever you are.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-g sm ltr" href="tel:19725">19725</a><a class="btn btn-ow sm" href="#" data-i18n="u.wa">WhatsApp</a></div></div>
+      <div class="ft-cols">
+        <div><h4 data-i18n="ft.shop">Shop</h4><a href="#" data-i18n="n.tires">Tires</a><a href="#" data-i18n="c.bat">Batteries</a><a href="#" data-i18n="cat.oil">Oil &amp; fluids</a><a href="#" data-i18n="n.off">Offers</a><a href="#biz" data-i18n="u.biz">For business</a></div>
+        <div><h4 data-i18n="n.svc">Services</h4><a href="#" data-i18n="sv.all">All services</a><a href="#mw" data-i18n="n.mw">Mobile Workshop</a><a href="#svc" data-i18n="n.book">Book a service</a><a href="#branches" data-i18n="n.br">Branches</a></div>
+        <div><h4 data-i18n="ft.about">About NACITA</h4><a href="/" data-i18n="n.grp">NACITA Group</a><a href="/#brands" data-i18n="ft.brands">Our brands</a><a href="#" data-i18n="ft.faq">FAQ</a></div>
+        <div><h4 data-i18n="ft.help">Help</h4><a href="#" data-i18n="ft.contact">Contact us</a><a href="#" data-i18n="ft.ship">Shipping</a><a href="#" data-i18n="ft.ret">Returns</a><a href="#" data-i18n="ft.terms">Terms</a><a href="#" data-i18n="ft.priv">Privacy</a></div>
+      </div>
+    </div>
+    <div class="ft-bot"><span data-i18n="ft.pay">Visa · Mastercard · valU · Cash at fitting</span><span>© 2026 NACITA AutoCare</span></div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick">
+  <a class="on" href="#hero"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="tb.home">Home</span></a>
+  <a href="#best"><svg class="ic"><use href="#i-tire"/></svg><span data-i18n="n.tires">Tires</span></a>
+  <a class="cta" href="#svc"><svg class="ic"><use href="#i-cal"/></svg><span data-i18n="tb.book">Book</span></a>
+  <a href="#branches"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="n.br">Branches</span></a>
+  <a href="#"><svg class="ic"><use href="#i-cart"/></svg><span data-i18n="tb.cart">Cart</span></a>
+</nav>
+<script type="module" src="../src/shop/shop.ts"></script>
+</body>
+</html>
