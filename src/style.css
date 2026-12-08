@@ -636,3 +636,23 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 /* brand logos: language variants */
 .l-ar{display:none}[dir=rtl] .l-ar{display:block}[dir=rtl] .l-en{display:none}
 .pre img{width:200px}
+
+/* ===== brand identity layer: shapes, pattern, blue ===== */
+:root{--n1:polygon(0 0,66% 0,100% 62%,100% 100%,0 100%)}
+/* partner image cut with brand shape 1 (derived from the N) */
+.pt-r{border-radius:0;clip-path:polygon(0 0,100% 0,100% 78%,84% 100%,0 100%,0 0);position:relative}
+[dir=rtl] .pt-r{clip-path:polygon(0 0,100% 0,100% 100%,16% 100%,0 78%,0 0)}
+/* blue sections */
+.trade{background:var(--blue);position:relative;overflow:hidden}
+.trade>*{position:relative;z-index:1}
+.net{background:var(--blue-d)}
+.net-glow{background:radial-gradient(circle,rgba(24,174,80,.28),transparent 62%)}
+/* logo-inspired pattern: tiled N emblem, very low contrast */
+.trade::before{content:"";position:absolute;inset:0;z-index:0;background:url(/logos/emblem-white.svg) 0 0/92px auto;opacity:.05;transform:rotate(0deg);-webkit-mask-image:linear-gradient(100deg,#000 0%,transparent 70%);mask-image:linear-gradient(100deg,#000 0%,transparent 70%)}
+[dir=rtl] .trade::before{-webkit-mask-image:linear-gradient(260deg,#000 0%,transparent 70%);mask-image:linear-gradient(260deg,#000 0%,transparent 70%)}
+/* oversized N emblem as hero shape on the network section */
+.net::after{content:"";position:absolute;right:-6%;bottom:-14%;width:min(46vw,620px);aspect-ratio:453/340;background:url(/logos/emblem.svg) center/contain no-repeat;opacity:.12;pointer-events:none}
+[dir=rtl] .net::after{right:auto;left:-6%}
+.trade .btn-g,.trade .btn.green{background:var(--green)}
+/* nx badge + accents use brand lime on dark */
+.nx-badge{background:var(--lime)}
