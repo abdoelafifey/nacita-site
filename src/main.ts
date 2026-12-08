@@ -286,7 +286,7 @@ function buildMap() {
     ctx.fillStyle = lf; ctx.fillRect(0, 0, 1000, 900);
     if (st.ga > 0) {
       const g = ctx.createRadialGradient(st.gx, st.gy, 0, st.gx, st.gy, R);
-      g.addColorStop(0, `rgba(0,190,90,${0.5 * st.ga})`); g.addColorStop(0.5, `rgba(0,170,79,${0.16 * st.ga})`); g.addColorStop(1, 'rgba(0,170,79,0)');
+      g.addColorStop(0, `rgba(0,190,90,${0.5 * st.ga})`); g.addColorStop(0.5, `rgba(24,174,80,${0.16 * st.ga})`); g.addColorStop(1, 'rgba(24,174,80,0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 900);
     }
     ctx.restore();
