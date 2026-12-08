@@ -5,7 +5,10 @@ import { readFileSync } from 'fs';
 // Shared partials (footer) are inlined at build time so both pages ship identical markup.
 const partials = () => ({
   name: 'nacita-partials',
-  transformIndexHtml: (html: string) => html.replace('<!--@footer-->', readFileSync(resolve(__dirname, 'src/partials/footer.html'), 'utf8')),
+  transformIndexHtml: (html: string) => {
+    const part = (n: string) => readFileSync(resolve(__dirname, `src/partials/${n}.html`), 'utf8');
+    return html.replace('<!--@footer-->', part('footer')).replace('<!--@shophead-->', part('shop-head')).replace('<!--@shoptail-->', part('shop-tail'));
+  },
 });
 
 export default defineConfig({
@@ -13,6 +16,6 @@ export default defineConfig({
   plugins: [partials()],
   build: {
     target: 'es2020',
-    rollupOptions: { input: { main: resolve(__dirname, 'index.html'), shop: resolve(__dirname, 'shop/index.html') } },
+    rollupOptions: { input: Object.fromEntries([['main', 'index.html'], ...['', 'products', 'product', 'cart', 'book', 'compare', 'help'].map((d) => [d || 'shop', `shop/${d ? d + '/' : ''}index.html`])].map(([k, v]) => [k, resolve(__dirname, v)])) },
   },
 });

@@ -1,8 +1,8 @@
-import './shop.css';
-import { branches } from '../branches';
-import { footerAr } from '../footer-ar';
+import { $, $$, boot, reg, isAr, say, cardHTML, reveal, gsap, mycar, bindCarSelects, bindSizeSelects, carUrl, setTitle, onLang, fitting, countTo } from './shell';
+import { homeIds, byId } from './catalog';
+import { reduce, ScrollTrigger } from './motion';
 
-const ar: Record<string, string> = {
+reg({
   // promo + header
   'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شاهد الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',
@@ -45,145 +45,82 @@ const ar: Record<string, string> = {
   // brands
   'bd.h': 'الماركات التي نركّبها.', 'bd.cp': 'شريك كاسترول الرسمي',
   // footer
-  'tr.t': 'إطارات محددة للمقارنة', 'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
-};
-Object.assign(ar, footerAr);
-const t = { added: { en: 'Added to cart', ar: 'اتضاف للسلة' } };
-
-type Lang = 'en' | 'ar';
-const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
-const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
-
-// English is read from the HTML itself so the two languages never drift apart.
-const en = new Map<Element, string>();
-const enPh = new Map<Element, string>();
-$$('[data-i18n]').forEach((e) => en.set(e, e.innerHTML));
-$$('[data-i18n-ph]').forEach((e) => enPh.set(e, (e as HTMLInputElement).placeholder));
-
-let lang: Lang = 'en';
-function setLang(next: Lang) {
-  lang = next;
-  document.documentElement.lang = next;
-  document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
-  document.title = next === 'ar' ? 'متجر ناسيتا أوتو كير — إطارات وبطاريات وزيوت وصيانة' : 'NACITA AutoCare Shop — tires, batteries, oil and service';
-  $$('[data-i18n]').forEach((e) => { const k = e.getAttribute('data-i18n')!; e.innerHTML = next === 'ar' && ar[k] ? ar[k] : en.get(e)!; });
-  $$('[data-i18n-ph]').forEach((e) => { const k = e.getAttribute('data-i18n-ph')!; (e as HTMLInputElement).placeholder = next === 'ar' && ar[k] ? ar[k] : enPh.get(e)!; });
-  $$('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === next));
-  try { localStorage.setItem('nacita-lang', next); } catch { /* ignore */ }
-  updateTray(); syncFind();
-  dispatchEvent(new Event('langchange'));
-}
-$$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
-
-// mega menus: hover (desktop) + click/keyboard
-const items = $$('#nav > li[data-mega]');
-let closeT: number | undefined;
-const closeAll = () => items.forEach((li) => { li.classList.remove('open'); li.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
-const openMega = (li: HTMLElement) => { clearTimeout(closeT); closeAll(); li.classList.add('open'); li.querySelector('button')?.setAttribute('aria-expanded', 'true'); };
-items.forEach((li) => {
-  li.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) openMega(li); });
-  li.addEventListener('mouseleave', () => { closeT = window.setTimeout(closeAll, 120); });
-  li.querySelector('button')!.addEventListener('click', () => (li.classList.contains('open') ? closeAll() : openMega(li)));
+  'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); closeDrawer(); } });
-document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
-$$('.mega a').forEach((a) => a.addEventListener('click', closeAll));
-
-// placeholder links never jump to the top
-document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href="#"]'); if (a) e.preventDefault(); });
-
-// mobile drawer
-const drawer = $('#drawer')!;
-function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
-$('#burger')!.addEventListener('click', () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; });
-$('#dclose')!.addEventListener('click', closeDrawer);
-$('#dbd')!.addEventListener('click', closeDrawer);
-$$('#drawer a').forEach((a) => a.addEventListener('click', closeDrawer));
+setTitle('NACITA AutoCare Shop — tires, batteries, oil and service', 'متجر ناسيتا أوتو كير — إطارات وبطاريات وزيوت وصيانة');
 
 // ---- hero search console ----
 let tab: 'tires' | 'bat' | 'oil' | 'svc' = 'tires';
 let mode: 'car' | 'size' = 'car';
 const label = { tires: ['Find tires', 'ابحث عن إطارات'], bat: ['Find batteries', 'ابحث عن بطاريات'], oil: ['Find oil', 'ابحث عن زيت'], svc: ['Book a service', 'احجز خدمة'] } as const;
+const fields = $('#fields')!;
+const cars = bindCarSelects(fields, mycar.get());
+const sizes = bindSizeSelects(fields);
+addEventListener('carchange', () => { const c = mycar.get(); if (c) cars.set(c); });
 function syncFind() {
-  const lbl = $('#findLbl')!; lbl.removeAttribute('data-i18n'); lbl.textContent = label[tab][lang === 'ar' ? 1 : 0];
+  const lbl = $('#findLbl')!; lbl.removeAttribute('data-i18n'); lbl.textContent = label[tab][isAr() ? 1 : 0];
   const carFields = ['make', 'model', 'year']; const sizeFields = ['width', 'ratio', 'rim'];
   const showSize = tab === 'tires' && mode === 'size';
   $$('#fields .cell[data-f]').forEach((c) => {
     const f = c.dataset.f!;
-    if (tab === 'svc') (c as HTMLElement).hidden = !(f === 'make' || f === 'model');
+    if (tab === 'oil') (c as HTMLElement).hidden = true;
+    else if (tab === 'svc') (c as HTMLElement).hidden = !(f === 'make' || f === 'model');
     else (c as HTMLElement).hidden = showSize ? !sizeFields.includes(f) : !carFields.includes(f);
   });
-  const modes = $('#modes')!; modes.hidden = tab !== 'tires';
-  ($('#findBtn') as HTMLAnchorElement).href = tab === 'svc' ? '#fit' : '#best';
+  $('#modes')!.hidden = tab !== 'tires';
 }
 $$('.ctab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab as typeof tab; $$('.ctab').forEach((x) => x.classList.toggle('on', x === b)); syncFind(); }));
 $$('.mode').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode as typeof mode; $$('.mode').forEach((x) => x.classList.toggle('on', x === b)); syncFind(); }));
-$$('#fields select').forEach((s) => s.addEventListener('change', () => { s.parentElement!.querySelector('.val')!.textContent = (s as HTMLSelectElement).value; }));
-$$('#fitt button').forEach((b) => b.addEventListener('click', () => $$('#fitt button').forEach((x) => x.classList.toggle('on', x === b))));
-$('#findBtn')!.addEventListener('click', () => { if (tab === 'tires' || tab === 'bat') setFilter(tab === 'bat' ? 'bat' : 'tires'); });
-syncFind();
+$$('#fitt button').forEach((b) => b.addEventListener('click', () => { $$('#fitt button').forEach((x) => x.classList.toggle('on', x === b)); fitting.set({ mode: b.dataset.fit as 'branch' | 'home' }); }));
+$$('#fitt button').forEach((x) => x.classList.toggle('on', x.dataset.fit === fitting.get().mode));
+$('#findBtn')!.addEventListener('click', (e) => {
+  e.preventDefault();
+  const car = cars.get(); const keep = $<HTMLInputElement>('.chk input')?.checked;
+  if ((tab === 'tires' && mode === 'car') || tab === 'bat') { if (keep) mycar.set(car); }
+  if (tab === 'tires' && mode === 'size') { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; }
+  else if (tab === 'tires') location.href = carUrl(car, 'tires');
+  else if (tab === 'bat') location.href = carUrl(car, 'bat');
+  else if (tab === 'oil') location.href = '/shop/products/?c=oil';
+  else location.href = '/shop/book/';
+});
+syncFind(); onLang(syncFind);
 
-// ---- best sellers: filter, carousel, compare, cart ----
+// ---- best sellers: render from the catalogue, filter, carousel ----
 let filter = 'all';
 const prods = $('#prods')!;
-function setFilter(f: string) {
-  filter = f;
-  $$('#ptabs .ptab').forEach((x) => x.classList.toggle('on', x.dataset.f === f));
-  $$('.pc', prods).forEach((p) => ((p as HTMLElement).hidden = !(f === 'all' || p.dataset.k === f)));
-  prods.scrollTo({ left: 0 }); navState();
+function render(instant = false) {
+  prods.innerHTML = homeIds.map((id) => cardHTML(byId(id)!)).join('');
+  applyFilter();
+  if (instant) $$('.rv', prods).forEach((e) => e.classList.add('in')); else reveal('.pc', prods);
 }
+function applyFilter() {
+  $$('#ptabs .ptab').forEach((x) => x.classList.toggle('on', x.dataset.f === filter));
+  $$('.pc', prods).forEach((p) => ((p as HTMLElement).hidden = !(filter === 'all' || p.dataset.k === filter)));
+}
+function setFilter(f: string) { filter = f; applyFilter(); prods.scrollTo({ left: 0 }); navState(); }
 $$('#ptabs .ptab').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.f!)));
-$$('[data-filter]').forEach((a) => a.addEventListener('click', () => setFilter(a.getAttribute('data-filter')!)));
 const prev = $('#pPrev') as HTMLButtonElement, next = $('#pNext') as HTMLButtonElement;
-const step = () => ($('.pc:not([hidden])', prods) as HTMLElement).offsetWidth + 16;
+const step = () => (($('.pc:not([hidden])', prods) as HTMLElement | null)?.offsetWidth ?? 300) + 16;
 const dirf = () => (document.dir === 'rtl' ? -1 : 1);
 function navState() { const max = prods.scrollWidth - prods.clientWidth - 2; const x = Math.abs(prods.scrollLeft); prev.disabled = x <= 2; next.disabled = x >= max; }
 prev.addEventListener('click', () => prods.scrollBy({ left: -step() * dirf(), behavior: 'smooth' }));
 next.addEventListener('click', () => prods.scrollBy({ left: step() * dirf(), behavior: 'smooth' }));
-prods.addEventListener('scroll', navState, { passive: true }); addEventListener('resize', navState); navState();
+prods.addEventListener('scroll', navState, { passive: true }); addEventListener('resize', navState);
+render();
+onLang(() => { render(true); navState(); }); addEventListener('carchange', () => { render(true); navState(); });
+navState();
 
-const toast = $('#toast')!; let toastT: number | undefined;
-const say = (m: string) => { toast.textContent = m; toast.classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(() => toast.classList.remove('on'), 1800); };
-let cartN = 2;
-prods.addEventListener('click', (e) => {
-  const b = (e.target as Element).closest('[data-add]'); if (!b) return;
-  const card = b.closest('.pc')!; card.classList.add('added'); cartN += 1;
-  $('#cartN')!.textContent = String(cartN); const c = $('#cart')!; c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 300);
-  say(t.added[lang]); setTimeout(() => card.classList.remove('added'), 1200);
-});
-const tray = $('#tray') as HTMLElement, trayN = $('#trayN')!;
-let cmp = 0;
-function updateTray() { trayN.textContent = String(cmp); tray.hidden = cmp === 0; }
-prods.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.type !== 'checkbox') return; cmp += i.checked ? 1 : -1; updateTray(); });
-$('#trayClear')!.addEventListener('click', () => { $$<HTMLInputElement>('.cmp input', prods).forEach((i) => (i.checked = false)); cmp = 0; updateTray(); });
-
-// ---- reveal on scroll ----
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-$$('.sec-t,.bs-h,.pc,.step,.tile,.sc,.perk,.door,.how,.tph,.tcopy>div:first-child,.biz-h,.br-h,.mw-card,.inst').forEach((el, i) => { el.classList.add('rv'); (el as HTMLElement).style.setProperty('--d', `${(i % 4) * 0.07}s`); io.observe(el); });
-
-// ---- branch picker (shared with the Group page through localStorage) ----
-const flat = [...branches.cairo.map(([e, a]) => ({ e, a, g: 1 })), ...branches.alex.map(([e, a]) => ({ e, a, g: 2 }))];
-let sel: number | null = null;
-try { const v = localStorage.getItem('nacita-branch'); if (v !== null && flat[+v]) sel = +v; } catch { /* ignore */ }
-const bdlg = $('#bdlg') as HTMLElement;
-const bname = () => (sel === null ? '' : lang === 'ar' ? flat[sel].a : flat[sel].e);
-function paintBranch() {
-  ['#bd1', '#bd2'].forEach((q, gi) => { const box = $(q)!; box.innerHTML = ''; flat.forEach((b, i) => { if (b.g !== gi + 1) return; const c = document.createElement('button'); c.type = 'button'; c.className = 'chip' + (sel === i ? ' on' : ''); c.textContent = lang === 'ar' ? b.a : b.e; c.addEventListener('click', () => { sel = i; try { localStorage.setItem('nacita-branch', String(i)); } catch { /* ignore */ } paintBranch(); closeB(); }); box.appendChild(c); }); });
-  const f = $('#fitBranch')!, bt = $('#bTitle');
-  if (sel === null) { f.setAttribute('data-i18n', 'f.branch'); f.innerHTML = lang === 'ar' ? ar['f.branch'] : en.get(f) ?? 'Choose branch'; }
-  else { f.removeAttribute('data-i18n'); f.textContent = bname(); }
-  void bt;
+// ---- reveal + hero intro (same easing as the Group page) ----
+$$('.sec-t,.bs-h,.step,.tile,.sc,.perk,.door,.how,.tph,.tcopy>div:first-child,.biz-h,.br-h,.mw-card,.inst').forEach((el) => el.classList.add('rv'));
+reveal();
+if (!reduce) {
+  gsap.from('.hero-copy > *', { y: 46, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, delay: 0.1 });
+  gsap.from('.console', { y: 70, opacity: 0, duration: 1.3, ease: 'expo.out', delay: 0.45 });
+  gsap.to('.hero-copy', { yPercent: -14, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.mw-card img, .tile img', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.tiles, #cats', start: 'top bottom', end: 'center center', scrub: true } });
 }
-function openB() { bdlg.hidden = false; document.body.style.overflow = 'hidden'; }
-function closeB() { bdlg.hidden = true; document.body.style.overflow = ''; }
-$$('[data-pick-branch]').forEach((b) => b.addEventListener('click', openB));
-$('#fitt [data-fit=branch]')!.addEventListener('click', openB);
-$$('[data-close]', bdlg).forEach((b) => b.addEventListener('click', closeB));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !bdlg.hidden) closeB(); });
-window.addEventListener('langchange', paintBranch);
-paintBranch();
+const big = $('.rev .big');
+if (big) { const to = parseFloat(big.textContent || '4.1'); big.textContent = '0.0'; ScrollTrigger.create({ trigger: big, start: 'top 90%', once: true, onEnter: () => countTo(big, to, (n) => n.toFixed(1), 0) }); }
 
-// ---- boot ----
-let saved: string | null = null;
-try { saved = localStorage.getItem('nacita-lang'); } catch { /* ignore */ }
-if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar');
+boot();
+void say;

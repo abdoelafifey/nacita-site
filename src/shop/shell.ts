@@ -1,0 +1,341 @@
+import './shop.css';
+import './shell.css';
+import { branches } from '../branches';
+import { footerAr } from '../footer-ar';
+import { makes, years, widths, ratios, rims, findModel, carName, type Car } from './cars';
+import { byId, sale, type Product } from './catalog';
+import { initMotion, lockScroll, reveal, fly, countTo, gsap } from './motion';
+
+export { reveal, countTo, gsap, lockScroll };
+export type Lang = 'en' | 'ar';
+export const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
+export const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
+export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+/* ---------------- i18n ---------------- */
+export const ar: Record<string, string> = {
+  'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شاهد الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
+  's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',
+  'n.grp': 'مجموعة ناسيتا', 'sw.group': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
+  'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شاهد العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
+  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟',
+  'm.promo3': 'تركيب بإتقان', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة', 'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
+  's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط الزوايا', 's4': 'إصلاح الإطارات', 's5': 'نفخ بالنيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص السيارة',
+  'ty2': 'SUV و4×4', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك',
+  'f.make': 'الماركة', 'f.model': 'الموديل', 'f.year': 'السنة', 'f.width': 'العرض', 'f.ratio': 'النسبة', 'f.rim': 'القطر', 'f.fitat': 'مكان التركيب', 'f.branch': 'اختر الفرع', 'f.home': 'في المنزل',
+  'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختر فرعك', 'bn.t': 'اختر الفرع الذي ستركّب فيه', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع',
+  'tr.t': 'محدد للمقارنة', 'tr.clear': 'مسح', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
+  'mc.t': 'سلتك', 'mc.note': 'التركيب بتحجزه وأنت بتدفع. رسوم التوصيل والتركيب بتظهر قبل الدفع.', 'mc.go': 'اذهب للسلة', 'ct.sub': 'الإجمالي الفرعي',
+  'mycar.eye': 'سيارتي', 'mycar.t': 'قولنا سيارتك ونعرض لك المناسب لها', 'mycar.p': 'بنستخدمها علشان نعرض الإطارات والبطاريات المناسبة بس. وبتتحفظ على جهازك.', 'mycar.save': 'احفظ سيارتي', 'mycar.clear': 'إزالة',
+  // product cards (shared)
+  'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
+  'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا', 'o.italy': '· إيطاليا', 'o.france': '· فرنسا', 'o.japan': '· اليابان', 'o.germany': '· ألمانيا', 'o.korea': '· كوريا', 'o.uk': '· بريطانيا', 'o.taiwan': '· تايوان',
+  'w.3y': 'ضمان 3 سنين', 'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر',
+};
+Object.assign(ar, footerAr);
+export const reg = (d: Record<string, string>) => Object.assign(ar, d);
+
+const en = new Map<Element, string>();
+const enPh = new Map<Element, string>();
+let titles = { en: document.title, ar: document.querySelector<HTMLMetaElement>('meta[name="title-ar"]')?.content ?? document.title };
+export let lang: Lang = 'en';
+export const isAr = () => lang === 'ar';
+/** Translate a dynamic string: pass the English text and the dictionary key. */
+export const tr = (k: string, e: string) => (lang === 'ar' && ar[k] ? ar[k] : e);
+export function indexI18n(root: ParentNode = document) {
+  $$('[data-i18n]', root).forEach((e) => { if (!en.has(e)) en.set(e, e.innerHTML); });
+  $$('[data-i18n-ph]', root).forEach((e) => { if (!enPh.has(e)) enPh.set(e, (e as HTMLInputElement).placeholder); });
+}
+/** Re-run translation for freshly rendered static-i18n nodes. */
+export function applyI18n(root: ParentNode = document) {
+  indexI18n(root);
+  $$('[data-i18n]', root).forEach((e) => { const k = e.getAttribute('data-i18n')!; e.innerHTML = lang === 'ar' && ar[k] ? ar[k] : en.get(e)!; });
+  $$('[data-i18n-ph]', root).forEach((e) => { const k = e.getAttribute('data-i18n-ph')!; (e as HTMLInputElement).placeholder = lang === 'ar' && ar[k] ? ar[k] : enPh.get(e)!; });
+}
+export function setTitle(e: string, a: string) { titles = { en: e, ar: a }; document.title = titles[lang]; }
+export function setLang(next: Lang) {
+  lang = next;
+  document.documentElement.lang = next; document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+  document.title = titles[next];
+  applyI18n();
+  $$('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === next));
+  try { localStorage.setItem('nacita-lang', next); } catch { /* ignore */ }
+  paintCarChip(); paintBranchUI(); paintTray(); paintCartUI();
+  dispatchEvent(new Event('langchange'));
+}
+export const onLang = (cb: () => void) => addEventListener('langchange', cb);
+
+/* ---------------- money ---------------- */
+export function money(n: number) {
+  const s = n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  return isAr() ? `<span class="ltr">${s}</span> جنيه` : `<span class="ltr">EGP ${s}</span>`;
+}
+export const plainMoney = (n: number) => `EGP ${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+/* ---------------- stores ---------------- */
+const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } };
+const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
+
+export type Line = { id: string; qty: number };
+export const cart = {
+  get: (): Line[] => read<Line[]>('nacita-cart', []).filter((l) => byId(l.id)),
+  set(l: Line[]) { write('nacita-cart', l); dispatchEvent(new Event('cartchange')); },
+  add(id: string, qty = 1) { const l = cart.get(); const x = l.find((i) => i.id === id); if (x) x.qty = Math.min(12, x.qty + qty); else l.push({ id, qty }); cart.set(l); },
+  setQty(id: string, qty: number) { cart.set(cart.get().map((i) => (i.id === id ? { ...i, qty: Math.max(1, Math.min(12, qty)) } : i))); },
+  remove(id: string) { cart.set(cart.get().filter((i) => i.id !== id)); },
+  clear() { cart.set([]); },
+  count: () => cart.get().reduce((a, b) => a + b.qty, 0),
+  totals() {
+    const lines = cart.get().map((l) => {
+      const p = byId(l.id)!; const unit = sale(p); const freeUnits = p.cat === 'tires' ? Math.floor(l.qty / 4) : 0;
+      return { p, qty: l.qty, unit, list: p.list, freeUnits, line: unit * (l.qty - freeUnits), was: p.list * l.qty };
+    });
+    const was = lines.reduce((a, b) => a + b.was, 0), total = lines.reduce((a, b) => a + b.line, 0);
+    return { lines, was, total, saved: was - total };
+  },
+};
+export const compare = {
+  get: (): string[] => read<string[]>('nacita-compare', []).filter((i) => byId(i)),
+  toggle(id: string) { const l = compare.get(); const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else if (l.length < 4) l.push(id); else return false; write('nacita-compare', l); dispatchEvent(new Event('comparechange')); return true; },
+  clear() { write('nacita-compare', []); dispatchEvent(new Event('comparechange')); },
+};
+export const mycar = {
+  get: (): Car | null => read<Car | null>('nacita-car', null),
+  set(c: Car | null) { write('nacita-car', c); paintCarChip(); dispatchEvent(new Event('carchange')); },
+};
+export const fitting = {
+  get: () => read<{ mode: 'branch' | 'home' | 'none' }>('nacita-fit', { mode: 'branch' }),
+  set(v: { mode: 'branch' | 'home' | 'none' }) { write('nacita-fit', v); },
+};
+
+/* ---------------- toast ---------------- */
+let toastEl: HTMLElement, toastT: number | undefined;
+export function say(msg: string, action?: { href: string; label: string }) {
+  toastEl.innerHTML = `<span>${esc(msg)}</span>${action ? `<a href="${action.href}">${esc(action.label)}</a>` : ''}`;
+  toastEl.classList.add('on'); clearTimeout(toastT); toastT = window.setTimeout(() => toastEl.classList.remove('on'), action ? 3200 : 1800);
+}
+
+/* ---------------- header / drawer / mega ---------------- */
+function initHeader() {
+  const items = $$('#nav > li[data-mega]');
+  let closeT: number | undefined;
+  const closeAll = () => items.forEach((li) => { li.classList.remove('open'); li.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
+  const openMega = (li: HTMLElement) => { clearTimeout(closeT); closeAll(); li.classList.add('open'); li.querySelector('button')?.setAttribute('aria-expanded', 'true'); };
+  items.forEach((li) => {
+    li.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) openMega(li); });
+    li.addEventListener('mouseleave', () => { closeT = window.setTimeout(closeAll, 120); });
+    li.querySelector('button')!.addEventListener('click', () => (li.classList.contains('open') ? closeAll() : openMega(li)));
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
+  $$('.mega a, .mega button').forEach((a) => a.addEventListener('click', closeAll));
+  document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href="#"]'); if (a) e.preventDefault(); });
+
+  const drawer = $('#drawer')!;
+  const closeDrawer = () => { if (!drawer.classList.contains('open')) return; drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); lockScroll(false); };
+  $('#burger')!.addEventListener('click', () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); lockScroll(true); });
+  $('#dclose')!.addEventListener('click', closeDrawer); $('#dbd')!.addEventListener('click', closeDrawer);
+  $$('#drawer a').forEach((a) => a.addEventListener('click', closeDrawer));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); closeDrawer(); } });
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
+
+  // search → product list
+  $$<HTMLInputElement>('#hsearch input, #dsearch input').forEach((inp) => inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && inp.value.trim()) location.href = `/shop/products/?q=${encodeURIComponent(inp.value.trim())}`;
+  }));
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) $$<HTMLInputElement>('#hsearch input, #dsearch input').forEach((i) => (i.value = q));
+
+  // tab bar highlight
+  const p = location.pathname;
+  const key = p.startsWith('/shop/products') || p.startsWith('/shop/product') ? 'products' : p.startsWith('/shop/book') ? 'book' : p.startsWith('/shop/cart') ? 'cart' : p === '/shop/' || p === '/shop/index.html' ? 'home' : '';
+  $$('.tabbar [data-tb]').forEach((a) => a.classList.toggle('on', a.dataset.tb === key));
+}
+
+/* ---------------- car selects (mega, My Car dialog, home console) ---------------- */
+const modelName = (id: string) => { for (const m of makes) { const x = m.models.find((y) => y.id === id); if (x) return isAr() ? x.ar : x.id; } return id; };
+const makeName = (id: string) => { const m = makes.find((x) => x.id === id); return m ? (isAr() ? m.ar : m.id) : id; };
+export { makeName, modelName };
+const opt = (v: string, label: string, on: boolean) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(label)}</option>`;
+/** Fill make/model/year selects inside `root`, keeping them in sync. */
+export function bindCarSelects(root: ParentNode, initial: Car | null, onChange?: (c: Car) => void) {
+  const mk = $<HTMLSelectElement>('[data-sel=make]', root)!, mo = $<HTMLSelectElement>('[data-sel=model]', root)!, yr = $<HTMLSelectElement>('[data-sel=year]', root)!;
+  const state: Car = initial ?? { make: makes[0].id, model: makes[0].models[0].id, year: '2020' };
+  const paint = () => {
+    mk.innerHTML = makes.map((m) => opt(m.id, isAr() ? m.ar : m.id, m.id === state.make)).join('');
+    const ms = makes.find((m) => m.id === state.make)!.models;
+    if (!ms.some((m) => m.id === state.model)) state.model = ms[0].id;
+    mo.innerHTML = ms.map((m) => opt(m.id, isAr() ? m.ar : m.id, m.id === state.model)).join('');
+    yr.innerHTML = years.map((y) => opt(y, y, y === state.year)).join('');
+    [mk, mo, yr].forEach((s) => { const v = s.closest('.cell')?.querySelector('.val'); if (v) v.textContent = s.selectedOptions[0]?.text ?? ''; });
+  };
+  [mk, mo, yr].forEach((s) => s.addEventListener('change', () => { state.make = mk.value; if (s === mk) state.model = ''; else state.model = mo.value; state.year = yr.value; paint(); onChange?.({ ...state }); }));
+  paint(); onLang(paint);
+  return { get: () => ({ ...state }), set(c: Car) { Object.assign(state, c); paint(); } };
+}
+export function bindSizeSelects(root: ParentNode, init?: { w: string; r: string; rim: string }) {
+  const w = $<HTMLSelectElement>('[data-sel=w]', root)!, r = $<HTMLSelectElement>('[data-sel=r]', root)!, rim = $<HTMLSelectElement>('[data-sel=rim]', root)!;
+  w.innerHTML = widths.map((x) => opt(x, x, x === (init?.w ?? '205'))).join(''); r.innerHTML = ratios.map((x) => opt(x, x, x === (init?.r ?? '55'))).join(''); rim.innerHTML = rims.map((x) => opt(x, x, x === (init?.rim ?? 'R16'))).join('');
+  [w, r, rim].forEach((s) => s.addEventListener('change', () => { const v = s.closest('.cell')?.querySelector('.val'); if (v) v.textContent = s.value; }));
+  return { get: () => ({ w: w.value, r: r.value, rim: rim.value }) };
+}
+export const carUrl = (c: Car, cat = 'tires') => `/shop/products/?c=${cat}&make=${encodeURIComponent(c.make)}&model=${encodeURIComponent(c.model)}&year=${c.year}`;
+
+function initMegaForms() {
+  const cf = $('[data-carform]')!, sf = $('[data-sizeform]')!;
+  const cars = bindCarSelects(cf, mycar.get());
+  const sizes = bindSizeSelects(sf);
+  $('[data-go=car]', cf)!.addEventListener('click', () => { const c = cars.get(); mycar.set(c); location.href = carUrl(c); });
+  $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
+}
+
+/* ---------------- My Car ---------------- */
+let carDlg: HTMLElement, carForm: ReturnType<typeof bindCarSelects>, carOpener: Element | null = null;
+function paintCarChip() {
+  const chip = $('.chip-car small'); if (!chip) return;
+  const c = mycar.get();
+  if (c) { chip.removeAttribute('data-i18n'); chip.textContent = carName(c, isAr()); } else { chip.setAttribute('data-i18n', 't.mycarv'); chip.textContent = isAr() ? ar['t.mycarv'] : 'Add your car'; }
+}
+export function openCar() { carOpener = document.activeElement; carForm.set(mycar.get() ?? carForm.get()); carDlg.hidden = false; lockScroll(true); $('select', carDlg)?.focus(); }
+function closeCar() { if (carDlg.hidden) return; carDlg.hidden = true; lockScroll(false); (carOpener as HTMLElement | null)?.focus?.(); }
+function initCar() {
+  carDlg = $('#mycar')!;
+  carForm = bindCarSelects(carDlg, mycar.get());
+  $('.chip-car')!.addEventListener('click', openCar);
+  $$('[data-open-car]').forEach((b) => b.addEventListener('click', openCar));
+  $$('[data-mycar-close]').forEach((b) => b.addEventListener('click', closeCar));
+  $('#mycarSave')!.addEventListener('click', () => { mycar.set(carForm.get()); closeCar(); say(tr('car.saved', 'Car saved. We will show what fits.')); });
+  $('#mycarClear')!.addEventListener('click', () => { mycar.set(null); closeCar(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCar(); });
+  paintCarChip();
+}
+reg({ 'car.saved': 'اتحفظت السيارة. هنعرض لك المناسب ليها.' });
+
+/* ---------------- branch dialog (shared with the Group page) ---------------- */
+const flat = [...branches.cairo.map(([e, a]) => ({ e, a, g: 1 })), ...branches.alex.map(([e, a]) => ({ e, a, g: 2 }))];
+let selB: number | null = null;
+try { const v = localStorage.getItem('nacita-branch'); if (v !== null && flat[+v]) selB = +v; } catch { /* ignore */ }
+export const branchName = () => (selB === null ? null : isAr() ? flat[selB].a : flat[selB].e);
+let bdlg: HTMLElement, bOnPick: (() => void) | null = null;
+export function paintBranchUI() {
+  if (!bdlg) return;
+  ['#bd1', '#bd2'].forEach((q, gi) => {
+    const box = $(q)!; box.innerHTML = '';
+    flat.forEach((b, i) => { if (b.g !== gi + 1) return; const c = document.createElement('button'); c.type = 'button'; c.className = 'chip' + (selB === i ? ' on' : ''); c.textContent = isAr() ? b.a : b.e; c.addEventListener('click', () => { selB = i; try { localStorage.setItem('nacita-branch', String(i)); } catch { /* ignore */ } paintBranchUI(); closeB(); bOnPick?.(); dispatchEvent(new Event('branchchange')); }); box.appendChild(c); });
+  });
+  $$('[data-branch-label]').forEach((f) => { const n = branchName(); if (n === null) { f.setAttribute('data-i18n', 'f.branch'); f.innerHTML = isAr() ? ar['f.branch'] : 'Choose branch'; } else { f.removeAttribute('data-i18n'); f.textContent = n; } });
+}
+export function openBranch(cb?: () => void) { bOnPick = cb ?? null; bdlg.hidden = false; lockScroll(true); }
+function closeB() { if (bdlg.hidden) return; bdlg.hidden = true; lockScroll(false); }
+function initBranch() {
+  bdlg = $('#bdlg')!;
+  $$('[data-close]', bdlg).forEach((b) => b.addEventListener('click', closeB));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeB(); });
+  paintBranchUI();
+}
+/** Delegated: any element with data-pick-branch opens the dialog. */
+document.addEventListener('click', (e) => { const b = (e.target as Element).closest('[data-pick-branch]'); if (b) openBranch(); });
+
+/* ---------------- product card (shared by home, list, detail) ---------------- */
+const tagKey: Record<string, [string, string]> = { best: ['tg.best', 'BEST SELLER'], rec: ['tg.rec', 'RECOMMENDED'], prem: ['tg.prem', 'PREMIUM'], new: ['tg.new', 'NEW'] };
+const tagCls: Record<string, string> = { best: '', rec: 'out', prem: 'prem', new: 'out' };
+const warrTxt = (m: number) => (m === 36 ? tr('w.3y', '3-year warranty') : m === 24 ? tr('w.2y', '2-year warranty') : m === 18 ? tr('w.18m', '18-month warranty') : tr('w.1y', '1-year warranty'));
+export const originTxt = (o: string) => tr('o.' + o, '· ' + o.toUpperCase());
+const carModelOf = () => findModel(mycar.get());
+export function fits(p: Product): boolean | null {
+  const m = carModelOf(); if (!m) return null;
+  if (p.cat === 'tires') return m.tires.includes(p.size!);
+  if (p.cat === 'bat') return m.bat.includes(p.id);
+  return null;
+}
+export const stars = (n: number) => `<span class="stars" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg class="ic${i + 1 <= Math.round(n) ? ' on' : ''}"><use href="#i-star"></use></svg>`).join('')}</span>`;
+export function cardHTML(p: Product) {
+  const tag = p.tag ? `<span class="bdg ${tagCls[p.tag]}">${tr(tagKey[p.tag][0], tagKey[p.tag][1])}</span>` : '';
+  const off = p.deal ? `<span class="bdg deal ltr">-25%</span>` : "";
+  const f = fits(p);
+  const fit = f === true ? `<span class="fitchip"><svg class="ic"><use href="#i-check"></use></svg>${tr('p.fits', 'Fits')} ${esc(carName(mycar.get()!, isAr()))}</span>` : '';
+  const cmp = p.cat === 'tires' || p.cat === 'bat' ? `<label class="cmp"><input type="checkbox" data-cmp="${p.id}"${compare.get().includes(p.id) ? ' checked' : ''}/><i><svg class="ic"><use href="#i-check"></use></svg></i><span>${tr('p.cmp', 'Compare')}</span></label>` : '';
+  const now = sale(p);
+  return `<article class="pc rv" data-id="${p.id}" data-k="${p.cat}"><div class="pm"><img alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" src="${p.img}"/><div class="bd">${tag}${off}</div>${cmp}</div>
+<div class="pi"><span class="lab">${esc(p.brand.toUpperCase())} <span>${originTxt(p.origin)}</span></span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ltr">${esc(p.spec)}</span>${fit}${p.warranty ? `<span class="fact"><svg class="ic"><use href="#i-shield"></use></svg><span>${warrTxt(p.warranty)}</span></span>` : ''}
+<div class="pr"><b>${money(now)}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}</div>${p.deal ? `<span class="sv">${tr('p.save', 'Save')} ${money(p.list - now)} · ${tr('p.vat', 'inc. VAT')}</span>` : `<span class="sv">${tr('p.vat', 'inc. VAT')}</span>`}<span class="stk${p.stock === 'low' ? ' low' : ''}">${p.stock === 'low' ? tr('p.low', 'Limited stock') : tr('p.in', 'In stock')}</span></div>
+<div class="pa"><button class="btn btn-out buy" data-buy="${p.id}" type="button">${tr('p.buy', 'Buy now')}</button><button class="btn btn-out add" data-add="${p.id}" type="button"><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('p.add', 'Add')}</span></button></div></article>`;
+}
+
+/* ---------------- cart UI: badge, mini cart, add/buy/compare delegation ---------------- */
+let mcd: HTMLElement;
+export const openMini = () => { mcd.classList.add('open'); mcd.setAttribute('aria-hidden', 'false'); lockScroll(true); };
+export const closeMini = () => { if (!mcd.classList.contains('open')) return; mcd.classList.remove('open'); mcd.setAttribute('aria-hidden', 'true'); lockScroll(false); };
+reg({
+  'mc.empty': 'سلتك فاضية لسه', 'mc.emptyp': 'اختار إطارات أو بطارية وهنركّبها لك.', 'mc.shop': 'تسوّق الإطارات', 'mc.free1': 'ضيف إطار كمان والرابع مجانًا', 'mc.free2': 'الإطار الرابع مجانًا ✓', 'mc.rm': 'إزالة', 'added': 'اتضاف للسلة', 'view': 'شوف السلة', 'p.free': 'إطار مجاني',
+  'cmp.max': 'تقدر تقارن 4 منتجات بس',
+});
+export function paintCartUI() {
+  const n = cart.count(); const b = $('#cartN');
+  if (b) { b.textContent = String(n); b.hidden = n === 0; }
+  if (!mcd) return;
+  const t = cart.totals(); const list = $('#mcList')!;
+  if (!t.lines.length) {
+    list.innerHTML = `<div class="mc-empty"><svg class="ic"><use href="#i-cart"></use></svg><b>${tr('mc.empty', 'Your cart is empty')}</b><span>${tr('mc.emptyp', 'Pick tires or a battery and we will fit them for you.')}</span><a class="btn btn-brand" href="/shop/products/?c=tires">${tr('mc.shop', 'Shop tires')}</a></div>`;
+    $('.mc-f', mcd)!.hidden = true; $('#mcShip')!.innerHTML = ''; return;
+  }
+  $('.mc-f', mcd)!.hidden = false;
+  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(l.p.name)}</a><span class="sp ltr">${esc(l.p.spec)}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${money(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
+  const sub = $('#mcSub')!; countTo(sub, t.total, (v) => money(v));
+  // 4th tire free nudge
+  const tires = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);
+  const done = t.lines.find((l) => l.freeUnits > 0);
+  $('#mcShip')!.innerHTML = tires ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('mc.free1', 'Add one more tire and the 4th is free')}</span>` : done ? `<span class="nudge ok"><svg class="ic"><use href="#i-check"></use></svg>${tr('mc.free2', 'Your 4th tire is free')}</span>` : '';
+}
+export function addToCart(id: string, from?: Element | null, open = false) {
+  cart.add(id, 1);
+  fly(from ?? null, $('#cart'));
+  const c = $('#cart')!; c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 320);
+  if (open) openMini(); else say(tr('added', 'Added to cart'), { href: '/shop/cart/', label: tr('view', 'View cart') });
+}
+function initCartUI() {
+  mcd = $('#mcd')!;
+  $('#cart')!.addEventListener('click', () => openMini());
+  $$('[data-mc-close]', mcd).forEach((b) => b.addEventListener('click', closeMini));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMini(); });
+  $('#mcList')!.addEventListener('click', (e) => {
+    const row = (e.target as Element).closest<HTMLElement>('.mc-i'); if (!row) return; const id = row.dataset.id!;
+    const q = (e.target as Element).closest<HTMLElement>('[data-q]'); if (q) { const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); }
+    if ((e.target as Element).closest('[data-rm]')) cart.remove(id);
+  });
+  addEventListener('cartchange', paintCartUI);
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    const add = t.closest<HTMLElement>('[data-add]'); if (add) { const card = add.closest('.pc'); addToCart(add.dataset.add!, card?.querySelector('.pm img') ?? null); card?.classList.add('added'); setTimeout(() => card?.classList.remove('added'), 1200); return; }
+    const buy = t.closest<HTMLElement>('[data-buy]'); if (buy) { cart.add(buy.dataset.buy!, 1); location.href = '/shop/cart/'; }
+  });
+  document.addEventListener('change', (e) => {
+    const i = e.target as HTMLInputElement; if (!i.dataset?.cmp) return;
+    if (!compare.toggle(i.dataset.cmp)) { i.checked = false; say(tr('cmp.max', 'You can compare up to 4 products')); }
+  });
+  paintCartUI();
+}
+
+/* ---------------- compare tray ---------------- */
+export function paintTray() {
+  const tray = $('#tray') as HTMLElement | null; if (!tray) return;
+  const n = compare.get().length; $('#trayN')!.textContent = String(n);
+  tray.hidden = n === 0 || location.pathname.startsWith('/shop/compare');
+  $$<HTMLInputElement>('[data-cmp]').forEach((i) => (i.checked = compare.get().includes(i.dataset.cmp!)));
+}
+function initTray() {
+  $('#trayClear')!.addEventListener('click', () => compare.clear());
+  addEventListener('comparechange', paintTray);
+}
+
+/* ---------------- boot ---------------- */
+export function boot() {
+  toastEl = $('#toast')!;
+  indexI18n();
+  initHeader(); initMegaForms(); initCar(); initBranch(); initCartUI(); initTray();
+  initMotion();
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('nacita-lang'); } catch { /* ignore */ }
+  if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar'); else { paintBranchUI(); paintTray(); paintCartUI(); }
+  paintCarChip();
+  reveal();
+}
