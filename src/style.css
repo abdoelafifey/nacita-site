@@ -308,7 +308,7 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
   .ev{scroll-snap-align:center;width:78vw}
   .tl-meta{display:none}
   .counts{gap:36px}
-  .hdr-end .btn,.hdr-end .sw{display:none}
+  .hdr-end .btn,.hdr-end .sw,.hdr-end .shopbtn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -682,3 +682,13 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 .br-logos .tile{height:auto;min-height:92px}
 @media (min-width:901px){.br2-l{justify-content:flex-start}.br2-l>:last-child{margin-top:auto}}
 @media (min-width:901px){.br2-l>:last-child{margin-top:0}.br2-l{justify-content:center;gap:32px}}
+
+/* header: group logo is wider than the old AutoCare one; clear primary action to the shop */
+.logo{width:230px}
+@media (max-width:900px){.logo{width:190px}}@media (max-width:560px){.logo{width:158px;height:26px}}
+.shopbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding-inline:18px 14px;border-radius:999px;background:var(--green);color:var(--deep);font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s,transform .25s}
+.shopbtn .ic{width:16px;height:16px;fill:none;stroke:currentColor}
+.shopbtn:hover{background:#1fc25c}
+[dir=rtl] .shopbtn{padding-inline:14px 18px}
+@media (max-width:1180px){.nav{gap:22px}}
+@media (max-width:1020px){.nav{display:none}}

@@ -1,7 +1,8 @@
 // Footer copy shared by the Group page and the Shop (one source of truth).
 export const footerAr: Record<string, string> = {
   'ft.p': 'إطارات وبطاريات وزيوت وخدمة سيارات منذ 2010. نركّبها في فروعنا أو أينما كنت.',
-  'ft.call': 'اتصل 19725',
+  'ft.call': 'اتصل 19725', 'ft.part': 'جزء من', 'ft.pay1': 'بطاقة', 'ft.pay2': 'تقسيط بنكي', 'ft.pay3': 'تطبيقات التقسيط',
+  'gf.p': 'المجموعة اللي ورا عربيات مصر. موزّع كاسترول المعتمد، وموردّ بالجملة للتجار في كل مصر، وشبكة فروع أوتوكير.', 'gf.grp': 'المجموعة', 'gf.div': 'الأقسام', 'gf.help': 'مساعدة', 'gf.copy': '© 2026 ناسيتا',
   'ft.shop': 'المتجر', 'ft.tires': 'الإطارات', 'ft.batteries': 'البطاريات', 'ft.oil': 'الزيوت والسوائل', 'ft.care': 'العناية بالسيارة', 'ft.offers': 'العروض',
   'ft.serv': 'الخدمات', 'ft.all': 'كل الخدمات', 'ft.insp': 'فحص السيارة', 'ft.mw': 'الورشة المتنقلة', 'ft.book': 'احجز خدمة', 'ft.branches': 'الفروع',
   'ft.biz': 'الأعمال', 'ft.workshops': 'الورش', 'ft.fleet': 'عرض سعر للأساطيل', 'ft.castrol': 'كاسترول بالجملة',

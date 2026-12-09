@@ -7,7 +7,7 @@ const partials = () => ({
   name: 'nacita-partials',
   transformIndexHtml: (html: string) => {
     const part = (n: string) => readFileSync(resolve(__dirname, `src/partials/${n}.html`), 'utf8');
-    return html.replace('<!--@footer-->', part('footer')).replace('<!--@shophead-->', part('shop-head')).replace('<!--@shoptail-->', part('shop-tail'));
+    return html.replace('<!--@footer-->', part('footer')).replace('<!--@groupfooter-->', part('footer-group')).replace('<!--@shophead-->', part('shop-head')).replace('<!--@shoptail-->', part('shop-tail'));
   },
 });
 
