@@ -111,14 +111,14 @@ window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const burger = $('#burger'), sheet = $('#sheet');
 function closeSheet() {
   burger.setAttribute('aria-expanded', 'false'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); lenis?.start();
-  hdr.style.color = '';
+  hdr.style.color = ''; hdr.classList.remove('menu-open');
 }
 burger.addEventListener('click', () => {
   const open = burger.getAttribute('aria-expanded') !== 'true';
   burger.setAttribute('aria-expanded', String(open));
   sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', String(!open));
   open ? lenis?.stop() : lenis?.start();
-  hdr.style.color = open ? '#fff' : '';
+  hdr.style.color = open ? '#fff' : ''; hdr.classList.toggle('menu-open', open);
 });
 $$('.lang button').forEach((b) => b.addEventListener('click', () => { const l = b.dataset.lang as Lang; if (l !== lang) applyLang(l); }));
 

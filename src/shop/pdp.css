@@ -153,3 +153,4 @@
 @media (max-width:560px){.ao-g{grid-template-columns:1fr}.buyrow2{flex-wrap:wrap}.buyrow2 .btn{flex-basis:calc(100% - 64px)}.buyrow2 .cmpb{flex-basis:calc(100% - 64px);order:3}.sec-h{align-items:flex-start}.offer .ob{flex-direction:column;align-items:stretch}.offer .btn{width:100%}}
 @media (max-width:900px){.is-pdp .tray{bottom:150px}.is-pdp .toast{bottom:210px}}
 @media (max-width:560px){.inst .ih{flex-wrap:wrap}.inst .more{margin-inline-start:52px}}
+@media (max-width:560px){.inst .ih>div{flex:1 1 calc(100% - 56px)}.inst .more{flex-basis:100%;margin-inline-start:52px}}

@@ -27,3 +27,5 @@
 
 .hp-grid>*{min-width:0}.ck-grid>*{min-width:0}
 @media (max-width:560px){.szd{padding:28px 8px}.sz{gap:2px}.sz button{padding:10px 7px;border-radius:14px}.sz button b{font-size:28px}.sz i{font-size:26px}}
+.sz i{align-self:flex-start;margin-top:22px}
+@media (max-width:560px){.sz i{margin-top:12px}}

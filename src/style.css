@@ -657,3 +657,18 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 .tr-partner p{color:rgba(255,255,255,.72);max-width:520px}
 .tr-partner .btn{color:#fff;border:1px solid rgba(255,255,255,.5);background:transparent}
 .tr-partner .btn:hover{background:#fff;color:var(--ink)}
+
+/* ---- mobile audit fixes ---- */
+@media (max-width:900px){
+  .burger{border-radius:50%;border:1px solid color-mix(in srgb,currentColor 38%,transparent);background:color-mix(in srgb,currentColor 10%,transparent);backdrop-filter:blur(8px)}
+  .burger i{inset-inline:13px}.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:25px}
+  .burger[aria-expanded=true] i:nth-child(1),.burger[aria-expanded=true] i:nth-child(2){top:20px}
+}
+.hdr.menu-open{background:var(--ink)!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff!important;z-index:50}
+.hdr.menu-open .logo-w{opacity:1!important}.hdr.menu-open .logo-c{opacity:0!important}
+.hdr.menu-open .lang button.on{background:#fff!important;color:var(--ink)!important}
+@media (max-width:560px){
+  .hdr-in{gap:10px}.hdr-end{gap:8px}
+  .logo{width:148px;height:28px}
+  .lang button{padding:5px 10px}
+}
