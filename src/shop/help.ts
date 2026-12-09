@@ -29,6 +29,8 @@ const enT: Record<string, string[]> = {
   terms: ['Prices include VAT and are confirmed at payment.', 'Offers run for a limited time and can change without notice.', 'Fitting happens after a vehicle check and can be postponed for safety reasons.'],
   privacy: ['We collect only what we need to confirm your order and appointment.', 'We do not share your data except what is needed to complete the order.', 'You can ask us to correct or delete your data at any time.'],
 };
+// transform-proof scroll: reveal animations shift getBoundingClientRect, offsetTop ignores them
+function goSec(el: HTMLElement) { let y = 0; for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop; scrollToEl(y - 150, 0); }
 let pick = 0, track: 'idle' | 'bad' | 'ok' = 'idle';
 function render() {
   $('#crumb')!.innerHTML = `<a href="/shop/">${tr('hl.home', 'Home')}</a><svg class="ic flip"><use href="#i-chevr"></use></svg><span aria-current="page">${tr('hl.crumb', 'Help')}</span>`;
@@ -54,7 +56,7 @@ document.addEventListener('click', (e) => {
   const t = e.target as Element;
   const p = t.closest<HTMLElement>('[data-part]'); if (p) { pick = +p.dataset.part!; $$('[data-part]').forEach((x, i) => x.classList.toggle('on', i === pick)); const b = $('.pexp')!; b.innerHTML = `<b>${tr(parts[pick][1], parts[pick][2])}</b><p>${tr(parts[pick][1] + '.p', en[parts[pick][1] + '.p'])}</p>`; if (!reduce) gsap.from(b.children, { y: 10, opacity: 0, duration: 0.5, ease: 'expo.out', stagger: 0.05 }); return; }
   if (t.closest('[data-act=chcar]')) openCar();
-  const a = t.closest<HTMLAnchorElement>('#hnav a'); if (a) { e.preventDefault(); scrollToEl($('#' + a.dataset.s!)!, -150); history.replaceState(null, '', '#' + a.dataset.s); }
+  const a = t.closest<HTMLAnchorElement>('#hnav a'); if (a) { e.preventDefault(); goSec($("#" + a.dataset.s!)!); history.replaceState(null, '', '#' + a.dataset.s); }
 });
 document.addEventListener('submit', (e) => {
   const f = e.target as HTMLFormElement; if (f.id !== 'tf') return; e.preventDefault();
@@ -64,4 +66,4 @@ document.addEventListener('submit', (e) => {
 onLang(render); void esc;
 boot();
 render();
-if (location.hash) setTimeout(() => { const t = $(location.hash); if (t) scrollToEl(t, -150); }, 400);
+if (location.hash) setTimeout(() => { const t = $(location.hash); if (t) goSec(t); }, 400);
