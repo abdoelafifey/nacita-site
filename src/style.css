@@ -672,3 +672,12 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
   .logo{width:148px;height:28px}
   .lang button{padding:5px 10px}
 }
+/* fill empty space: tire makers card, branches column, callback form */
+.br-logos .tiles{flex:1;grid-auto-rows:minmax(92px,1fr)}
+@media (min-width:901px){
+  .br2{align-items:stretch}.br2-l{justify-content:space-between}
+  #cb{position:sticky;top:110px;align-self:start}
+}
+.br-logos .tile{height:auto;min-height:92px}
+@media (min-width:901px){.br2-l{justify-content:flex-start}.br2-l>:last-child{margin-top:auto}}
+@media (min-width:901px){.br2-l>:last-child{margin-top:0}.br2-l{justify-content:center;gap:32px}}
