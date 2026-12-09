@@ -355,3 +355,20 @@ a.xc{transition:transform .3s var(--ease),border-color .3s}a.xc:hover{transform:
 }
 .osv.mwc span.ico{position:static;inset:auto;display:grid;font-size:22px;letter-spacing:0;font-weight:400}
 @media (max-width:900px){.osv.mwc span.ico{font-size:18px}}
+
+/* ---- brands: logo wells, one height for every tile ---- */
+.bd-t{min-height:0;gap:20px;padding:16px 16px 20px}
+.bd-l{height:112px;border-radius:16px;background:var(--warm);display:grid;place-items:center;padding:0 24px}
+.bd-t .bd-l img{height:auto;width:auto;max-height:44px;max-width:min(180px,80%);object-position:center}
+.bd-t .bd-l img.michelin{max-height:76px}
+.bd-t .bd-l b{font-size:22px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--t2)}
+.bd-t>span{padding-inline:8px}
+@media (max-width:900px){.bd-t{padding:12px 12px 16px}.bd-l{height:88px;padding:0 14px}.bd-t .bd-l img{max-height:34px}.bd-t .bd-l img.michelin{max-height:58px}.bd-t .bd-l b{font-size:17px}}
+
+/* ---- post: end-of-article callout ---- */
+.pcall{margin-top:48px;border-radius:28px;background:var(--deep);color:#fff;padding:32px;display:flex;gap:24px;align-items:center;justify-content:space-between}
+.pcall .b{flex:none;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--lime);display:grid;place-items:center}.pcall .b .ic{font-size:26px}
+.pcall>div:nth-child(2){flex:1}.pcall h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}.pcall p{opacity:.8}
+@media (max-width:700px){.pcall{flex-direction:column;align-items:flex-start;padding:24px;gap:16px}.pcall>div:nth-child(2){flex:none}}
+.ps2 article .pcall p,.pcall p{color:rgba(255,255,255,.82);opacity:1;font-size:16px;max-width:none}
+.ps2 article .pcall h3{color:#fff}

@@ -12,7 +12,7 @@ reg({
 });
 const logos: Record<string, string> = { Sailun: 'sailun', Pirelli: 'pirelli', Michelin: 'michelin', Bridgestone: 'bridgestone', Continental: 'continental' };
 const more = ['Hankook', 'Kumho', 'Nexen', 'Nankang', 'Firestone', 'Sumitomo'];
-const tile = (b: string) => `<a class="bd-t rv" href="/shop/products/?c=tires&brand=${b}">${logos[b] ? `<img src="/logos/${logos[b]}.png" alt="${b}" loading="lazy"/>` : `<b>${b}</b>`}<span>${tr('bd.shop', 'Shop tires')}${ic('arr')}</span></a>`;
+const tile = (b: string) => `<a class="bd-t rv" href="/shop/products/?c=tires&brand=${b}"><div class="bd-l">${logos[b] ? `<img class="${b.toLowerCase()}" src="/logos/${logos[b]}.png" alt="${b}" loading="lazy"/>` : `<b>${b}</b>`}</div><span>${tr('bd.shop', 'Shop tires')}${ic('arr')}</span></a>`;
 const feat = `<a class="bd-f" href="/shop/products/?c=tires&brand=Sailun"><img src="/img/f/p-sailun-elite.webp" alt="" fetchpriority="high"/><div class="bd-fi"><span class="tag">${tr('bd.ex', 'Exclusive distributor')}</span><img class="lg" src="/logos/sailun.png" alt="Sailun"/><p>${tr('bd.sl.p', 'Global quality at a fair price')}</p></div></a>`;
 const render = () => hero({ v: 'split', aside: feat, crumbs: [[tr('x.home', 'Home'), '/shop/'], [tr('bd.crumb', 'Brands')]], title: tr('bd.h', 'Brands we<br>trust.'), lead: tr('bd.p', 'Tires from the biggest global brands, with Sailun exclusive to us.'), ctas: `<a class="btn btn-brand" href="/shop/products/?c=tires">${tr('bd.shop', 'Shop tires')}</a>` })
   + `<section class="xs"><div class="wrap">${sectionHead(tr('bd.all', 'All brands'), tr('bd.allp', 'Pick a brand to see the tires available.'))}<div class="bd-g">${[...Object.keys(logos), ...more].map(tile).join('')}</div></div></section>`
