@@ -51,7 +51,10 @@ export function applyI18n(root: ParentNode = document) {
   indexI18n(root);
   $$('[data-i18n]', root).forEach((e) => { const k = e.getAttribute('data-i18n')!; e.innerHTML = lang === 'ar' && ar[k] ? ar[k] : en.get(e)!; });
   $$('[data-i18n-ph]', root).forEach((e) => { const k = e.getAttribute('data-i18n-ph')!; (e as HTMLInputElement).placeholder = lang === 'ar' && ar[k] ? ar[k] : enPh.get(e)!; });
+  paintEgp(root);
 }
+/** Static price placeholders: <span data-egp="250"></span> */
+export function paintEgp(root: ParentNode = document) { root.querySelectorAll<HTMLElement>('[data-egp]').forEach((e) => { e.innerHTML = money(Number(e.dataset.egp)); }); }
 export function setTitle(e: string, a: string) { titles = { en: e, ar: a }; document.title = titles[lang]; }
 export function setLang(next: Lang) {
   lang = next;
@@ -68,7 +71,10 @@ export const onLang = (cb: () => void) => addEventListener('langchange', cb);
 /* ---------------- money ---------------- */
 export function money(n: number) {
   const s = n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
-  return isAr() ? `<span class="ltr">${s}</span> جنيه` : `<span class="ltr">EGP ${s}</span>`;
+  if (!isAr()) return `<span class="ltr">EGP ${s}</span>`;
+  const d = '٠١٢٣٤٥٦٧٨٩';
+  const a = s.replace(/\d/g, (c) => d[Number(c)]);
+  return `<span class="egp-ar" dir="rtl">${a} جنيه</span>`;
 }
 export const plainMoney = (n: number) => `EGP ${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -371,6 +377,6 @@ export function boot() {
   let saved: string | null = null;
   try { saved = localStorage.getItem('nacita-lang'); } catch { /* ignore */ }
   if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar'); else { paintBranchUI(); paintTray(); paintCartUI(); }
-  paintCarChip();
+  paintCarChip(); paintEgp();
   reveal();
 }
