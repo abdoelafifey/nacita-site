@@ -154,3 +154,6 @@
 @media (max-width:900px){.is-pdp .tray{bottom:150px}.is-pdp .toast{bottom:210px}}
 @media (max-width:560px){.inst .ih{flex-wrap:wrap}.inst .more{margin-inline-start:52px}}
 @media (max-width:560px){.inst .ih>div{flex:1 1 calc(100% - 56px)}.inst .more{flex-basis:100%;margin-inline-start:52px}}
+/* PDP installments: undo collided .inst rules from shop.css (home strip) */
+.pdp .inst{align-items:stretch;justify-content:flex-start;font-size:inherit;font-weight:inherit;flex-wrap:nowrap}
+#buy{display:flex;flex-direction:column;gap:10px}
