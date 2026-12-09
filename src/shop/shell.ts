@@ -26,7 +26,7 @@ export const ar: Record<string, string> = {
   'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختر فرعك', 'bn.t': 'اختر الفرع الذي ستركّب فيه', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع',
   'tr.tires': 'قارن الإطارات', 'tr.bat': 'قارن البطاريات', 'tr.prod': 'قارن المنتجات', 'tr.clearall': 'مسح الكل', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
   'mc.t': 'سلتك', 'mc.note': 'التركيب بتحجزه وأنت بتدفع. رسوم التوصيل والتركيب بتظهر قبل الدفع.', 'mc.go': 'اذهب للسلة', 'ct.sub': 'الإجمالي الفرعي',
-  'mycar.eye': 'سيارتي', 'mycar.t': 'قولنا سيارتك ونعرض لك المناسب لها', 'mycar.p': 'بنستخدمها علشان نعرض الإطارات والبطاريات المناسبة بس. وبتتحفظ على جهازك.', 'mycar.save': 'احفظ سيارتي', 'mycar.clear': 'إزالة',
+  'mycar.eye': 'سيارتي', 'mycar.t': 'ضيف سيارتك', 'mycar.p': 'هنعرض لك الإطارات والبطاريات والزيت المناسبة لسيارتك بس. وبتتحفظ على جهازك.', 'mycar.save': 'احفظ السيارة',
   // product cards (shared)
   'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
   'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا', 'o.italy': '· إيطاليا', 'o.france': '· فرنسا', 'o.japan': '· اليابان', 'o.germany': '· ألمانيا', 'o.korea': '· كوريا', 'o.uk': '· بريطانيا', 'o.taiwan': '· تايوان',
@@ -105,9 +105,44 @@ export const compare = {
   toggle(id: string) { const l = compare.get(); const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else if (l.length < 4) l.push(id); else return false; write('nacita-compare', l); dispatchEvent(new Event('comparechange')); return true; },
   clear() { write('nacita-compare', []); dispatchEvent(new Event('comparechange')); },
 };
+/** Garage: up to MAX_CARS saved cars, one active. `mycar` keeps the old single-car API pointing at the active one. */
+export const MAX_CARS = 5;
+type Garage = { cars: Car[]; i: number };
+const same = (a: Car, b: Car) => a.make === b.make && a.model === b.model && a.year === b.year;
+const garageRead = (): Garage => {
+  const g = read<Garage | null>('nacita-garage', null);
+  if (g && Array.isArray(g.cars)) return { cars: g.cars.slice(0, MAX_CARS), i: Math.min(Math.max(g.i, 0), Math.max(g.cars.length - 1, 0)) };
+  const old = read<Car | null>('nacita-car', null);
+  return { cars: old ? [old] : [], i: 0 };
+};
+const garageWrite = (g: Garage) => { write('nacita-garage', g); paintCarChip(); dispatchEvent(new Event('carchange')); };
+export const garage = {
+  list: () => garageRead().cars,
+  index: () => garageRead().i,
+  full: () => garageRead().cars.length >= MAX_CARS,
+  /** Add a car and make it the active one. A car that is already saved just becomes active. Returns false when the garage is full. */
+  add(c: Car) {
+    const g = garageRead(); const k = g.cars.findIndex((x) => same(x, c));
+    if (k >= 0) { g.i = k; garageWrite(g); return true; }
+    if (g.cars.length >= MAX_CARS) return false;
+    g.cars.push(c); g.i = g.cars.length - 1; garageWrite(g); return true;
+  },
+  activate(k: number) { const g = garageRead(); if (g.cars[k]) { g.i = k; garageWrite(g); } },
+  remove(k: number) {
+    const g = garageRead(); if (!g.cars[k]) return;
+    g.cars.splice(k, 1); g.i = k < g.i ? g.i - 1 : Math.min(g.i, Math.max(g.cars.length - 1, 0)); garageWrite(g);
+  },
+  clear() { garageWrite({ cars: [], i: 0 }); },
+};
 export const mycar = {
-  get: (): Car | null => read<Car | null>('nacita-car', null),
-  set(c: Car | null) { write('nacita-car', c); paintCarChip(); dispatchEvent(new Event('carchange')); },
+  get: (): Car | null => { const g = garageRead(); return g.cars[g.i] ?? null; },
+  /** Make `c` the current car (adding it if needed). Null removes the current car. */
+  set(c: Car | null) {
+    if (!c) { garage.remove(garage.index()); return; }
+    const g = garageRead(); const k = g.cars.findIndex((x) => same(x, c));
+    if (k < 0 && g.cars.length >= MAX_CARS) g.cars[g.i] = c; else if (k < 0) { g.cars.push(c); g.i = g.cars.length - 1; } else g.i = k;
+    garageWrite(g);
+  },
 };
 export const fitting = {
   get: () => read<{ mode: 'branch' | 'home' | 'none' }>('nacita-fit', { mode: 'branch' }),
@@ -194,27 +229,69 @@ function initMegaForms() {
   $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
 }
 
-/* ---------------- My Car ---------------- */
-let carDlg: HTMLElement, carForm: ReturnType<typeof bindCarSelects>, carOpener: Element | null = null;
+/* ---------------- My Car: chip menu (garage) + add dialog ---------------- */
+let carDlg: HTMLElement, carForm: ReturnType<typeof bindCarSelects>, carOpener: Element | null = null, carMenu: HTMLElement;
+const tireOf = (c: Car) => findModel(c)?.tires[0] ?? '';
 function paintCarChip() {
   const chip = $('.chip-car small'); if (!chip) return;
-  const c = mycar.get();
+  const c = mycar.get(); const n = garage.list().length;
   if (c) { chip.removeAttribute('data-i18n'); chip.textContent = carName(c, isAr()); } else { chip.setAttribute('data-i18n', 't.mycarv'); chip.textContent = isAr() ? ar['t.mycarv'] : 'Add your car'; }
+  $('.chip-car')?.classList.toggle('has', n > 0);
+  $$('[data-car-row]').forEach((r) => { const s = $('small', r); if (s) s.textContent = c ? carName(c, isAr()) : isAr() ? ar['t.mycarv'] : 'Add your car'; });
 }
-export function openCar() { carOpener = document.activeElement; carForm.set(mycar.get() ?? carForm.get()); carDlg.hidden = false; lockScroll(true); $('select', carDlg)?.focus(); }
+const ico = (id: string) => `<svg class="ic"><use href="#i-${id}"></use></svg>`;
+function paintMenu() {
+  const cars = garage.list(), cur = garage.index();
+  const rows = cars.map((c, k) => `<div class="gm-r${k === cur ? ' on' : ''}"><button type="button" class="gm-pick" data-gm-pick="${k}" aria-current="${k === cur}">${ico('car')}<span class="gm-t"><b>${esc(carName(c, isAr()))}</b><small><bdi dir="ltr">${esc(tireOf(c))}</bdi></small></span>${k === cur ? ico('check') : ''}</button><button type="button" class="gm-x" data-gm-del="${k}" aria-label="${esc(tr('car.rm1', 'Remove this car'))}">${ico('x')}</button></div>`).join('');
+  const full = garage.full();
+  carMenu.innerHTML = `<div class="gm-h"><span>${esc(tr('car.mine', 'Your cars'))}</span><button type="button" class="gm-c" data-gm-close aria-label="Close">${ico('x')}</button></div>${rows}`
+    + `<button type="button" class="gm-a" data-gm-add${full ? ' disabled' : ''}>${ico('plus')}<span>${esc(tr('car.add', 'Add another car'))}</span>${full ? `<small>${esc(tr('car.max', 'Up to 5 cars'))}</small>` : ''}</button>`
+    + `<button type="button" class="gm-a gm-z" data-gm-clear>${ico('x')}<span>${esc(cars.length > 1 ? tr('car.rmall', 'Remove all cars · see everything') : tr('car.rm', 'Remove car · see everything'))}</span></button>`;
+}
+function openMenu() {
+  paintMenu(); carMenu.hidden = false;
+  const chip = $('.chip-car')!, sheet = matchMedia('(max-width:1100px)').matches;
+  if (sheet) { carMenu.style.top = carMenu.style.left = ''; } else { const r = chip.getBoundingClientRect(); carMenu.style.top = r.bottom + 8 + 'px'; carMenu.style.left = Math.max(12, Math.min(r.right - 340, innerWidth - 352)) + 'px'; } $('.chip-car')?.setAttribute('aria-expanded', 'true'); if (matchMedia('(max-width:1100px)').matches) lockScroll(true); }
+function closeMenu() { if (carMenu.hidden) return; carMenu.hidden = true; $('.chip-car')?.setAttribute('aria-expanded', 'false'); if (matchMedia('(max-width:1100px)').matches) lockScroll(false); }
+function paintSize() { const el = $('#mycarSz'); if (el) el.innerHTML = `${ico('tire')}<span>${esc(tr('car.size', 'Your tire size'))}: <b><bdi dir="ltr">${esc(tireOf(carForm.get()))}</bdi></b></span>`; }
+/** Entry point for every "My car" button: no cars yet opens the add dialog, otherwise the garage menu. */
+export function openCar() { if (garage.list().length) { if (carMenu.hidden) openMenu(); else closeMenu(); } else openAddCar(); }
+export function openAddCar() {
+  closeMenu(); carOpener = document.activeElement; const first = !garage.list().length;
+  $('#mcarT')!.textContent = first ? tr('mycar.t', 'Add your car') : tr('car.add', 'Add another car');
+  carDlg.hidden = false; lockScroll(true); paintSize(); $('select', carDlg)?.focus();
+}
 function closeCar() { if (carDlg.hidden) return; carDlg.hidden = true; lockScroll(false); (carOpener as HTMLElement | null)?.focus?.(); }
 function initCar() {
-  carDlg = $('#mycar')!;
-  carForm = bindCarSelects(carDlg, mycar.get());
-  $('.chip-car')!.addEventListener('click', openCar);
-  $$('[data-open-car]').forEach((b) => b.addEventListener('click', openCar));
+  carDlg = $('#mycar')!; carMenu = $('#carMenu')!;
+  carForm = bindCarSelects(carDlg, null, paintSize);
+  $('.chip-car')!.addEventListener('click', (e) => { e.stopPropagation(); openCar(); });
+  $$('[data-open-car]').forEach((b) => b.addEventListener('click', () => { $('#drawer')?.classList.remove('open'); openCar(); }));
   $$('[data-mycar-close]').forEach((b) => b.addEventListener('click', closeCar));
-  $('#mycarSave')!.addEventListener('click', () => { mycar.set(carForm.get()); closeCar(); say(tr('car.saved', 'Car saved. We will show what fits.')); });
-  $('#mycarClear')!.addEventListener('click', () => { mycar.set(null); closeCar(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCar(); });
+  $('#mycarSave')!.addEventListener('click', () => {
+    const c = carForm.get(); const had = garage.list().length; const dup = garage.list().some((x) => same(x, c));
+    if (!garage.add(c)) { say(tr('car.maxmsg', 'Your garage is full. Remove a car to add another.')); return; }
+    closeCar(); say(dup ? tr('car.now', 'Switched to') + ' ' + carName(c, isAr()) : had ? tr('car.added', 'Car added. Showing what fits it.') : tr('car.saved', 'Car saved. We will show what fits.'));
+  });
+  carMenu.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const pick = t.closest<HTMLElement>('[data-gm-pick]'), del = t.closest<HTMLElement>('[data-gm-del]');
+    if (t.closest('[data-gm-close]')) closeMenu();
+    else if (pick) { const k = +pick.dataset.gmPick!; if (k !== garage.index()) { garage.activate(k); say(tr('car.now', 'Switched to') + ' ' + carName(garage.list()[k], isAr())); } closeMenu(); }
+    else if (del) { const k = +del.dataset.gmDel!; const last = garage.list().length === 1; garage.remove(k); if (last) { closeMenu(); say(tr('car.gone', 'Car removed. Showing everything.')); } else { paintMenu(); say(tr('car.gone1', 'Car removed.')); } }
+    else if (t.closest('[data-gm-add]')) { if (!garage.full()) openAddCar(); }
+    else if (t.closest('[data-gm-clear]')) { garage.clear(); closeMenu(); say(tr('car.gone', 'Car removed. Showing everything.')); }
+  });
+  addEventListener('click', (e) => { if (carMenu.hidden) return; const path = e.composedPath() as HTMLElement[]; if (!path.some((n) => n === carMenu || n.matches?.('.chip-car, [data-open-car]'))) closeMenu(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeCar(); closeMenu(); } });
+  addEventListener('scroll', () => { if (!carMenu.hidden && !matchMedia('(max-width:1100px)').matches) closeMenu(); }, { passive: true });
+  onLang(() => { paintCarChip(); paintSize(); if (!carMenu.hidden) paintMenu(); });
   paintCarChip();
 }
-reg({ 'car.saved': 'اتحفظت السيارة. هنعرض لك المناسب ليها.' });
+reg({
+  'car.saved': 'اتحفظت السيارة. هنعرض لك المناسب ليها.', 'car.added': 'اتضافت السيارة. هنعرض لك المناسب ليها.', 'car.now': 'اتبدّلت السيارة إلى', 'car.gone': 'اتشالت السيارة. بنعرض لك كل المنتجات.', 'car.gone1': 'اتشالت السيارة.',
+  'car.mine': 'سياراتك', 'car.add': 'ضيف سيارة تانية', 'car.max': 'لحد 5 سيارات', 'car.maxmsg': 'وصلت للحد الأقصى. شيل سيارة علشان تضيف غيرها.', 'car.rm1': 'شيل السيارة دي', 'car.rm': 'شيل السيارة · شوف كل المنتجات', 'car.rmall': 'شيل كل السيارات · شوف كل المنتجات', 'car.size': 'مقاس إطاراتك',
+});
 
 /* ---------------- branch dialog (shared with the Group page) ---------------- */
 const flat = [...branches.cairo.map(([e, a]) => ({ e, a, g: 1 })), ...branches.alex.map(([e, a]) => ({ e, a, g: 2 }))];

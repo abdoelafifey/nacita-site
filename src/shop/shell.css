@@ -72,3 +72,26 @@
 /* breadcrumb */
 .crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);padding-top:20px}
 .crumb a:hover{text-decoration:underline;text-underline-offset:3px}.crumb .ic{font-size:14px;color:var(--t3)}.crumb [aria-current]{color:var(--ink);font-weight:500}
+
+/* ---- garage menu (chip dropdown on desktop, bottom sheet on small screens) ---- */
+.carmenu{position:fixed;z-index:115;top:70px;left:12px;width:340px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:var(--sh-l);animation:up .25s var(--ease)}
+.carmenu[hidden]{display:none}
+.gm-h{display:none}
+.gm-r{display:flex;align-items:center;border-radius:14px}.gm-r.on{background:var(--subtle)}
+.gm-pick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px;text-align:start;border-radius:14px}
+.gm-pick>.ic:first-child{font-size:22px;flex:none}.gm-pick>.ic:last-child:not(:first-child){font-size:18px;flex:none;color:var(--brand-d)}
+.gm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gm-t b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gm-t small{font-size:13px;color:var(--t3)}
+.gm-x{width:36px;height:36px;margin-inline-end:6px;border-radius:50%;display:grid;place-items:center;color:var(--t3);flex:none}.gm-x:hover{background:#fff;color:var(--ink)}.gm-x .ic{font-size:16px}
+.gm-a{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;font-size:15px;font-weight:500;text-align:start}.gm-a:hover:not(:disabled){background:var(--subtle)}.gm-a .ic{font-size:20px;flex:none}.gm-a small{margin-inline-start:auto;color:var(--t3);font-size:13px;font-weight:400}.gm-a:disabled{color:var(--t3);cursor:not-allowed}
+.gm-z{color:var(--t2);border-top:1px solid var(--line);border-radius:0 0 14px 14px;margin-top:4px;padding-top:14px}
+.chip-car.has{border-color:var(--ink)}
+.mycar-sz{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--subtle);font-size:15px}.mycar-sz .ic{font-size:20px}.mycar-sz b{font-weight:600}
+.mycar .hdr{margin-bottom:0}
+.drawer .r-car{width:100%;text-align:start}.drawer .r-car>span{display:flex;flex-direction:column;gap:2px}.drawer .r-car small{font-size:14px;font-weight:400;color:var(--t3)}.drawer .r-car .ic{color:var(--ink)}
+@media (max-width:1100px){
+  .carmenu{top:auto;bottom:0;left:0;right:0;width:auto;border:0;border-radius:24px 24px 0 0;padding:8px 12px 20px;animation:sheet .3s var(--ease)}
+  .gm-h{display:flex;align-items:center;justify-content:space-between;padding:14px 8px 8px;font-weight:600;font-size:18px}
+  .gm-c{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.gm-c .ic{font-size:16px}
+  .gm-pick,.gm-a{padding:14px 12px}
+}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
