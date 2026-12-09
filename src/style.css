@@ -7,7 +7,7 @@
 
 :root{
   --green:#18AE50; --green-d:#0B5E2C; --green-m:#119443; --green-s:#DDF3E5; --green-l:#8FD9A8; --blue:#114D97; --blue-d:#0B3366; --lime:#A6CC39; --grey:#454F57;
-  --ink:#454F57;--deep:#133829; --page:#F4F2F3; --subtle:#ECEAEB; --line:#DEDCDD; --t2:#5C666D; --t3:#7E878D;
+  --ink:#14191C;--deep:#133829; --page:#F4F2F3; --subtle:#ECEAEB; --line:#DEDCDD; --t2:#454F57; --t3:#7E878D;
   --r:28px; --wrap:1320px; --pad:clamp(20px,4vw,48px);
   --font:'Open Sans Variable','Open Sans',system-ui,sans-serif;
 }
