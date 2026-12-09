@@ -95,3 +95,8 @@
   .gm-pick,.gm-a{padding:14px 12px}
 }
 @keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---- dropdown arrow: sits 16px from the edge, same as the text inset, in both directions ---- */
+.sel,.mycar-f select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314191C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/14px;padding-block:0;padding-inline:16px 44px;text-overflow:ellipsis}
+[dir=rtl] .sel,[dir=rtl] .mycar-f select{background-position:left 16px center}
+.mycar-f select{padding-inline:14px 40px}.mycar-f select,[dir=rtl] .mycar-f select{background-position-x:right 14px}[dir=rtl] .mycar-f select{background-position-x:left 14px}
