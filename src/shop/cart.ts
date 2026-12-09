@@ -1,5 +1,5 @@
 import './cart.css';
-import { $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, priceOrFree } from './shell';
+import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, priceOrFree } from './shell';
 import { carName } from './cars';
 import { reduce } from './motion';
 
@@ -61,8 +61,7 @@ const fld = (k: keyof Form, label: string, type = 'text', ph = '', ac = '') => `
 function s2() {
   const t = cart.totals(); const c = mycar.get(); const m = fit(); const ds = days();
   const when = m === 'none' ? '' : `<div class="card"><h3>${tr('ck.when', 'Appointment')}</h3>${m === 'branch' ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="lab">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>` : `<div class="two">${fld('area', tr('ck.area', 'Area'), 'text', '', 'address-level2')}${fld('addr', tr('ck.addr', 'Address'), 'text', tr('ck.addrp', 'Street, building, floor'), 'street-address')}</div>`}
-<span class="lab">${tr('ck.date', 'Day')}</span><div class="dts">${ds.map((d) => { const k = d.toISOString().slice(0, 10); return `<button type="button" class="dt${f.date === k ? ' on' : ''}" data-date="${k}"><small>${fmtD(d, { weekday: 'short' })}</small><b>${fmtD(d, { day: 'numeric' })}</b></button>`; }).join('')}</div>
-<span class="lab">${tr('ck.time', 'Time')}</span><div class="sls${errs.slot ? ' bad' : ''}">${slots.map(([a, , e, r]) => `<button type="button" class="sl${f.slot === a ? ' on' : ''}" data-slot="${a}">${isAr() ? r : e}</button>`).join('')}</div>${errs.slot ? `<em class="er">${errs.slot}</em>` : ''}</div>`;
+${whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]))}</div>`;
   const deliv = m === 'none' ? `<div class="card"><h3>${tr('ck.deliv', 'Delivery address')}</h3><div class="two">${fld('area', tr('ck.area', 'Area'), 'text', '', 'address-level2')}${fld('addr', tr('ck.addr', 'Address'), 'text', tr('ck.addrp', 'Street, building, floor'), 'street-address')}</div></div>` : '';
   return `<div class="ck-grid"><div class="main"><div class="card"><h3>${tr('ck.det', 'Your details')}</h3><div class="two">${fld('name', tr('ck.name', 'Full name'), 'text', '', 'name')}${fld('phone', tr('ck.phone', 'Mobile number'), 'tel', '01XXXXXXXXX', 'tel')}</div>${fld('email', tr('ck.email', 'Email (optional)'), 'email', '', 'email')}
 <div class="carrow"><svg class="ic"><use href="#i-car"></use></svg><span><small>${tr('ck.car', 'Your car')}</small><b>${c ? esc(carName(c, isAr())) : '—'}</b></span><button type="button" data-act="chcar">${c ? tr('ck.chcar', 'Change') : tr('ck.addcar', 'Add your car')}</button></div></div>${when}${deliv}
@@ -104,17 +103,20 @@ function validate2() {
   if (m === 'branch' && !branchName()) errs.branch = tr('ck.err.branch', 'Choose a branch first');
   if ((m === 'home' || m === 'none') && !f.addr.trim()) errs.addr = tr('ck.err.req', 'Required');
   if ((m === 'home' || m === 'none') && !f.area.trim()) errs.area = tr('ck.err.req', 'Required');
-  if (m !== 'none' && !f.date) f.date = days()[0].toISOString().slice(0, 10);
+  if (m !== 'none' && !f.date) f.date = isoDay(days()[0]);
   if (m !== 'none' && !f.slot) errs.slot = tr('ck.err.slot', 'Choose a time');
   return !Object.keys(errs).length;
 }
+document.addEventListener('change', (e) => {
+  const el = e.target as HTMLSelectElement;
+  if (el.matches('[data-datesel]')) { f.date = el.value; const sl = $<HTMLSelectElement>('[data-slotsel]'); if (sl && sl.selectedOptions[0]?.disabled) { f.slot = ''; sl.value = ''; } }
+  else if (el.matches('[data-slotsel]')) { f.slot = el.value; if (el.value) { delete errs.slot; el.closest('.fd')?.classList.remove('bad'); el.closest('.fd')?.querySelector('em')?.remove(); } }
+});
 document.addEventListener('click', (e) => {
   const t = e.target as Element;
   const g = t.closest<HTMLElement>('[data-go]'); if (g) { const n = +g.dataset.go! as Step; if (n === 3 && step === 2) { if (!validate2()) { render(); $('.bad')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } save(); } go(n); return; }
   const q = t.closest<HTMLElement>('[data-q]'); if (q) { const id = q.closest<HTMLElement>('.ln2')!.dataset.id!; const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); return; }
   if (t.closest('[data-rm]')) { cart.remove(t.closest<HTMLElement>('.ln2')!.dataset.id!); return; }
-  const dt = t.closest<HTMLElement>('[data-date]'); if (dt) { f.date = dt.dataset.date!; $$('.dt').forEach((x) => x.classList.toggle('on', x === dt)); return; }
-  const sl = t.closest<HTMLElement>('[data-slot]'); if (sl) { f.slot = sl.dataset.slot!; delete errs.slot; $$('.sl').forEach((x) => x.classList.toggle('on', x === sl)); $('.sls')?.classList.remove('bad'); $('.er')?.remove(); return; }
   const pv = t.closest<HTMLElement>('[data-prov]'); if (pv) { prov = pv.dataset.prov!; $$('.pv').forEach((x) => x.classList.toggle('on', x === pv)); return; }
   const mo = t.closest<HTMLElement>('[data-mo]'); if (mo) { months = +mo.dataset.mo!; render(); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }

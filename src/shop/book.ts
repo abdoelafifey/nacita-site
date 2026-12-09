@@ -1,6 +1,6 @@
 import './cart.css';
 import './book.css';
-import { $, $$, boot, reg, tr, isAr, esc, gsap, mycar, onLang, setTitle, money, branchName, openCar, say } from './shell';
+import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, gsap, mycar, onLang, setTitle, money, branchName, openCar, say } from './shell';
 import { carName } from './cars';
 import { reduce } from './motion';
 
@@ -55,7 +55,7 @@ function render(anim = false) {
   const c = mycar.get(); const br = branchName(); const ds = days();
   const cards = svcs.map((s) => `<label class="svc${sel.has(s.id) ? ' on' : ''}"><input type="checkbox" value="${s.id}"${sel.has(s.id) ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#${s.ic}"></use></svg></span><span class="ft"><b>${tr('sv.' + s.id, s.en)}</b><small>${tr('sd.' + s.id, s.sd)}</small></span><span class="pz">${s.free ? tr('sd.free', 'Free') : s.price ? `${tr('bk.from', 'from')} ${money(s.price)}` : `<small>${tr('bk.req', 'On request')}</small>`}</span><i><svg class="ic"><use href="#i-check"></use></svg></i></label>`).join('');
   const wh = `<div class="fopts"><label class="fo${where === 'branch' ? ' on' : ''}"><input type="radio" name="where" value="branch"${where === 'branch' ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#i-pin"></use></svg></span><span class="ft"><b>${tr('bk.branch', 'At a NACITA branch')}</b><small>${tr('bk.branchp', 'Come to any of our 16 branches')}</small><button type="button" class="pick" data-pick-branch>${br ? esc(br) + ' · ' + tr('bk.chg', 'Change') : tr('bk.pick', 'Choose branch')}</button></span><i></i></label><label class="fo${where === 'home' ? ' on' : ''}"><input type="radio" name="where" value="home"${where === 'home' ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#i-van"></use></svg></span><span class="ft"><b>${tr('bk.home2', 'Mobile Workshop')}</b><small>${tr('bk.homep', 'We come to your home or office')}</small></span><i></i></label></div>${errs.branch ? `<em class="er">${errs.branch}</em>` : ''}${where === 'home' ? `<div class="two">${fld('area', tr('bk.area', 'Area'), 'text', '', 'address-level2')}${fld('addr', tr('bk.addr', 'Address'), 'text', tr('bk.addrp', 'Street, building, floor'), 'street-address')}</div>` : ''}`;
-  const when = `<span class="lab">${tr('bk.date', 'Day')}</span><div class="dts">${ds.map((d) => { const k = d.toISOString().slice(0, 10); return `<button type="button" class="dt${f.date === k ? ' on' : ''}" data-date="${k}"><small>${fmtD(d, { weekday: 'short' })}</small><b>${fmtD(d, { day: 'numeric' })}</b></button>`; }).join('')}</div><span class="lab">${tr('bk.time', 'Time')}</span><div class="sls${errs.slot ? ' bad' : ''}">${slots.map(([a, e, r]) => `<button type="button" class="sl${f.slot === a ? ' on' : ''}" data-slot="${a}">${isAr() ? r : e}</button>`).join('')}</div>${errs.slot ? `<em class="er">${errs.slot}</em>` : ''}`;
+  const when = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, e, r]) => [a, +a, e, r] as [string, number, string, string]));
   const you = `<div class="two">${fld('name', tr('bk.name', 'Full name'), 'text', '', 'name')}${fld('phone', tr('bk.phone', 'Mobile number'), 'tel', '01XXXXXXXXX', 'tel')}</div><div class="carrow"><svg class="ic"><use href="#i-car"></use></svg><span><small>${tr('bk.car', 'Your car')}</small><b>${c ? esc(carName(c, isAr())) : '—'}</b></span><button type="button" data-act="chcar">${c ? tr('bk.chcar', 'Change') : tr('bk.addcar', 'Add your car')}</button></div>${fld('note', tr('bk.note', 'Notes (optional)'))}`;
   const n = (i: number, t: string, b: string, bad = '') => `<section class="card sec${bad}"><h3><i>${i}</i>${t}</h3>${b}</section>`;
   root.innerHTML = `<div class="bk-h"><h1 class="h2">${tr('bk.h', 'Book a service')}</h1><p>${tr('bk.p', 'Pick the service, the place and the time. We call you the same day to confirm.')}</p></div><div class="ck-grid"><div class="main">${n(1, tr('bk.1', 'What do you need?'), `<div class="svcs">${cards}</div>${errs.svc ? `<em class="er">${errs.svc}</em>` : ''}`)}${n(2, tr('bk.2', 'Where?'), wh)}${n(3, tr('bk.3', 'When?'), when)}${n(4, tr('bk.4', 'Your details'), you)}</div>${summary()}</div>`;
@@ -70,16 +70,19 @@ function validate() {
   if (!sel.size) errs.svc = tr('bk.err.svc', 'Pick a service');
   if (where === 'branch' && !branchName()) errs.branch = tr('bk.err.branch', 'Choose a branch first');
   if (where === 'home') { if (!f.area.trim()) errs.area = tr('bk.err.req', 'Required'); if (!f.addr.trim()) errs.addr = tr('bk.err.req', 'Required'); }
-  if (!f.date) f.date = days()[0].toISOString().slice(0, 10);
+  if (!f.date) f.date = isoDay(days()[0]);
   if (!f.slot) errs.slot = tr('bk.err.slot', 'Choose a time');
   if (!f.name.trim()) errs.name = tr('bk.err.req', 'Required');
   if (!/^(\+?20|0)?1[0125]\d{8}$/.test(f.phone.replace(/\s|-/g, ''))) errs.phone = tr('bk.err.phone', 'Enter a valid mobile number');
   return !Object.keys(errs).length;
 }
+document.addEventListener('change', (e) => {
+  const el = e.target as HTMLSelectElement;
+  if (el.matches('[data-datesel]')) { f.date = el.value; const sl = $<HTMLSelectElement>('[data-slotsel]'); if (sl && sl.selectedOptions[0]?.disabled) { f.slot = ''; sl.value = ''; } }
+  else if (el.matches('[data-slotsel]')) { f.slot = el.value; if (el.value) { delete errs.slot; el.closest('.fd')?.classList.remove('bad'); el.closest('.fd')?.querySelector('em')?.remove(); } }
+});
 document.addEventListener('click', (e) => {
   const t = e.target as Element;
-  const dt = t.closest<HTMLElement>('[data-date]'); if (dt) { f.date = dt.dataset.date!; $$('.dt').forEach((x) => x.classList.toggle('on', x === dt)); return; }
-  const sl = t.closest<HTMLElement>('[data-slot]'); if (sl) { f.slot = sl.dataset.slot!; delete errs.slot; $$('.sl').forEach((x) => x.classList.toggle('on', x === sl)); $('.sls')?.classList.remove('bad'); $('.er')?.remove(); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }
   if (t.closest('[data-again]')) { done = false; sel = new Set(); f.date = ''; f.slot = ''; render(true); scrollTo(0, 0); return; }
   if (t.closest('[data-submit]')) { if (!validate()) { render(); $('.bad, .er')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } ref = 'BK-' + Math.floor(100000 + Math.random() * 900000); done = true; render(); scrollTo(0, 0); }

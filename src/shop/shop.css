@@ -144,7 +144,7 @@ ul{list-style:none}
 .cell.fit:hover{background:none}
 .fit-t{display:flex;gap:4px;background:rgba(0,0,0,.06);border-radius:999px;padding:3px}
 .fit-t button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:6px 10px;font-weight:500;font-size:14px;color:var(--t2);border:1px solid transparent;white-space:nowrap}
-.fit-t button .ic{font-size:16px}.fit-t button.on{background:#fff;color:var(--ink);border:1px dashed var(--ink)}
+.fit-t button .ic{font-size:16px}.fit-t button.on{background:#fff;color:var(--ink);border:1px dashed var(--brand)}
 .fields .sp{flex:1}
 .fields .btn{padding:16px 24px;margin-inline-start:16px}
 .cfoot{display:flex;align-items:center;gap:24px;padding:0 12px 4px;font-size:14px;line-height:1.25}

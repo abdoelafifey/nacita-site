@@ -380,8 +380,18 @@ export const openMini = () => { mcd.classList.add('open'); mcd.setAttribute('ari
 export const closeMini = () => { if (!mcd.classList.contains('open')) return; mcd.classList.remove('open'); mcd.setAttribute('aria-hidden', 'true'); lockScroll(false); };
 reg({
   'mc.empty': 'سلتك فاضية لسه', 'mc.emptyp': 'اختار إطارات أو بطارية وهنركّبها لك.', 'mc.shop': 'تسوّق الإطارات', 'mc.free1': 'ضيف إطار كمان والرابع مجانًا', 'mc.free2': 'الإطار الرابع مجانًا ✓', 'mc.rm': 'إزالة', 'added': 'اتضاف للسلة', 'view': 'شوف السلة', 'p.free': 'إطار مجاني',
-  'cmp.max': 'تقدر تقارن 4 منتجات بس', 'free': 'مجانًا', 'wish.view': 'شوف المفضلة', 'n.wish': 'المفضلة',
+  'cmp.max': 'تقدر تقارن 4 منتجات بس', 'free': 'مجانًا', 'wish.view': 'شوف المفضلة', 'wh.day': 'اليوم', 'wh.time': 'الميعاد', 'wh.pick': 'اختار', 'wh.today': 'النهارده', 'wh.tom': 'بكرة', 'n.wish': 'المفضلة',
 });
+export const isoDay = (d: Date) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
+/** Day + time as two side-by-side selects. ds: days offered; sl: [key, startHour, EN label, AR label]. */
+export function whenFields(date: string, slot: string, errSlot: string | undefined, ds: Date[], sl: [string, number, string, string][]) {
+  const iso = isoDay;
+  const today = iso(new Date()), tom = iso(new Date(Date.now() + 864e5));
+  const lbl = (d: Date) => { const k = iso(d); const loc = isAr() ? 'ar-EG-u-nu-latn' : 'en-GB'; const dm = d.toLocaleDateString(loc, { day: 'numeric', month: 'short' }); return k === today ? tr('wh.today', 'Today') : k === tom ? tr('wh.tom', 'Tomorrow') : `${d.toLocaleDateString(loc, { weekday: 'short' })} ${dm}`; };
+  const late = (h: number) => date === today && h <= new Date().getHours() + 1;
+  return `<div class="two when"><label class="fd"><span>${tr('wh.day', 'Day')}</span><select class="sel" data-datesel>${ds.map((d) => `<option value="${iso(d)}"${iso(d) === date ? ' selected' : ''}>${lbl(d)}</option>`).join('')}</select></label>
+<label class="fd${errSlot ? ' bad' : ''}"><span>${tr('wh.time', 'Time')}</span><select class="sel" data-slotsel><option value=""${slot ? '' : ' selected'}>${tr('wh.pick', 'Select')}</option>${sl.map(([k, h, e, r]) => `<option value="${k}"${slot === k ? ' selected' : ''}${late(h) ? ' disabled' : ''}>${isAr() ? r : e}</option>`).join('')}</select>${errSlot ? `<em>${errSlot}</em>` : ''}</label></div>`;
+}
 export function paintWish() {
   const n = wish.get().length; const b = $('#wishN');
   if (b) { b.textContent = String(n); b.hidden = n === 0; }

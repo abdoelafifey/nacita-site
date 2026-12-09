@@ -10,7 +10,7 @@
 .sz i{font-style:normal;font-size:56px;font-weight:300;color:var(--t3);line-height:1}
 .sz button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 20px;border-radius:20px;border:2px solid transparent;transition:background .25s,border-color .25s,transform .35s var(--ease)}
 .sz button b{font-size:64px;font-weight:600;line-height:1;letter-spacing:-.03em}.sz button small{font-size:13px;color:var(--t2);height:16px;font-weight:600}
-.sz button:hover{transform:translateY(-4px);background:#fff}.sz button.on{background:#fff;border-color:var(--ink)}.sz button.on b{color:var(--brand-d)}
+.sz button:hover{transform:translateY(-4px);background:#fff}.sz button.on{background:#fff;border-color:var(--brand)}.sz button.on b{color:var(--brand-d)}
 .pexp{display:flex;flex-direction:column;gap:6px;padding:24px 4px 6px;min-height:120px}.pexp b{font-size:22px}.pexp p{color:var(--t2);max-width:620px;font-size:17px}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .tf{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;max-width:760px}.tf .btn{height:52px}
