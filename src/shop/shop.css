@@ -490,3 +490,31 @@ body.is-compare .tray{display:none}
   .mw-card>img.ph{max-width:none;width:calc(100% + 48px)!important}
   .stuck a{white-space:nowrap}
 }
+
+/* ---- mobile: toast, tray, cards, review frame, mobile workshop ---- */
+@media (max-width:900px){
+  .tray{bottom:calc(var(--dock,62px) + 10px)}
+  .toast{top:auto;left:12px;right:12px;bottom:calc(var(--dockt,62px) + 12px);transform:translateY(8px);justify-content:flex-start;box-shadow:0 12px 32px rgba(20,25,28,.22)}
+  .toast.on{transform:none}
+  .toast a{margin-inline-start:auto;font-weight:600;text-decoration:underline;white-space:nowrap}
+  /* review card: no more clipping */
+  .tph{height:auto;aspect-ratio:auto;max-height:none;overflow:visible;border-radius:0;display:flex;flex-direction:column}
+  .tph>img{height:240px;border-radius:24px}
+  .rev{position:relative;left:auto;right:auto;bottom:auto;width:auto;max-width:none;margin:-56px 12px 0;padding:20px;box-shadow:0 14px 36px -12px rgba(20,25,28,.28)}
+  [dir=rtl] .rev{left:auto;right:auto}
+  .rev blockquote{font-size:18px}
+  /* mobile workshop */
+  .mw-card{padding:24px 20px 20px}
+  .mw-copy{gap:14px;width:100%}
+  .mw-btns{flex-direction:column;align-items:stretch;gap:12px;width:100%;padding-top:4px}
+  .mw-btns .btn{justify-content:center;width:100%}
+  .mw-btns .tlink{justify-content:center}
+  .mw-card>img.ph{max-width:100%;width:100%!important;height:auto;aspect-ratio:16/10;margin:20px 0 0!important;border-radius:16px;object-position:72% center}
+  .stuck{margin:12px 0 0;border-radius:16px}
+}
+@media (max-width:640px){
+  /* shorter product cards in carousels / related */
+  .pc .pm{height:216px}
+  .pc .pm img{top:26px;width:190px;height:164px}
+  .pc .pi{padding-top:14px}
+}

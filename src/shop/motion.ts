@@ -78,7 +78,17 @@ function headerBehaviour() {
   const hd = document.getElementById('hd'); if (!hd) return;
   const root = document.documentElement;
   let last = scrollY, hidden = false;
-  const set = () => { root.style.setProperty('--stick', hidden ? '16px' : `${hd.offsetHeight + 16}px`); };
+  const set = () => { root.style.setProperty('--stick', hidden ? '16px' : `${hd.offsetHeight + 16}px`); root.style.setProperty('--stick0', hidden ? '0px' : `${hd.offsetHeight - 1}px`); };
+  /* bottom dock: tab bar + sticky buy bar + compare tray, measured so nothing floats with a gap */
+  const vis = (e: Element | null) => (e && getComputedStyle(e).display !== 'none' && !(e as HTMLElement).hidden ? (e as HTMLElement).offsetHeight : 0);
+  const dock = () => {
+    const tb = vis(document.querySelector('.tabbar')), sb = vis(document.getElementById('sbuy')), tr = vis(document.getElementById('tray'));
+    root.style.setProperty('--tbh', `${tb}px`); root.style.setProperty('--sbh', `${sb}px`);
+    root.style.setProperty('--dock', `${tb + sb}px`); root.style.setProperty('--dockt', `${tb + sb + (tr ? tr + 10 : 0)}px`);
+  };
+  let dq = 0; const qd = () => { cancelAnimationFrame(dq); dq = requestAnimationFrame(dock); };
+  new MutationObserver(qd).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  addEventListener('resize', qd); addEventListener('load', qd); qd();
   const tick = () => {
     const y = scrollY, dy = y - last;
     const busy = hd.querySelector('.nav > li.open') || document.getElementById('drawer')?.classList.contains('open') || hd.contains(document.activeElement) && document.activeElement instanceof HTMLInputElement;

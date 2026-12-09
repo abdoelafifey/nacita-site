@@ -157,3 +157,10 @@
 /* PDP installments: undo collided .inst rules from shop.css (home strip) */
 .pdp .inst{align-items:stretch;justify-content:flex-start;font-size:inherit;font-weight:inherit;flex-wrap:nowrap}
 #buy{display:flex;flex-direction:column;gap:10px}
+/* sticky stack with no dead space */
+.subnav{top:var(--stick0,0)}
+@media (max-width:900px){
+  .stickybuy{bottom:calc(var(--tbh,62px) - 1px)}
+  .is-pdp .tray{bottom:calc(var(--dock,124px) + 10px)}
+  .is-pdp .toast{bottom:calc(var(--dockt,124px) + 12px)}
+}
