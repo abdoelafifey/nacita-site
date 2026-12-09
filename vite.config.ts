@@ -16,6 +16,6 @@ export default defineConfig({
   plugins: [partials()],
   build: {
     target: 'es2020',
-    rollupOptions: { input: Object.fromEntries([['main', 'index.html'], ...['', 'products', 'product', 'cart', 'book', 'compare', 'help'].map((d) => [d || 'shop', `shop/${d ? d + '/' : ''}index.html`])].map(([k, v]) => [k, resolve(__dirname, v)])) },
+    rollupOptions: { input: Object.fromEntries([['main', 'index.html'], ...['', 'products', 'product', 'cart', 'book', 'compare', 'help', 'branches', 'services', 'service', 'inspection', 'mobile-workshop', 'contact', 'blog', 'news', 'post', 'brands'].map((d) => [d || 'shop', `shop/${d ? d + '/' : ''}index.html`])].map(([k, v]) => [k, resolve(__dirname, v)])) },
   },
 });
