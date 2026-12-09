@@ -22,7 +22,7 @@
 .pc .pa{margin-top:auto}
 .pc .stars{display:inline-flex;gap:1px;color:var(--deal)}
 .stars .ic{font-size:14px;fill:none;stroke:var(--deal)}.stars .ic.on{fill:var(--deal)}
-.fitchip{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:var(--ink);border-radius:999px;padding:3px 10px 3px 8px;font-weight:600;font-size:12px;line-height:1.3}
+.fitchip{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:var(--deep);border-radius:999px;padding:3px 10px 3px 8px;font-weight:600;font-size:12px;line-height:1.3}
 .fitchip .ic{font-size:13px;stroke-width:2.5}
 .pc .pi .sv{font-size:13px;color:var(--t2)}
 .pc .sv .ltr{display:inline}
