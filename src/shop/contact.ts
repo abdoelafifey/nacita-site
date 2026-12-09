@@ -13,15 +13,15 @@ reg({
   'ct.send': 'ابعت الرسالة', 'ct.ok': 'وصلت رسالتك. هنكلمك قريب.',
   'ct.br': 'زور أقرب فرع', 'ct.brp': '16 فرع في القاهرة والجيزة والإسكندرية.', 'ct.brb': 'شوف الفروع',
 });
-const render = () => hero({ img: '/img/f/hero.webp', pos: '50% 45%', crumbs: [[tr('x.home', 'Home'), '/shop/'], [tr('ct.crumb', 'Contact')]], title: tr('ct.h', 'Talk to us.<br>We are listening.'), lead: tr('ct.p', 'Call or send a message and our team replies as soon as possible.') })
-  + `<section class="xs"><div class="wrap"><div class="xg" style="--c:3">
-<a class="xc rv" href="tel:19725"><span class="ico">${ic('phone')}</span><h3>${tr('ct.c1', 'Call us')}</h3><p class="big">19725</p><p>${tr('ct.c1s', 'Customer service')}</p></a>
-<a class="xc rv" href="#"><span class="ico">${ic('wa')}</span><h3>${tr('ct.c2', 'WhatsApp')}</h3><p class="big">${tr('ct.c2p', 'Send us a message')}</p><p>${tr('ct.c2s', 'Quick replies')}</p></a>
-<a class="xc rv" href="mailto:info@nacitaautocare.com"><span class="ico">${ic('mail')}</span><h3>${tr('ct.c3', 'Email')}</h3><p class="big ltr">info@nacitaautocare.com</p><p>${tr('ct.c3s', 'Questions and partnerships')}</p></a></div></div></section>
-<section class="xs sub"><div class="wrap xfq"><div class="rv"><h2 class="h3">${tr('ct.fh', 'Send us a message')}</h2><p>${tr('ct.fp', 'Write to us and we will get back to you.')}</p></div>
-<form class="ct-f rv" id="cf" novalidate><label><span>${tr('ct.n', 'Name')}</span><input name="n" required autocomplete="name"/></label><label><span>${tr('ct.ph', 'Mobile number')}</span><input name="p" required type="tel" inputmode="tel" autocomplete="tel"/></label>
+const chan = `<div class="chn"><a class="rv" href="tel:19725"><span class="ico">${ic('phone')}</span><div><small>${tr('ct.c1s', 'Customer service')}</small><b>19725</b></div>${ic('arr')}</a>
+<a class="rv" href="#"><span class="ico">${ic('wa')}</span><div><small>${tr('ct.c2s', 'Quick replies')}</small><b>${tr('ct.c2', 'WhatsApp')}</b></div>${ic('arr')}</a>
+<a class="rv" href="mailto:info@nacitaautocare.com"><span class="ico">${ic('mail')}</span><div><small>${tr('ct.c3s', 'Questions and partnerships')}</small><b class="ltr">info@nacitaautocare.com</b></div>${ic('arr')}</a></div>`;
+const render = () => hero({ v: 'light', aside: chan, crumbs: [[tr('x.home', 'Home'), '/shop/'], [tr('ct.crumb', 'Contact')]], title: tr('ct.h', 'Talk to us.<br>We are listening.'), lead: tr('ct.p', 'Call or send a message and our team replies as soon as possible.') })
+  + `<section class="xs"><div class="wrap xsp"><div class="xsp-t rv"><h2 class="h3">${tr('ct.fh', 'Send us a message')}</h2><p>${tr('ct.fp', 'Write to us and we will get back to you.')}</p>
+<form class="ct-f" id="cf" novalidate><label><span>${tr('ct.n', 'Name')}</span><input name="n" required autocomplete="name"/></label><label><span>${tr('ct.ph', 'Mobile number')}</span><input name="p" required type="tel" inputmode="tel" autocomplete="tel"/></label>
 <label><span>${tr('ct.t', 'Topic')}</span><select name="t">${[1, 2, 3, 4].map((i) => `<option>${tr('ct.t' + i, ['', 'Product question', 'Book a service', 'Request a quote', 'Something else'][i])}</option>`).join('')}</select></label>
-<label><span>${tr('ct.m', 'Your message')}</span><textarea name="m" rows="4"></textarea></label><button class="btn btn-brand" type="submit">${tr('ct.send', 'Send message')}</button></form></div></section>`
+<label><span>${tr('ct.m', 'Your message')}</span><textarea name="m" rows="4"></textarea></label><button class="btn btn-brand" type="submit">${tr('ct.send', 'Send message')}</button></form></div>
+<div class="xsp-m rv"><img src="/img/team.webp" alt="" loading="lazy" style="object-position:50% 40%"/></div></div></section>`
   + ctaBand({ img: '/img/showroom.webp', pos: '50% 60%', title: tr('ct.br', 'Visit your nearest branch'), lead: tr('ct.brp', '16 branches across Cairo, Giza and Alexandria.'), ctas: `<a class="btn btn-brand" href="/shop/branches/">${tr('ct.brb', 'See branches')}</a>` });
 page(render, () => $('#cf')!.addEventListener('submit', (e) => {
   e.preventDefault(); const f = e.target as HTMLFormElement; const bad = ['n', 'p'].filter((k) => !(f.elements.namedItem(k) as HTMLInputElement).value.trim());

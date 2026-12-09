@@ -10,7 +10,7 @@ export type Svc = {
 
 export const svcs: Svc[] = [
   {
-    id: 'tires', book: 'fitting', img: '/img/f/cat-tires.webp', pos: '50% 50%', ic: 'tire', price: null,
+    id: 'tires', book: 'fitting', img: '/img/x/s-fitting.webp', pos: '50% 50%', ic: 'tire', price: null,
     title: { en: 'Tire fitting', ar: 'تركيب الإطارات' },
     lead: { en: 'New tires fitted properly: mounted, balanced and checked before you drive off.', ar: 'بنركّب إطاراتك الجديدة صح: تركيب، وزن، وفحص قبل ما تمشي.' },
     short: { en: 'New or existing tires, mounted and balanced by certified technicians.', ar: 'إطارات جديدة أو قديمة، تتركّب وتتوزن على إيد فنيين معتمدين.' },
@@ -21,7 +21,7 @@ export const svcs: Svc[] = [
     priceNote: { en: 'Free at any branch with tires bought from us', ar: 'مجاني في أي فرع مع الإطارات اللي بتشتريها منّا' },
   },
   {
-    id: 'balancing', book: 'balancing', img: '/img/f/svc-balancing.webp', pos: '55% 45%', ic: 'tire', price: 250,
+    id: 'balancing', book: 'balancing', img: '/img/x/s-balancing.webp', pos: '50% 50%', ic: 'tire', price: 250,
     title: { en: 'Wheel balancing', ar: 'ترصيص الكفرات' },
     lead: { en: 'A smooth ride and even tire wear, from a precise spin balance on every wheel.', ar: 'مشوار هادي وإطارات بتتآكل بالتساوي، بترصيص دقيق لكل عجلة.' },
     short: { en: 'Precise balancing for a steady ride.', ar: 'ترصيص دقيق عشان عربيتك تمشي ثابتة.' },
@@ -32,7 +32,7 @@ export const svcs: Svc[] = [
     priceNote: { en: 'Per car · vehicle inspection included', ar: 'للعربية · الفحص مشمول' },
   },
   {
-    id: 'alignment', book: 'alignment', img: '/img/f/svc-alignment.webp', pos: '50% 50%', ic: 'car', price: 150,
+    id: 'alignment', book: 'alignment', img: '/img/x/s-alignment.webp', pos: '50% 50%', ic: 'car', price: 150,
     title: { en: 'Wheel alignment', ar: 'ضبط الزوايا' },
     lead: { en: 'Set the angles so tires wear evenly and the car tracks straight.', ar: 'بنضبط زوايا العجل عشان الإطارات تعيش أكتر والعربية تمشي مستقيمة.' },
     short: { en: 'Set the angles so tires last longer.', ar: 'ضبط زوايا العجل عشان الإطارات تعيش أكتر.' },
@@ -43,7 +43,7 @@ export const svcs: Svc[] = [
     priceNote: { en: 'Per car · vehicle inspection included', ar: 'للعربية · الفحص مشمول' },
   },
   {
-    id: 'nitrogen', book: 'nitrogen', img: '/img/f/svc-nitrogen.webp', pos: '50% 50%', ic: 'oil', price: 300,
+    id: 'nitrogen', book: 'nitrogen', img: '/img/x/s-nitrogen.webp', pos: '50% 50%', ic: 'oil', price: 300,
     title: { en: 'Nitrogen inflation', ar: 'نفخ بالنيتروجين' },
     lead: { en: 'Steadier pressure and fewer top-ups, especially in the heat and on long trips.', ar: 'ضغط أثبت ومرات نفخ أقل، خصوصًا في الحر وعلى السفر.' },
     short: { en: 'Nitrogen for steadier pressure.', ar: 'نفخ بالنيتروجين لضغط ثابت.' },
@@ -54,7 +54,7 @@ export const svcs: Svc[] = [
     priceNote: { en: 'Per car · vehicle inspection included', ar: 'للعربية · الفحص مشمول' },
   },
   {
-    id: 'nontire', book: 'battery', img: '/img/f/svc-repair.webp', pos: '50% 40%', ic: 'bat', price: 500,
+    id: 'nontire', book: 'battery', img: '/img/x/s-battery.webp', pos: '50% 50%', ic: 'bat', price: 500,
     title: { en: 'Battery, A/C and more', ar: 'بطارية وتكييف وأكتر' },
     lead: { en: 'Battery testing and fitting, A/C recharging, oil changes and brake checks, all in one visit.', ar: 'فحص وتركيب بطاريات، وشحن تكييف، وتغيير زيت، وفحص فرامل، كله في زيارة واحدة.' },
     short: { en: 'Batteries, A/C recharging, oil changes and brake checks.', ar: 'بطاريات، وشحن تكييف، وتغيير زيت، وفحص فرامل.' },

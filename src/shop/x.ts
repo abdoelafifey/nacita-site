@@ -14,14 +14,18 @@ export const crumb = (items: [string, string?][]) =>
     .map(([t, h], i) => (i === items.length - 1 ? `<span aria-current="page">${t}</span>` : `<a href="${h}">${t}</a>${ic('chevr', 'flip')}`))
     .join('')}</nav>`;
 
-type HeroOpts = { img: string; pos?: string; crumbs: [string, string?][]; title: string; lead: string; ctas?: string; stats?: [number, string, string?][] };
+type HeroOpts = { img?: string; pos?: string; crumbs: [string, string?][]; title: string; lead: string; ctas?: string; stats?: [number, string, string?][]; v?: 'full' | 'split' | 'ink' | 'light'; aside?: string; below?: string };
 export function hero(o: HeroOpts) {
   const stats = o.stats?.length
     ? `<div class="xh-stat">${o.stats.map(([n, l, sfx]) => `<div><b data-count="${n}" data-sfx="${sfx ?? ''}">${n}${sfx ?? ''}</b><span>${l}</span></div>`).join('')}</div>`
     : '';
+  const v = o.v ?? 'full';
+  if (v !== 'full')
+    return `<header class="xh xh--${v}"><div class="xh-top wrap">${crumb(o.crumbs)}</div>
+<div class="xh-grid wrap"><div class="xh-l rv"><h1 class="xh-h">${o.title}</h1><p class="xh-p">${o.lead}</p>${o.ctas ? `<div class="xh-cta">${o.ctas}</div>` : ''}${stats}</div>${o.aside ? `<div class="xh-r rv">${o.aside}</div>` : ''}</div>${o.below ?? ''}</header>`;
   return `<header class="xh"><div class="xh-bg"><img src="${o.img}" alt="" style="object-position:${o.pos ?? '50% 50%'}" fetchpriority="high"/></div>
 <div class="xh-top wrap">${crumb(o.crumbs)}</div>
-<div class="xh-in wrap"><h1 class="xh-h">${o.title}</h1><div class="xh-row"><p class="xh-p">${o.lead}</p>${stats}${o.ctas ? `<div class="xh-cta">${o.ctas}</div>` : ''}</div></div></header>`;
+<div class="xh-in wrap"><h1 class="xh-h">${o.title}</h1><div class="xh-row"><p class="xh-p">${o.lead}</p>${stats}${o.ctas ? `<div class="xh-cta">${o.ctas}</div>` : ''}</div>${o.aside ?? ''}</div></header>`;
 }
 
 export function ctaBand(o: { img: string; pos?: string; title: string; lead: string; ctas: string }) {
@@ -53,6 +57,11 @@ export function motion(root: ParentNode = document) {
   if (reduce) return;
   $$('.xh-bg', root as HTMLElement).forEach((b) => {
     const t = gsap.fromTo(b, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: b.closest('.xh'), start: 'top top', end: 'bottom top', scrub: true } });
+    if (t.scrollTrigger) triggers.push(t.scrollTrigger);
+  });
+  $$('[data-par]', root as HTMLElement).forEach((el) => {
+    const k = Number(el.dataset.par);
+    const t = gsap.fromTo(el, { y: -k }, { y: k, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     if (t.scrollTrigger) triggers.push(t.scrollTrigger);
   });
   $$('.xsp-m img', root as HTMLElement).forEach((im) => {
