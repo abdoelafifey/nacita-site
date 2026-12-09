@@ -22,6 +22,7 @@ const pages: Record<string, [string, string]> = {
   '/shop/product/': [`Product · ${BRAND}`, 'Product details, fitment for your car, and free fitting at any NACITA AutoCare branch.'],
   '/shop/cart/': [`Cart · ${BRAND}`, 'Review your order, choose where to get it fitted and pick a time.'],
   '/shop/book/': [`Book a service · ${BRAND}`, 'Book tire fitting, balancing, alignment and more at a NACITA AutoCare branch or with the Mobile Workshop.'],
+  '/shop/wishlist/': [`Wishlist · ${BRAND}`, 'The tires, batteries and oil you saved, all in one place.'],
   '/shop/compare/': [`Compare products · ${BRAND}`, 'Compare tires or batteries side by side: size, brand, warranty and price.'],
   '/shop/help/': [`Help and order tracking · ${BRAND}`, 'Answers about orders, fitting, returns and payments, and a way to track your order.'],
   '/shop/branches/': [`Branches in Cairo, Giza and Alexandria · ${BRAND}`, 'Find your nearest NACITA AutoCare branch, see it on the map and book a visit.'],
@@ -62,6 +63,6 @@ export default defineConfig({
   plugins: [partials(), seo()],
   build: {
     target: 'es2020',
-    rollupOptions: { input: Object.fromEntries([['main', 'index.html'], ...['', 'products', 'product', 'cart', 'book', 'compare', 'help', 'branches', 'services', 'service', 'inspection', 'mobile-workshop', 'contact', 'blog', 'news', 'post', 'brands'].map((d) => [d || 'shop', `shop/${d ? d + '/' : ''}index.html`])].map(([k, v]) => [k, resolve(__dirname, v)])) },
+    rollupOptions: { input: Object.fromEntries([['main', 'index.html'], ...['', 'products', 'product', 'cart', 'book', 'compare', 'wishlist', 'help', 'branches', 'services', 'service', 'inspection', 'mobile-workshop', 'contact', 'blog', 'news', 'post', 'brands'].map((d) => [d || 'shop', `shop/${d ? d + '/' : ''}index.html`])].map(([k, v]) => [k, resolve(__dirname, v)])) },
   },
 });

@@ -40,6 +40,7 @@
 <label class="search" id="hsearch"><svg class="ic"><use href="#i-search"></use></svg><input aria-label="Search" data-i18n-ph="s.ph" placeholder="Search by tire size, car or product" type="search"/></label>
 <button class="chip-car" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-car"></use></svg><span data-i18n="t.mycar">My Car</span><small data-i18n="t.mycarv">Add your car</small></button>
 <span aria-label="Language" class="lang" role="group"><button class="on" data-lang="en" type="button">EN</button><button data-lang="ar" type="button">عربي</button></span>
+<a aria-label="Wishlist" class="acct wl" href="/shop/wishlist/"><svg class="ic"><use href="#i-heart"></use></svg><span class="n" id="wishN" hidden>0</span></a>
 <a aria-label="Account and orders" class="acct" href="/shop/help/#track"><svg class="ic"><use href="#i-user"></use></svg></a>
 <button aria-label="Cart" class="cart" id="cart" type="button"><svg class="ic"><use href="#i-cart"></use></svg><span class="n" id="cartN">0</span></button>
 <button aria-label="Menu" class="burger" id="burger" type="button"><svg class="ic"><use href="#i-menu"></use></svg></button>
@@ -48,7 +49,7 @@
 <ul class="nav" id="nav">
 <li><a class="grp" href="/"><svg class="ic"><use href="#i-building"></use></svg><span data-i18n="sw.group">NACITA Group</span><svg class="ic" style="font-size:12px"><use href="#i-ext"></use></svg></a></li>
 <li aria-hidden="true" class="dv"></li>
-<li data-mega="tires"><button aria-expanded="false" class="nl" type="button"><span data-i18n="n.shop">Shop</span><svg class="ic"><use href="#i-chev"></use></svg></button>
+<li data-mega="tires"><a aria-expanded="false" class="nl" href="/shop/products/"><span data-i18n="n.shop">Shop</span><svg class="ic"><use href="#i-chev"></use></svg></a>
 <div class="mega" id="m-tires"><div class="wrap">
 <a class="promo" href="/shop/products/?c=tires&amp;deal=1"><b data-i18n="m.promo">Tire offers</b><span data-i18n="m.promop">25% off all tires, applied automatically at checkout.</span><span class="lnk"><span data-i18n="m.seeoffers">See offers</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"></use></svg></span></a>
 <div><h4 data-i18n="m.brand">By brand</h4><div class="chips"><a class="chip" href="/shop/products/?c=tires&amp;brand=Sailun">Sailun</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Pirelli">Pirelli</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Michelin">Michelin</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Bridgestone">Bridgestone</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Continental">Continental</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Hankook">Hankook</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Kumho">Kumho</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Nexen">Nexen</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Nankang">Nankang</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Firestone">Firestone</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Sumitomo">Sumitomo</a></div></div>
@@ -61,12 +62,12 @@
 <button class="btn btn-g" data-go="size" type="button" data-i18n="m.showtires">Show tires</button>
 <a class="hint" data-i18n="m.howsize" href="/shop/help/#size">How do I read the size?</a></div>
 </div></div></li>
-<li data-mega="svc"><button aria-expanded="false" class="nl" type="button"><span data-i18n="n.svc">Services</span><svg class="ic"><use href="#i-chev"></use></svg></button>
+<li data-mega="svc"><a aria-expanded="false" class="nl" href="/shop/services/"><span data-i18n="n.svc">Services</span><svg class="ic"><use href="#i-chev"></use></svg></a>
 <div class="mega s2" id="m-svc"><div class="wrap">
 <a class="promo" href="/shop/book/"><b data-i18n="m.promo3">Fitted properly</b><span data-i18n="m.promop3">Fitting, balancing, alignment and more, at our branches or at your door.</span><span class="lnk"><span data-i18n="m.book">Book a service</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"></use></svg></span></a>
 <div><h4 data-i18n="m.stires">Tire services</h4><ul><li><a data-i18n="s1" href="/shop/book/?s=fitting">Tire fitting</a></li><li><a data-i18n="s2" href="/shop/book/?s=balancing">Wheel balancing</a></li><li><a data-i18n="s3" href="/shop/book/?s=alignment">Wheel alignment</a></li><li><a data-i18n="s4" href="/shop/book/?s=repair">Tire repair</a></li><li><a data-i18n="s5" href="/shop/book/?s=nitrogen">Nitrogen inflation</a></li></ul></div>
 <div><h4 data-i18n="m.scar">Car maintenance</h4><ul><li><a data-i18n="s6" href="/shop/book/?s=battery">Battery service</a></li><li><a data-i18n="s10" href="/shop/inspection/">Vehicle inspection</a></li></ul></div>
-<div><h4 data-i18n="m.more">More</h4><ul><li><a data-i18n="n.mw" href="/shop/mobile-workshop/">Mobile Workshop</a></li></ul></div>
+<div><h4 data-i18n="m.more">More</h4><ul><li><a data-i18n="ft.all" href="/shop/services/">All services</a></li><li><a data-i18n="n.mw" href="/shop/mobile-workshop/">Mobile Workshop</a></li></ul></div>
 </div></div></li>
 <li><a data-i18n="n.mw" href="/shop/mobile-workshop/">Mobile Workshop</a></li>
 <li><a data-i18n="n.br" href="/shop/branches/">Branches</a></li>
@@ -86,6 +87,7 @@
 <a class="r" href="/shop/mobile-workshop/"><span data-i18n="n.mw">Mobile Workshop</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
 <a class="r" href="/shop/branches/"><span data-i18n="n.br">Branches</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
 <a class="r" href="/shop/products/?deal=1"><span data-i18n="n.off">Offers</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
+<a class="r" href="/shop/wishlist/"><span data-i18n="n.wish">Wishlist</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
 <div style="height:1px;background:var(--line);margin:8px 14px"></div>
 <a class="sm" data-i18n="u.biz" href="/#trade">For business</a>
 <a class="sm" data-i18n="n.grp" href="/">NACITA Group</a>

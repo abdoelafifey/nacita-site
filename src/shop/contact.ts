@@ -14,7 +14,7 @@ reg({
   'ct.br': 'زور أقرب فرع', 'ct.brp': '16 فرع في القاهرة والجيزة والإسكندرية.', 'ct.brb': 'شوف الفروع',
 });
 const chan = `<div class="chn"><a class="rv" href="tel:19725"><span class="ico">${ic('phone')}</span><div><small>${tr('ct.c1s', 'Customer service')}</small><b>19725</b></div>${ic('arr')}</a>
-<a class="rv" href="#"><span class="ico">${ic('wa')}</span><div><small>${tr('ct.c2s', 'Quick replies')}</small><b>${tr('ct.c2', 'WhatsApp')}</b></div>${ic('arr')}</a>
+<a class="rv" href="https://wa.me/" target="_blank" rel="noopener"><span class="ico">${ic('wa')}</span><div><small>${tr('ct.c2s', 'Quick replies')}</small><b>${tr('ct.c2', 'WhatsApp')}</b></div>${ic('arr')}</a>
 <a class="rv" href="mailto:info@nacitaautocare.com"><span class="ico">${ic('mail')}</span><div><small>${tr('ct.c3s', 'Questions and partnerships')}</small><b class="ltr">info@nacitaautocare.com</b></div>${ic('arr')}</a></div>`;
 const render = () => hero({ v: 'light', aside: chan, crumbs: [[tr('x.home', 'Home'), '/shop/'], [tr('ct.crumb', 'Contact')]], title: tr('ct.h', 'Talk to us.<br>We are listening.'), lead: tr('ct.p', 'Call or send a message and our team replies as soon as possible.') })
   + `<section class="xs"><div class="wrap xsp"><div class="xsp-t rv"><h2 class="h3">${tr('ct.fh', 'Send us a message')}</h2><p>${tr('ct.fp', 'Write to us and we will get back to you.')}</p>

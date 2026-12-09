@@ -1,5 +1,5 @@
 import './pdp.css';
-import { $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll } from './shell';
+import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll } from './shell';
 import { byId, products, sale, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce, scrollToEl } from './motion';
@@ -46,7 +46,6 @@ const kg = P.load ? LOAD[P.load] : undefined, kmh = P.speed ? SPEED[P.speed] : u
 const total = () => now * (qty - (isTire ? Math.floor(qty / 4) : 0));
 const mo = (m: number, t = total()) => Math.ceil(t / m);
 const num = (n: number) => String(n);
-const wish = { get: (): string[] => { try { return JSON.parse(localStorage.getItem('nacita-wish') || '[]'); } catch { return []; } }, toggle() { const l = wish.get(); const i = l.indexOf(P.id); if (i >= 0) l.splice(i, 1); else l.push(P.id); try { localStorage.setItem('nacita-wish', JSON.stringify(l)); } catch { /* ignore */ } return i < 0; } };
 /** Demo production month: always a few weeks before today. The live store reads the DOT code. */
 function prodDate() { const h = [...P.id].reduce((a, c) => a + c.charCodeAt(0), 0); const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1 - (h % 3)); return d.toLocaleDateString(isAr() ? 'ar-EG-u-nu-latn' : 'en-US', { month: 'short', year: 'numeric' }); }
 const warrTxt = () => { if (!P.warranty) return tr('pd.none', 'No warranty'); const y = P.warranty / 12; return Number.isInteger(y) ? (y === 1 ? tr('pd.yr', '1 year') : y === 2 ? tr('pd.yrs', '2 years') : tr('pd.yrs3', '3 years')) : `${P.warranty} ${tr('sp.m', 'months')}`; };
@@ -102,7 +101,7 @@ function stockBlock() {
 }
 const freeNote = () => (!isTire ? '' : qty % 4 === 3 ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('pd.free3', 'Add one more tire and the 4th is free')}</span>` : qty >= 4 ? `<span class="nudge ok"><svg class="ic"><use href="#i-check"></use></svg>${Math.floor(qty / 4)} × ${tr('pd.free4', 'tire free')}</span>` : '');
 function buyBox() {
-  const inC = compare.get().includes(P.id), w = wish.get().includes(P.id), n = compare.get().length;
+  const inC = compare.get().includes(P.id), w = wish.has(P.id), n = compare.get().length;
   const cmp = hasFit ? `<button type="button" class="btn btn-out cmpb${inC ? ' on' : ''}" data-cmpb aria-pressed="${inC}"><svg class="ic"><use href="#${inC ? 'i-check' : 'i-plus'}"></use></svg><span>${inC ? `${tr('cmpb.in', 'In compare')} (${n})` : tr('cmpb.add', 'Compare')}</span></button>` : '';
   const wa = `https://wa.me/?text=${encodeURIComponent(`${P.brand} ${P.name} ${P.spec}`)}`;
   return `<div class="buyrow"><div class="qty"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b id="qn">${qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button></div><button class="btn btn-brand" type="button" id="buyBtn"${canBuy() ? '' : ' disabled'}>${tr('pd.buy', 'Buy now')}</button></div>${!canBuy() && stat().s === 'need' ? `<p class="wait">${tr('br.wait', 'Choose your branch first to continue.')}</p>` : ''}
@@ -235,7 +234,7 @@ document.addEventListener('click', (e) => {
   if (t.closest('#addBtn') || t.closest('[data-sadd]')) { if (!canAdd()) return; cart.add(P.id, qty); added($('.gi.on')); return; }
   if (t.closest('#buyBtn')) { if (!canBuy()) return; cart.add(P.id, qty); location.href = '/shop/cart/'; return; }
   if (t.closest('[data-cmpb]')) { if (!compare.toggle(P.id)) say(tr('cmp.max', 'You can compare up to 4 products')); return; }
-  const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
+  const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(P.id); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
   const pv = t.closest<HTMLElement>('[data-prov]'); if (pv) { prov = +pv.dataset.prov!; paintInst(); return; }
   const mn = t.closest<HTMLElement>('[data-mon]'); if (mn) { months = +mn.dataset.mon!; paintInst(); return; }
   if (t.closest('[data-instd]')) { openInst(); return; }

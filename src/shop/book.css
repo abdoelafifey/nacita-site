@@ -1,13 +1,13 @@
 .bookp{padding-bottom:96px}
 .bk-h{padding:20px 0 10px}.bk-h .h2{font-size:56px}.bk-h p{margin-top:10px;color:var(--t2);font-size:18px;max-width:560px}
-.sec h3{display:flex;align-items:center;gap:12px}.sec h3 i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+.sec h3{display:flex;align-items:center;gap:12px}.sec h3 i{width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--deep);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
 .svcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .svc{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;position:relative;transition:border-color .25s,background .25s,transform .35s var(--ease)}
 .svc:hover{border-color:#98a09a;transform:translateY(-2px)}.svc input{display:none}.svc.on{border-color:var(--ink);background:#FBFCFA}
 .svc .fi{width:44px;height:44px;border-radius:14px;background:var(--subtle);display:grid;place-items:center;transition:background .25s}.svc.on .fi{background:var(--brand)}.svc .fi .ic{font-size:22px}
 .svc .ft{display:flex;flex-direction:column;gap:2px}.svc b{font-size:16px}.svc small{font-size:13px;color:var(--t2)}
 .svc .pz{font-size:13px;font-weight:600;text-align:end;white-space:nowrap}.svc .pz small{font-weight:400}
-.svc>i{position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--ease)}.svc>i .ic{font-size:14px;stroke-width:3}.svc.on>i{transform:scale(1)}
+.svc>i{position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--deep);display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--ease)}.svc>i .ic{font-size:14px;stroke-width:3}.svc.on>i{transform:scale(1)}
 .er{display:block;margin-top:2px}
 .sum .rows{display:flex;flex-direction:column;gap:10px}.sr2{display:flex;justify-content:space-between;gap:12px;font-size:15px}.sr2 b{font-weight:600}.sr2 small{font-weight:400;color:var(--t2)}
 .sum .none{color:var(--t3);font-size:14px}

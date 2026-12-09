@@ -63,7 +63,7 @@ export function setLang(next: Lang) {
   applyI18n();
   $$('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === next));
   try { localStorage.setItem('nacita-lang', next); } catch { /* ignore */ }
-  paintCarChip(); paintBranchUI(); paintTray(); paintCartUI();
+  paintCarChip(); paintBranchUI(); paintTray(); paintCartUI(); paintWish();
   dispatchEvent(new Event('langchange'));
 }
 export const onLang = (cb: () => void) => addEventListener('langchange', cb);
@@ -99,6 +99,12 @@ export const cart = {
     const was = lines.reduce((a, b) => a + b.was, 0), total = lines.reduce((a, b) => a + b.line, 0);
     return { lines, was, total, saved: was - total };
   },
+};
+export const wish = {
+  get: (): string[] => read<string[]>('nacita-wish', []).filter((i) => byId(i)),
+  has: (id: string) => wish.get().includes(id),
+  toggle(id: string) { const l = wish.get(); const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.push(id); write('nacita-wish', l); dispatchEvent(new Event('wishchange')); return i < 0; },
+  clear() { write('nacita-wish', []); dispatchEvent(new Event('wishchange')); },
 };
 export const compare = {
   get: (): string[] => read<string[]>('nacita-compare', []).filter((i) => byId(i)),
@@ -160,12 +166,12 @@ export function say(msg: string, action?: { href: string; label: string }) {
 function initHeader() {
   const items = $$('#nav > li[data-mega]');
   let closeT: number | undefined;
-  const closeAll = () => items.forEach((li) => { li.classList.remove('open'); li.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
-  const openMega = (li: HTMLElement) => { clearTimeout(closeT); closeAll(); li.classList.add('open'); li.querySelector('button')?.setAttribute('aria-expanded', 'true'); };
+  const closeAll = () => items.forEach((li) => { li.classList.remove('open'); li.querySelector('.nl')?.setAttribute('aria-expanded', 'false'); });
+  const openMega = (li: HTMLElement) => { clearTimeout(closeT); closeAll(); li.classList.add('open'); li.querySelector('.nl')?.setAttribute('aria-expanded', 'true'); };
   items.forEach((li) => {
     li.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) openMega(li); });
     li.addEventListener('mouseleave', () => { closeT = window.setTimeout(closeAll, 120); });
-    li.querySelector('button')!.addEventListener('click', () => (li.classList.contains('open') ? closeAll() : openMega(li)));
+    li.querySelector('.nl')!.addEventListener('click', (e) => { if (!matchMedia('(hover:hover)').matches) { e.preventDefault(); li.classList.contains('open') ? closeAll() : openMega(li); } });
   });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
   $$('.mega a, .mega button').forEach((a) => a.addEventListener('click', closeAll));
@@ -362,7 +368,7 @@ export function cardHTML(p: Product) {
   const fit = f === true ? `<span class="fitchip"><svg class="ic"><use href="#i-check"></use></svg>${tr('p.fits', 'Fits')} ${esc(carName(mycar.get()!, isAr()))}</span>` : '';
   const cmp = p.cat === 'tires' || p.cat === 'bat' ? `<label class="cmp"><input type="checkbox" data-cmp="${p.id}"${compare.get().includes(p.id) ? ' checked' : ''}/><i><svg class="ic"><use href="#i-check"></use></svg></i><span>${tr('p.cmp', 'Compare')}</span></label>` : '';
   const now = sale(p);
-  return `<article class="pc rv" data-id="${p.id}" data-k="${p.cat}"><div class="pm"><img alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" src="${p.img}"/><div class="bd">${tag}${off}</div>${cmp}</div>
+  return `<article class="pc rv" data-id="${p.id}" data-k="${p.cat}"><div class="pm"><img alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" src="${p.img}"/><div class="bd">${tag}${off}</div><button class="wsh${wish.has(p.id) ? ' on' : ''}" type="button" data-wishid="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="${tr('wish', 'Save to wishlist')}"><svg class="ic"><use href="#i-heart"></use></svg></button>${cmp}</div>
 <div class="pi"><span class="lab">${esc(p.brand.toUpperCase())} <span>${originTxt(p.origin)}</span></span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ltr">${esc(p.spec)}</span>${fit}${p.warranty ? `<span class="fact"><svg class="ic"><use href="#i-shield"></use></svg><span>${warrTxt(p.warranty)}</span></span>` : ''}
 <div class="pr"><b>${money(now)}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}</div>${p.deal ? `<span class="sv">${tr('p.save', 'Save')} ${money(p.list - now)} · ${tr('p.vat', 'inc. VAT')}</span>` : `<span class="sv">${tr('p.vat', 'inc. VAT')}</span>`}<span class="stk${p.stock === 'low' ? ' low' : ''}">${p.stock === 'low' ? tr('p.low', 'Limited stock') : tr('p.in', 'In stock')}</span></div>
 <div class="pa"><button class="btn btn-out buy" data-buy="${p.id}" type="button">${tr('p.buy', 'Buy now')}</button><button class="btn btn-out add" data-add="${p.id}" type="button"><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('p.add', 'Add')}</span></button></div></article>`;
@@ -374,8 +380,19 @@ export const openMini = () => { mcd.classList.add('open'); mcd.setAttribute('ari
 export const closeMini = () => { if (!mcd.classList.contains('open')) return; mcd.classList.remove('open'); mcd.setAttribute('aria-hidden', 'true'); lockScroll(false); };
 reg({
   'mc.empty': 'سلتك فاضية لسه', 'mc.emptyp': 'اختار إطارات أو بطارية وهنركّبها لك.', 'mc.shop': 'تسوّق الإطارات', 'mc.free1': 'ضيف إطار كمان والرابع مجانًا', 'mc.free2': 'الإطار الرابع مجانًا ✓', 'mc.rm': 'إزالة', 'added': 'اتضاف للسلة', 'view': 'شوف السلة', 'p.free': 'إطار مجاني',
-  'cmp.max': 'تقدر تقارن 4 منتجات بس', 'free': 'مجانًا',
+  'cmp.max': 'تقدر تقارن 4 منتجات بس', 'free': 'مجانًا', 'wish.view': 'شوف المفضلة', 'n.wish': 'المفضلة',
 });
+export function paintWish() {
+  const n = wish.get().length; const b = $('#wishN');
+  if (b) { b.textContent = String(n); b.hidden = n === 0; }
+  $$('[data-wishid]').forEach((h) => { const on = wish.has((h as HTMLElement).dataset.wishid!); h.classList.toggle('on', on); h.setAttribute('aria-pressed', String(on)); });
+}
+document.addEventListener('click', (e) => {
+  const h = (e.target as Element).closest<HTMLElement>('[data-wishid]'); if (!h) return;
+  e.preventDefault(); const on = wish.toggle(h.dataset.wishid!);
+  say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist'), on ? { href: '/shop/wishlist/', label: tr('wish.view', 'View') } : undefined);
+});
+addEventListener('wishchange', paintWish);
 export function paintCartUI() {
   const n = cart.count(); const b = $('#cartN');
   if (b) { b.textContent = String(n); b.hidden = n === 0; }
@@ -453,7 +470,7 @@ export function boot() {
   initMotion();
   let saved: string | null = null;
   try { saved = localStorage.getItem('nacita-lang'); } catch { /* ignore */ }
-  if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar'); else { paintBranchUI(); paintTray(); paintCartUI(); }
+  if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar'); else { paintBranchUI(); paintTray(); paintCartUI(); paintWish(); }
   paintCarChip(); paintEgp();
   reveal();
 }
