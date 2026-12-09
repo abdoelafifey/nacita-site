@@ -59,7 +59,8 @@
 .dl{width:100%;text-align:start;margin-top:18px}.dl .sr{padding:2px 0}
 .kv{display:flex;justify-content:space-between;gap:16px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}.kv span{color:var(--t2)}.kv b{text-align:end}
 .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
-@media (max-width:1000px){.ck-grid{grid-template-columns:1fr;gap:8px}.sum{position:static;order:-1;margin-top:8px}.stp li span{display:none}.stp li.on span{display:inline}}
+@media (max-width:1000px){.ck-grid{grid-template-columns:1fr;gap:8px}.sum{position:static;order:2;margin-top:8px}.stp li span{display:none}.stp li.on span{display:inline}}
 @media (max-width:640px){.ln2{grid-template-columns:76px 1fr;gap:14px}.ln2 .im{width:76px;height:76px}.ln2 .im img{width:64px;height:64px}.ln2 .pz{grid-column:2;text-align:start;flex-direction:row;align-items:baseline;gap:10px}.two{grid-template-columns:1fr}.card{padding:20px;border-radius:20px}.nav2 .btn{width:100%}.nav2{flex-direction:column-reverse}.empty h1{font-size:28px}.cartp{padding-bottom:110px}}
 
 .ck-grid>*{min-width:0}
+@media (max-width:1000px){.sum{padding:20px;gap:12px}.sum .sli{display:none}.sum h3{font-size:18px}}

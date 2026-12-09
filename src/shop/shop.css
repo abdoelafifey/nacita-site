@@ -537,3 +537,8 @@ body.is-compare .tray{display:none}
   .stuck .btn-dark{display:none}
   .stuck .oth{display:flex;justify-content:flex-start}
 }
+/* scrolling chip rows: soft fade on the clipped edge */
+@media (max-width:900px){
+  .cat-row,.hp-nav,.sn-in nav,.ptabs,.ctabs,.dts{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  [dir=rtl] .cat-row,[dir=rtl] .hp-nav,[dir=rtl] .sn-in nav,[dir=rtl] .ptabs,[dir=rtl] .ctabs,[dir=rtl] .dts{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
+}
