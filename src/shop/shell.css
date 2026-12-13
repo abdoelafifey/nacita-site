@@ -85,7 +85,19 @@
 .gm-a{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;font-size:15px;font-weight:500;text-align:start}.gm-a:hover:not(:disabled){background:var(--subtle)}.gm-a .ic{font-size:20px;flex:none}.gm-a small{margin-inline-start:auto;color:var(--t3);font-size:13px;font-weight:400}.gm-a:disabled{color:var(--t3);cursor:not-allowed}
 .gm-z{color:var(--t2);border-top:1px solid var(--line);border-radius:0 0 14px 14px;margin-top:4px;padding-top:14px}
 .chip-car.has{border-color:var(--ink)}
-.mycar-sz{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--subtle);font-size:15px}.mycar-sz .ic{font-size:20px}.mycar-sz b{font-weight:600}
+/* tire size picker in the add-car dialog */
+.mycar-sz{display:flex;flex-direction:column;gap:10px}
+.mycar-sz .szh{display:flex;align-items:center;gap:8px;color:var(--t3)}.mycar-sz .szh .ic{font-size:18px}
+.mycar-sz .szg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.szo{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.szo input{position:absolute;opacity:0;pointer-events:none}
+.szo b{font-size:16px;font-weight:600;color:var(--ink)}.szo small{font-size:13px;color:var(--t3)}.szo small em{font-style:normal;color:var(--deep);font-weight:600}
+.szo:hover{border-color:var(--t3)}
+.szo:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--page)}
+.szo:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.mycar-sz .szc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mycar-sz .szn{font-size:13px;color:var(--t3)}.mycar-sz .szn a{color:var(--blue);font-weight:600}
+@media (max-width:560px){.mycar-sz .szg{grid-template-columns:1fr 1fr}.mycar-sz .szg .oth{grid-column:1/-1}}
 .mycar .hdr{margin-bottom:0}
 .drawer .r-car{width:100%;text-align:start}.drawer .r-car>span{display:flex;flex-direction:column;gap:2px}.drawer .r-car small{font-size:14px;font-weight:400;color:var(--t3)}.drawer .r-car .ic{color:var(--ink)}
 @media (max-width:1100px){

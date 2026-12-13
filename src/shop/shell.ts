@@ -2,7 +2,7 @@ import './shop.css';
 import './shell.css';
 import { branches } from '../branches';
 import { footerAr } from '../footer-ar';
-import { makes, years, widths, ratios, rims, findModel, carName, type Car } from './cars';
+import { makes, years, widths, ratios, rims, findModel, carName, tireOf, fitSizes, modelSizes, type Car } from './cars';
 import { byId, sale, type Product } from './catalog';
 import { initMotion, lockScroll, reveal, fly, countTo, gsap } from './motion';
 
@@ -18,7 +18,7 @@ export const ar: Record<string, string> = {
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',
   'n.grp': 'مجموعة ناسيتا', 'sw.group': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
   'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شاهد العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
-  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟',
+  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟', 'ms.tires': 'الإطارات', 'ms.bat': 'البطاريات', 'ms.oil': 'الزيوت والسوائل', 'ms.care': 'العناية بالعربية', 'ms.acc': 'الإكسسوارات', 'ms.cap': 'حسب السعة', 'ms.grade': 'حسب اللزوجة', 'ms.allbat': 'كل البطاريات', 'ms.alloil': 'كل الزيوت والسوائل', 'ms.allcare': 'كل منتجات العناية', 'ms.allacc': 'كل الإكسسوارات', 'ms.all': 'كل المنتجات', 'ms.pop': 'الأكثر طلبًا', 'ms.p1': 'شامبو عربيات', 'ms.p2': 'طقم فوط مايكروفايبر', 'ms.p3': 'ملمّع كاوتش', 'ms.a1': 'دواسات أرضية', 'ms.a2': 'منفاخ كاوتش', 'ms.a3': 'حامل موبايل', 'ms.a4': 'شنطة طوارئ',
   'm.promo3': 'تركيب بإتقان', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة', 'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
   's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط الزوايا', 's4': 'إصلاح الإطارات', 's5': 'نفخ بالنيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص السيارة',
   'ty2': 'SUV و4×4', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك',
@@ -129,7 +129,7 @@ export const garage = {
   /** Add a car and make it the active one. A car that is already saved just becomes active. Returns false when the garage is full. */
   add(c: Car) {
     const g = garageRead(); const k = g.cars.findIndex((x) => same(x, c));
-    if (k >= 0) { g.i = k; garageWrite(g); return true; }
+    if (k >= 0) { g.cars[k] = { ...c, size: c.size ?? g.cars[k].size }; g.i = k; garageWrite(g); return true; }
     if (g.cars.length >= MAX_CARS) return false;
     g.cars.push(c); g.i = g.cars.length - 1; garageWrite(g); return true;
   },
@@ -175,6 +175,15 @@ function initHeader() {
   });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
   $$('.mega a, .mega button').forEach((a) => a.addEventListener('click', closeAll));
+  // Shop mega: the category rail switches the pane on hover or focus; clicking a category opens its listing.
+  $$('.mshop').forEach((m) => {
+    const li = m.closest('li')!;
+    const show = (k: string) => { $$('.mcats .mc', m).forEach((a) => a.classList.toggle('on', a.dataset.pane === k)); $$('.mpane', m).forEach((p) => p.classList.toggle('on', p.dataset.pane === k)); };
+    $$('.mcats .mc', m).forEach((a) => { a.addEventListener('mouseenter', () => show(a.dataset.pane!)); a.addEventListener('focus', () => show(a.dataset.pane!)); });
+    li.addEventListener('mouseleave', () => window.setTimeout(() => { if (!li.classList.contains('open')) show('tires'); }, 200));
+  });
+  const dsb = $('#dshopb'), dsub = $('#dshop');
+  dsb?.addEventListener('click', () => { const open = dsb.getAttribute('aria-expanded') !== 'true'; dsb.setAttribute('aria-expanded', String(open)); dsub!.hidden = !open; });
   document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href="#"]'); if (a) e.preventDefault(); });
 
   const drawer = $('#drawer')!;
@@ -228,16 +237,17 @@ export function bindSizeSelects(root: ParentNode, init?: { w: string; r: string;
 export const carUrl = (c: Car, cat = 'tires') => `/shop/products/?c=${cat}&make=${encodeURIComponent(c.make)}&model=${encodeURIComponent(c.model)}&year=${c.year}`;
 
 function initMegaForms() {
-  const cf = $('[data-carform]')!, sf = $('[data-sizeform]')!;
-  const cars = bindCarSelects(cf, mycar.get());
+  $$('[data-carform]').forEach((cf) => {
+    const cars = bindCarSelects(cf, mycar.get());
+    $('[data-go=car]', cf)!.addEventListener('click', () => { const c = cars.get(); mycar.set(c); location.href = carUrl(c, cf.dataset.cat || 'tires'); });
+  });
+  const sf = $('[data-sizeform]')!;
   const sizes = bindSizeSelects(sf);
-  $('[data-go=car]', cf)!.addEventListener('click', () => { const c = cars.get(); mycar.set(c); location.href = carUrl(c); });
   $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
 }
 
 /* ---------------- My Car: chip menu (garage) + add dialog ---------------- */
 let carDlg: HTMLElement, carForm: ReturnType<typeof bindCarSelects>, carOpener: Element | null = null, carMenu: HTMLElement;
-const tireOf = (c: Car) => findModel(c)?.tires[0] ?? '';
 function paintCarChip() {
   const chip = $('.chip-car small'); if (!chip) return;
   const c = mycar.get(); const n = garage.list().length;
@@ -259,23 +269,42 @@ function openMenu() {
   const chip = $('.chip-car')!, sheet = matchMedia('(max-width:1100px)').matches;
   if (sheet) { carMenu.style.top = carMenu.style.left = ''; } else { const r = chip.getBoundingClientRect(); carMenu.style.top = r.bottom + 8 + 'px'; carMenu.style.left = Math.max(12, Math.min(r.right - 340, innerWidth - 352)) + 'px'; } $('.chip-car')?.setAttribute('aria-expanded', 'true'); if (matchMedia('(max-width:1100px)').matches) lockScroll(true); }
 function closeMenu() { if (carMenu.hidden) return; carMenu.hidden = true; $('.chip-car')?.setAttribute('aria-expanded', 'false'); if (matchMedia('(max-width:1100px)').matches) lockScroll(false); }
-function paintSize() { const el = $('#mycarSz'); if (el) el.innerHTML = `${ico('tire')}<span>${esc(tr('car.size', 'Your tire size'))}: <b><bdi dir="ltr">${esc(tireOf(carForm.get()))}</bdi></b></span>`; }
+/* Tire size in the add-car dialog: NACITA recommends the first size of the model, the driver can pick the other listed size or type in any size. */
+let szSel = '', szW = '205', szR = '55', szRim = 'R16';
+const splitSize = (v: string) => { const m = v.match(/^(\d{3})\/(\d{2}) (R\d{2})$/); if (m) { szW = m[1]; szR = m[2]; szRim = m[3]; } };
+function resetSize() { const s = modelSizes(carForm.get()); szSel = s[0] ?? 'custom'; splitSize(s[0] ?? ''); }
+const pickedSize = () => (szSel === 'custom' ? `${szW}/${szR} ${szRim}` : szSel);
+function paintSize() {
+  const el = $('#mycarSz'); if (!el) return;
+  const sizes = modelSizes(carForm.get());
+  const radio = (v: string, b: string, small: string, cls = '') => `<label class="szo${cls}"><input type="radio" name="mcsz" value="${esc(v)}"${szSel === v ? ' checked' : ''}/><b>${b}</b><small>${small}</small></label>`;
+  const so = (list: string[], cur: string, label: string, k: string) => `<select class="sel ltr" data-sz="${k}" aria-label="${label}">${list.map((x) => `<option${x === cur ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
+  el.innerHTML = `<span class="szh" id="mcarSzT">${ico('tire')}${esc(tr('car.size', 'Your tire size'))}</span>`
+    + `<div class="szg">${sizes.map((s, i) => radio(s, `<bdi dir="ltr">${esc(s)}</bdi>`, i === 0 ? `<em>${esc(tr('car.rec', 'Recommended'))}</em>` : esc(tr('car.also', 'Also fits')))).join('')}${radio('custom', esc(tr('car.other', 'Another size')), esc(tr('car.otherp', 'Pick it yourself')), ' oth')}</div>`
+    + (szSel === 'custom' ? `<div class="szc">${so(widths, szW, 'Width', 'w')}${so(ratios, szR, 'Ratio', 'r')}${so(rims, szRim, 'Rim', 'rim')}</div>` : '')
+    + `<p class="szn">${esc(tr('car.szn', 'The size is printed on the side of your tire.'))} <a href="/shop/help/#size">${esc(tr('m.howsize', 'How do I read the size?'))}</a></p>`;
+}
 /** Entry point for every "My car" button: no cars yet opens the add dialog, otherwise the garage menu. */
 export function openCar() { if (garage.list().length) { if (carMenu.hidden) openMenu(); else closeMenu(); } else openAddCar(); }
 export function openAddCar() {
   closeMenu(); carOpener = document.activeElement; const first = !garage.list().length;
   $('#mcarT')!.textContent = first ? tr('mycar.t', 'Add your car') : tr('car.add', 'Add another car');
-  carDlg.hidden = false; lockScroll(true); paintSize(); $('select', carDlg)?.focus();
+  resetSize(); carDlg.hidden = false; lockScroll(true); paintSize(); $('select', carDlg)?.focus();
 }
 function closeCar() { if (carDlg.hidden) return; carDlg.hidden = true; lockScroll(false); (carOpener as HTMLElement | null)?.focus?.(); }
 function initCar() {
   carDlg = $('#mycar')!; carMenu = $('#carMenu')!;
-  carForm = bindCarSelects(carDlg, null, paintSize);
+  carForm = bindCarSelects(carDlg, null, () => { resetSize(); paintSize(); });
+  $('#mycarSz')!.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement | HTMLSelectElement;
+    if (t.name === 'mcsz') { szSel = t.value; paintSize(); if (szSel === 'custom') $<HTMLSelectElement>('[data-sz=w]', carDlg)?.focus(); else $<HTMLInputElement>(`input[value="${szSel}"]`, carDlg)?.focus(); }
+    else if (t.dataset.sz === 'w') szW = t.value; else if (t.dataset.sz === 'r') szR = t.value; else if (t.dataset.sz === 'rim') szRim = t.value;
+  });
   $('.chip-car')!.addEventListener('click', (e) => { e.stopPropagation(); openCar(); });
   $$('[data-open-car]').forEach((b) => b.addEventListener('click', () => { $('#drawer')?.classList.remove('open'); openCar(); }));
   $$('[data-mycar-close]').forEach((b) => b.addEventListener('click', closeCar));
   $('#mycarSave')!.addEventListener('click', () => {
-    const c = carForm.get(); const had = garage.list().length; const dup = garage.list().some((x) => same(x, c));
+    const c: Car = { ...carForm.get(), size: pickedSize() }; const had = garage.list().length; const dup = garage.list().some((x) => same(x, c));
     if (!garage.add(c)) { say(tr('car.maxmsg', 'Your garage is full. Remove a car to add another.')); return; }
     closeCar(); say(dup ? tr('car.now', 'Switched to') + ' ' + carName(c, isAr()) : had ? tr('car.added', 'Car added. Showing what fits it.') : tr('car.saved', 'Car saved. We will show what fits.'));
   });
@@ -296,7 +325,7 @@ function initCar() {
 }
 reg({
   'car.saved': 'اتحفظت السيارة. هنعرض لك المناسب ليها.', 'car.added': 'اتضافت السيارة. هنعرض لك المناسب ليها.', 'car.now': 'اتبدّلت السيارة إلى', 'car.gone': 'اتشالت السيارة. بنعرض لك كل المنتجات.', 'car.gone1': 'اتشالت السيارة.',
-  'car.mine': 'سياراتك', 'car.add': 'ضيف سيارة تانية', 'car.max': 'لحد 5 سيارات', 'car.maxmsg': 'وصلت للحد الأقصى. شيل سيارة علشان تضيف غيرها.', 'car.rm1': 'شيل السيارة دي', 'car.rm': 'شيل السيارة · شوف كل المنتجات', 'car.rmall': 'شيل كل السيارات · شوف كل المنتجات', 'car.size': 'مقاس إطاراتك',
+  'car.mine': 'سياراتك', 'car.add': 'ضيف سيارة تانية', 'car.max': 'لحد 5 سيارات', 'car.maxmsg': 'وصلت للحد الأقصى. شيل سيارة علشان تضيف غيرها.', 'car.rm1': 'شيل السيارة دي', 'car.rm': 'شيل السيارة · شوف كل المنتجات', 'car.rmall': 'شيل كل السيارات · شوف كل المنتجات', 'car.size': 'مقاس إطاراتك', 'car.rec': 'اللي بننصح بيه', 'car.also': 'يركب برضه', 'car.other': 'مقاس تاني', 'car.otherp': 'اختاره بنفسك', 'car.szn': 'المقاس مكتوب على جنب الكاوتش.',
 });
 
 /* ---------------- branch dialog (shared with the Group page) ---------------- */
@@ -356,7 +385,7 @@ export const originTxt = (o: string) => tr('o.' + o, '· ' + o.toUpperCase());
 const carModelOf = () => findModel(mycar.get());
 export function fits(p: Product): boolean | null {
   const m = carModelOf(); if (!m) return null;
-  if (p.cat === 'tires') return m.tires.includes(p.size!);
+  if (p.cat === 'tires') return fitSizes(mycar.get()).includes(p.size!);
   if (p.cat === 'bat') return m.bat.includes(p.id);
   return null;
 }
