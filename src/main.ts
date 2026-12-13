@@ -182,15 +182,34 @@ function setupTimeline() {
     const mm = gsap.matchMedia();
     mm.add('(min-width: 821px)', () => {
       const rtl = document.documentElement.dir === 'rtl';
-      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const total = $$('.ev', track).length;
+      const view = track.parentElement as HTMLElement;
+      const cards = $$('.ev', track);
+      const total = cards.length;
+      // clientWidth leaves out the scrollbar, so the last card ends exactly on the right margin
+      const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
+      const step = () => (cards.length > 1 ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) : 1);
+      // resting points: each card start on the left margin, and the end where the last card sits on the right margin
+      const stops = () => {
+        const d = dist();
+        if (!d) return [0];
+        const out: number[] = [];
+        cards.forEach((c) => {
+          const p = Math.min(1, Math.abs(c.offsetLeft - cards[0].offsetLeft) / d);
+          if (!out.some((q) => Math.abs(q - p) < 0.02)) out.push(p);
+        });
+        return out.sort((a, b) => a - b);
+      };
       gsap.to(track, {
         x: () => (rtl ? dist() : -dist()), ease: 'none',
         scrollTrigger: {
           trigger: pin, start: 'top top', end: () => '+=' + dist(), scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+          snap: {
+            snapTo: (v: number) => stops().reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)),
+            duration: { min: 0.25, max: 0.6 }, delay: 0.08, ease: 'power2.inOut', inertia: false
+          },
           onUpdate: (self) => {
             fill.style.transform = `scaleX(${self.progress})`;
-            const i = Math.min(total, Math.floor(self.progress * total * 0.9999) + 1);
+            const i = self.progress > 0.995 ? total : Math.min(total, Math.round((self.progress * dist()) / step()) + 1);
             now.textContent = String(i).padStart(2, '0');
           }
         }
