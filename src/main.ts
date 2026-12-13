@@ -202,8 +202,17 @@ function setupTimeline() {
 /* ---------- callback form ---------- */
 function form() {
   const f = $<HTMLFormElement>('#cb'), done = $('#done');
+  // each tab shows its own fields: Workshop and Merchant share the wholesale form, Fleet gets the fleet quote form
+  const showSeg = (seg: string) => {
+    $$<HTMLElement>('[data-for]', f).forEach((el) => {
+      const on = el.dataset.for!.split(' ').includes(seg);
+      el.hidden = !on;
+      $$<HTMLInputElement | HTMLSelectElement>('input,select', el).forEach((c) => { c.disabled = !on; });
+    });
+  };
   $$('.seg button').forEach((b) => b.addEventListener('click', () => {
     $$('.seg button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    showSeg(b.dataset.seg!);
   }));
   const phone = f.elements.namedItem('ph') as HTMLInputElement;
   const valid = (v: string) => /^(\+?20|0)?1[0125]\d{8}$/.test(v.replace(/[\s-]/g, ''));
@@ -214,7 +223,7 @@ function form() {
     f.hidden = true; done.hidden = false;
     if (!reduce) gsap.from('#done > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'expo.out' });
   });
-  $('#again').addEventListener('click', () => { f.reset(); done.hidden = true; f.hidden = false; });
+  $('#again').addEventListener('click', () => { f.reset(); showSeg($('.seg button.on').dataset.seg!); done.hidden = true; f.hidden = false; });
 }
 
 
@@ -415,12 +424,14 @@ function reviews() {
   $('#rvPrev').addEventListener('click', () => go(cur - 1));
   $('#rvNext').addEventListener('click', () => go(cur + 1));
   const stage = $('#reviews');
-  stage.addEventListener('mouseenter', () => tw?.pause());
-  stage.addEventListener('mouseleave', () => tw?.resume());
   const bars = $('.bars');
   ScrollTrigger.create({ trigger: bars, start: 'top 90%', once: true, onEnter: () => bars.classList.add('in') });
   if (reduce) bars.classList.add('in');
-  ScrollTrigger.create({ trigger: stage, start: 'top 70%', end: 'bottom 20%', onToggle: (s) => { if (reduce) return; s.isActive ? tw?.resume() : tw?.pause(); } });
+  // rotate on their own while the section is on screen; pause only when it is off screen or the tab is hidden
+  let inView = false;
+  const sync = () => { if (reduce) return; if (inView && !document.hidden) tw?.resume(); else tw?.pause(); };
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(stage);
+  document.addEventListener('visibilitychange', sync);
   go(0); tw?.pause();
 }
 

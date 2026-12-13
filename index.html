@@ -58,6 +58,7 @@
   <a href="#footer" data-i18n="nav.contact">Contact</a>
   <a class="btn btn-brand" href="/shop/" data-i18n="cta.shopfull">Shop tires &amp; batteries</a>
 </div>
+<a class="mshop" href="/shop/"><span data-i18n="cta.shopac">AutoCare Shop</span><svg class="ic"><use href="#i-ext"/></svg></a>
 
 <main>
 
@@ -368,11 +369,6 @@
     <div class="trade-l">
       <h2 class="h2 big reveal" data-i18n="tr.h">Supply for workshops, merchants and fleets.</h2>
       <p class="lead reveal" data-i18n="tr.p">Trade pricing, scheduled supply and one desk for every vehicle in your company, straight from the official distributor.</p>
-      <ul class="tr-list">
-        <li class="reveal"><b data-i18n="tr.1t">Workshops</b><span data-i18n="tr.1p">Trade prices on tires, batteries and Castrol oils, delivered on schedule.</span></li>
-        <li class="reveal"><b data-i18n="tr.2t">Merchants</b><span data-i18n="tr.2p">Bulk supply with stock you can count on, every season.</span></li>
-        <li class="reveal"><b data-i18n="tr.3t">Company fleets</b><span data-i18n="tr.3p">Inspections, fitting and one monthly invoice for every vehicle.</span></li>
-      </ul>
       <div class="tr-partner reveal" id="partner">
         <h3 data-i18n="partner.h">Partner with NACITA.</h3>
         <p data-i18n="partner.p">For manufacturers, brand owners and distributors who want to launch or grow in Egypt.</p>
@@ -388,11 +384,31 @@
           <button type="button" role="tab" data-seg="m" data-i18n="fm.m">Merchant</button>
           <button type="button" role="tab" data-seg="f" data-i18n="fm.f">Fleet</button>
         </div>
-        <label class="fld"><span data-i18n="fm.co">Company name</span><input name="co" type="text" autocomplete="organization" data-i18n-ph="fm.cop" placeholder="e.g. Al Nour Auto Service"></label>
-        <label class="fld"><span data-i18n="fm.ph">Phone</span><input name="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX"><em class="err" data-i18n="fm.err">Enter a valid Egyptian mobile number.</em></label>
-        <label class="fld"><span data-i18n="fm.city">City</span>
+        <label class="fld" data-for="w m"><span data-i18n="fm.biz">Business or workshop name</span><input name="biz" type="text" autocomplete="organization" data-i18n-ph="fm.bizp" placeholder="e.g. Al Nour Auto Service"></label>
+        <label class="fld" data-for="f" hidden><span data-i18n="fm.co">Company name</span><input name="co" type="text" autocomplete="organization" data-i18n-ph="fm.cop" placeholder="e.g. Delta Logistics" disabled></label>
+        <label class="fld"><span data-i18n="fm.nm">Your name</span><input name="nm" type="text" autocomplete="name" data-i18n-ph="fm.nmp" placeholder="Full name"></label>
+        <label class="fld"><span data-i18n="fm.ph">Mobile (WhatsApp)</span><input name="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX"><em class="err" data-i18n="fm.err">Enter a valid Egyptian mobile number.</em></label>
+        <label class="fld" data-for="w m"><span data-i18n="fm.city">City</span>
           <select name="city"><option value="" data-i18n="fm.sel">Select city</option><option data-i18n="c.cairo">Cairo</option><option data-i18n="c.giza">Giza</option><option data-i18n="c.alex">Alexandria</option><option data-i18n="c.other">Other</option></select>
         </label>
+        <label class="fld" data-for="f" hidden><span data-i18n="fm.veh">Number of vehicles</span>
+          <select name="veh" disabled><option value="" data-i18n="fm.vsel">Select a range</option><option data-i18n="fm.v1">1 to 10</option><option data-i18n="fm.v2">11 to 50</option><option data-i18n="fm.v3">51 to 200</option><option data-i18n="fm.v4">More than 200</option></select>
+        </label>
+        <fieldset class="need">
+          <legend data-i18n="fm.need">What do you need?</legend>
+          <div class="nchips" data-for="w m">
+            <label class="nchip"><input type="checkbox" name="need" value="car-oils" checked><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.n1">Car oils</span></label>
+            <label class="nchip"><input type="checkbox" name="need" value="diesel-oils"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.n2">Diesel oils</span></label>
+            <label class="nchip"><input type="checkbox" name="need" value="industrial"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.n3">Industrial</span></label>
+          </div>
+          <div class="nchips" data-for="f" hidden>
+            <label class="nchip"><input type="checkbox" name="need" value="tires" checked disabled><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.f1">Tires</span></label>
+            <label class="nchip"><input type="checkbox" name="need" value="batteries" disabled><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.f2">Batteries</span></label>
+            <label class="nchip"><input type="checkbox" name="need" value="oils" disabled><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.f3">Oils</span></label>
+            <label class="nchip"><input type="checkbox" name="need" value="maintenance" disabled><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.f4">Maintenance</span></label>
+            <label class="nchip"><input type="checkbox" name="need" value="inspection" disabled><svg class="ic"><use href="#i-check"/></svg><span data-i18n="fm.f5">Inspection</span></label>
+          </div>
+        </fieldset>
         <button class="btn btn-brand lg full" type="submit"><span data-i18n="fm.btn">Request a callback</span><svg class="ic arr"><use href="#i-arrow"/></svg></button>
         <p class="fine" data-i18n="fm.fine">Our business desk replies within one working day.</p>
       </form>
