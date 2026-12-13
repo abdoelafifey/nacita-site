@@ -30,7 +30,7 @@ export const ar: Record<string, string> = {
   // product cards (shared)
   'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
   'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا', 'o.italy': '· إيطاليا', 'o.france': '· فرنسا', 'o.japan': '· اليابان', 'o.germany': '· ألمانيا', 'o.korea': '· كوريا', 'o.uk': '· بريطانيا', 'o.taiwan': '· تايوان',
-  'w.3y': 'ضمان 3 سنين', 'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر',
+  'w.3y': 'ضمان 3 سنين', 'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر', 'p.prod': 'الإنتاج:', 'p.sku': 'كود المنتج',
 };
 Object.assign(ar, footerAr);
 export const reg = (d: Record<string, string>) => Object.assign(ar, d);
@@ -381,6 +381,8 @@ document.addEventListener('click', (e) => { const b = (e.target as Element).clos
 const tagKey: Record<string, [string, string]> = { best: ['tg.best', 'BEST SELLER'], rec: ['tg.rec', 'RECOMMENDED'], prem: ['tg.prem', 'PREMIUM'], new: ['tg.new', 'NEW'] };
 const tagCls: Record<string, string> = { best: '', rec: 'out', prem: 'prem', new: 'out' };
 const warrTxt = (m: number) => (m === 36 ? tr('w.3y', '3-year warranty') : m === 24 ? tr('w.2y', '2-year warranty') : m === 18 ? tr('w.18m', '18-month warranty') : tr('w.1y', '1-year warranty'));
+/** Production month, e.g. "Oct 2026". Demo: counted back from today using `made`. */
+export function prodTxt(p: Product) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - (p.made ?? 0)); return d.toLocaleDateString(isAr() ? 'ar-EG-u-nu-latn' : 'en-US', { month: 'short', year: 'numeric' }); }
 export const originTxt = (o: string) => tr('o.' + o, '· ' + o.toUpperCase());
 const carModelOf = () => findModel(mycar.get());
 export function fits(p: Product): boolean | null {
@@ -397,8 +399,9 @@ export function cardHTML(p: Product) {
   const fit = f === true ? `<span class="fitchip"><svg class="ic"><use href="#i-check"></use></svg>${tr('p.fits', 'Fits')} ${esc(carName(mycar.get()!, isAr()))}</span>` : '';
   const cmp = p.cat === 'tires' || p.cat === 'bat' ? `<label class="cmp"><input type="checkbox" data-cmp="${p.id}"${compare.get().includes(p.id) ? ' checked' : ''}/><i><svg class="ic"><use href="#i-check"></use></svg></i><span>${tr('p.cmp', 'Compare')}</span></label>` : '';
   const now = sale(p);
+  const facts = (p.warranty ? `<span class="fact"><svg class="ic"><use href="#i-shield"></use></svg><span>${warrTxt(p.warranty)}</span></span>` : '') + (p.made !== undefined ? `<span class="fact prd"><svg class="ic"><use href="#i-cal"></use></svg><span>${tr('p.prod', 'Production:')} ${prodTxt(p)}</span></span>` : '');
   return `<article class="pc rv" data-id="${p.id}" data-k="${p.cat}"><div class="pm"><img alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" src="${p.img}"/><div class="bd">${tag}${off}</div><button class="wsh${wish.has(p.id) ? ' on' : ''}" type="button" data-wishid="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="${tr('wish', 'Save to wishlist')}"><svg class="ic"><use href="#i-heart"></use></svg></button>${cmp}</div>
-<div class="pi"><span class="lab">${esc(p.brand.toUpperCase())} <span>${originTxt(p.origin)}</span></span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ltr">${esc(p.spec)}</span>${fit}${p.warranty ? `<span class="fact"><svg class="ic"><use href="#i-shield"></use></svg><span>${warrTxt(p.warranty)}</span></span>` : ''}
+<div class="pi"><span class="lab">${esc(p.brand.toUpperCase())}${p.cat === 'oil' ? '' : ` <span>${originTxt(p.origin)}</span>`}</span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ltr">${esc(p.spec)}</span>${p.sku ? `<span class="sku">${tr('p.sku', 'SKU')} <span class="ltr">${p.sku}</span></span>` : ''}${fit}${facts ? `<span class="pfx">${facts}</span>` : ''}
 <div class="pr"><b>${money(now)}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}</div>${p.deal ? `<span class="sv">${tr('p.save', 'Save')} ${money(p.list - now)} · ${tr('p.vat', 'inc. VAT')}</span>` : `<span class="sv">${tr('p.vat', 'inc. VAT')}</span>`}<span class="stk${p.stock === 'low' ? ' low' : ''}">${p.stock === 'low' ? tr('p.low', 'Limited stock') : tr('p.in', 'In stock')}</span></div>
 <div class="pa"><button class="btn btn-out buy" data-buy="${p.id}" type="button">${tr('p.buy', 'Buy now')}</button><button class="btn btn-out add" data-add="${p.id}" type="button"><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('p.add', 'Add')}</span></button></div></article>`;
 }

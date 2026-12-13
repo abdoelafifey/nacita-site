@@ -177,7 +177,8 @@
   .rel-g .pi h3{font-size:15px;line-height:1.25}
   .rel-g .pi .lab{font-size:10px;letter-spacing:.06em}.rel-g .pi .lab span{display:none}
   .rel-g .pi .sp{font-size:12px}
-  .rel-g .pi .fact{display:none}
+  .rel-g .pi .fact:not(.prd),.rel-g .pi .sku{display:none}
+  .rel-g .pi .pfx{margin-top:2px}.rel-g .pi .fact.prd{font-size:10.5px;padding:3px 6px;gap:3px}.rel-g .pi .fact.prd .ic{font-size:10px}
   .rel-g .pr b{font-size:16px}.rel-g .pr s{font-size:12px}
   .rel-g .pi .sv{font-size:11px}
   .rel-g .pa{padding:8px 12px 12px;flex-direction:column;gap:6px}

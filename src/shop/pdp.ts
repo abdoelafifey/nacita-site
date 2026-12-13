@@ -1,5 +1,5 @@
 import './pdp.css';
-import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll } from './shell';
+import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt } from './shell';
 import { byId, products, sale, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce, scrollToEl } from './motion';
@@ -46,8 +46,10 @@ const kg = P.load ? LOAD[P.load] : undefined, kmh = P.speed ? SPEED[P.speed] : u
 const total = () => now * (qty - (isTire ? Math.floor(qty / 4) : 0));
 const mo = (m: number, t = total()) => Math.ceil(t / m);
 const num = (n: number) => String(n);
-/** Demo production month: always a few weeks before today. The live store reads the DOT code. */
-function prodDate() { const h = [...P.id].reduce((a, c) => a + c.charCodeAt(0), 0); const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1 - (h % 3)); return d.toLocaleDateString(isAr() ? 'ar-EG-u-nu-latn' : 'en-US', { month: 'short', year: 'numeric' }); }
+/** Production month from the catalogue, the same date the product card shows. */
+const prodDate = () => prodTxt(P);
+/** Client comment 16: oils show neither origin nor installments. */
+const isOil = P.cat === 'oil';
 const warrTxt = () => { if (!P.warranty) return tr('pd.none', 'No warranty'); const y = P.warranty / 12; return Number.isInteger(y) ? (y === 1 ? tr('pd.yr', '1 year') : y === 2 ? tr('pd.yrs', '2 years') : tr('pd.yrs3', '3 years')) : `${P.warranty} ${tr('sp.m', 'months')}`; };
 const originName = () => tr('or.' + P.origin, P.origin[0].toUpperCase() + P.origin.slice(1));
 const stat = (): { s: 'need' | 'in' | 'low' | 'out' } => { const b = branchIdx(); if (!hasFit) return { s: P.stock === 'low' ? 'low' : 'in' }; if (b === null) return { s: 'need' }; return { s: stockAt(P, b) }; };
@@ -55,7 +57,7 @@ const canBuy = () => stat().s !== 'need' && stat().s !== 'out';
 const canAdd = () => stat().s !== 'out';
 
 function facts() {
-  const cells: [string, string, string][] = [['i-globe', tr('pd.origin', 'Origin'), originName()]];
+  const cells: [string, string, string][] = isOil ? [] : [['i-globe', tr('pd.origin', 'Origin'), originName()]];
   if (P.warranty) cells.push(['i-shield', tr('pd.warr', 'Warranty'), warrTxt()]);
   if (hasFit) cells.push(['i-cal', tr('pd.prod', 'Production'), prodDate()]);
   if (P.cat === 'oil') cells.push(['i-drop', tr('pd.pack', 'Pack'), `<span class="ltr">${P.vol}</span>`], ['i-tag', tr('pd.grade', 'Viscosity'), `<span class="ltr">${P.grade}</span>`]);
@@ -75,7 +77,7 @@ function offer() {
   return `<div class="offer"><div class="oi"><img alt="" src="${P.img}"/><div><b>${tr('of.t', 'Buy 3, get the 4th free')}</b><span>${tr('of.p', 'Pay for 3, get 4. You save')} ${money(now)}</span></div></div><div class="ob"><div class="op"><b>${money(pay)}</b><s>${money(full).replace(/<[^>]+>/g, '')}</s><small>${tr('of.all', 'for all 4 tires · VAT included')}</small></div><button class="btn btn-brand" type="button" data-four ${canAdd() ? '' : 'disabled'}>${tr('of.btn', 'Add 4 tires')}</button></div></div>`;
 }
 function instBlock() {
-  if (now < 1000) return '';
+  if (now < 1000 || isOil) return '';
   const t = total();
   return `<div class="inst"><div class="ih"><span class="ii"><svg class="ic"><use href="#i-card"></use></svg></span><div><b>${tr('in.from', 'From')} <span id="instMo">${money(mo(months, t))}</span> ${tr('in.mo', '/ month')}</b><small>${tr('in.prov', 'Pick a provider, then your months')}</small></div><button type="button" class="more" data-instd>${tr('in.more', 'More options')}<svg class="ic flip"><use href="#i-arrow"></use></svg></button></div>
 <div class="provs" role="radiogroup">${provs.map(([k, n], i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${n}" class="${i === prov ? 'on' : ''}" data-prov="${i}"><img alt="" src="/logos/pay-${k}.png"/></button>`).join('')}</div>
@@ -122,7 +124,7 @@ function specGroups(): [string, [string, string][]][] {
     [L('spx.build', 'Build'), [[L('pd.brand', 'Brand'), esc(P.brand)], org, [L('pd.prod', 'Production date'), prodDate()]]],
     [L('spx.service', 'Warranty & service'), svc]];
   const prodRows: [string, string][] = P.cat === 'oil' ? [[L('pd.grade', 'Viscosity'), `<span class="ltr">${P.grade}</span>`], [L('pd.pack', 'Pack'), `<span class="ltr">${P.vol}</span>`]] : [];
-  return [[L('spx.prodc', 'Product'), [...prodRows, [L('pd.brand', 'Brand'), esc(P.brand)], org]], [L('spx.service', 'Warranty & service'), [[L('spx.ret', 'Returns'), L('spx.retv', '14 days if unused')]]]];
+  return [[L('spx.prodc', 'Product'), [...prodRows, [L('pd.brand', 'Brand'), esc(P.brand)], ...(isOil ? [] : [org])]], [L('spx.service', 'Warranty & service'), [[L('spx.ret', 'Returns'), L('spx.retv', '14 days if unused')]]]];
 }
 function faqItems(): [string, string][] {
   const m = P.warranty;

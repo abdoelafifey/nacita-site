@@ -274,6 +274,8 @@ ul{list-style:none}
 .pi h3{font-size:22px;font-weight:600;line-height:1.3;letter-spacing:-.01em}[dir=rtl] .pi h3{letter-spacing:0}
 .pi .sp{font-family:var(--mono);font-size:13px;line-height:1.4;color:var(--t2);direction:ltr}
 .fact{display:inline-flex;align-items:center;gap:4px;background:var(--subtle);border-radius:6px;padding:4px 8px;font-weight:500;font-size:12px;line-height:1.25;color:var(--t2);margin-top:4px}.fact .ic{font-size:12px}
+.pi .sku{font-size:12px;line-height:1.4;color:var(--t3)}.pi .sku .ltr{display:inline}
+.pfx{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pfx .fact{margin-top:0}
 .pr{display:flex;align-items:baseline;gap:8px;padding-top:8px}
 .pr b{font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.01em;direction:ltr}.pr s{font-size:14px;color:var(--t3);direction:ltr}
 .sv{font-weight:500;font-size:12px;line-height:1.25;color:var(--t2)}

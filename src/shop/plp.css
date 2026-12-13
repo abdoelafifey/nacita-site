@@ -80,7 +80,8 @@
   .plp-grid .pi h3{font-size:15px;line-height:1.25}
   .plp-grid .pi .lab{font-size:10px;letter-spacing:.06em}.plp-grid .pi .lab span{display:none}
   .plp-grid .pi .sp{font-size:12px}
-  .plp-grid .pi .fact{display:none}
+  .plp-grid .pi .fact:not(.prd),.plp-grid .pi .sku{display:none}
+  .plp-grid .pi .pfx{margin-top:2px}.plp-grid .pi .fact.prd{font-size:10.5px;padding:3px 6px;gap:3px}.plp-grid .pi .fact.prd .ic{font-size:10px}
   .plp-grid .pr b{font-size:16px}.plp-grid .pr s{font-size:12px}
   .plp-grid .pi .sv{font-size:11px}
   .plp-grid .pa{padding:8px 12px 12px;flex-direction:column;gap:6px}
@@ -89,3 +90,4 @@
   .empty{padding:56px 20px 40px}
 }
 @media (max-width:640px){.plp-grid .pr{flex-wrap:wrap;column-gap:6px;row-gap:0;align-items:baseline}.plp-grid .pr b{white-space:nowrap}.plp-grid .pr s{white-space:nowrap}}
+.fnote{font-size:12px;line-height:1.4;color:var(--t3);margin:4px 0 0}
