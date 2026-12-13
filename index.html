@@ -384,9 +384,12 @@
           <button type="button" role="tab" data-seg="m" data-i18n="fm.m">Merchant</button>
           <button type="button" role="tab" data-seg="f" data-i18n="fm.f">Fleet</button>
         </div>
+        <div class="fld-row">
         <label class="fld" data-for="w m"><span data-i18n="fm.biz">Business or workshop name</span><input name="biz" type="text" autocomplete="organization" data-i18n-ph="fm.bizp" placeholder="e.g. Al Nour Auto Service"></label>
         <label class="fld" data-for="f" hidden><span data-i18n="fm.co">Company name</span><input name="co" type="text" autocomplete="organization" data-i18n-ph="fm.cop" placeholder="e.g. Delta Logistics" disabled></label>
         <label class="fld"><span data-i18n="fm.nm">Your name</span><input name="nm" type="text" autocomplete="name" data-i18n-ph="fm.nmp" placeholder="Full name"></label>
+        </div>
+        <div class="fld-row">
         <label class="fld"><span data-i18n="fm.ph">Mobile (WhatsApp)</span><input name="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX"><em class="err" data-i18n="fm.err">Enter a valid Egyptian mobile number.</em></label>
         <label class="fld" data-for="w m"><span data-i18n="fm.city">City</span>
           <select name="city"><option value="" data-i18n="fm.sel">Select city</option><option data-i18n="c.cairo">Cairo</option><option data-i18n="c.giza">Giza</option><option data-i18n="c.alex">Alexandria</option><option data-i18n="c.other">Other</option></select>
@@ -394,6 +397,7 @@
         <label class="fld" data-for="f" hidden><span data-i18n="fm.veh">Number of vehicles</span>
           <select name="veh" disabled><option value="" data-i18n="fm.vsel">Select a range</option><option data-i18n="fm.v1">1 to 10</option><option data-i18n="fm.v2">11 to 50</option><option data-i18n="fm.v3">51 to 200</option><option data-i18n="fm.v4">More than 200</option></select>
         </label>
+        </div>
         <fieldset class="need">
           <legend data-i18n="fm.need">What do you need?</legend>
           <div class="nchips" data-for="w m">

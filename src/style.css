@@ -724,3 +724,11 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
   body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
   .hero-in{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
+
+/* trade form: pair fields two per row so the card is closer to the text beside it */
+@media (min-width:641px){
+  .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+}
+@media (max-width:640px){
+  .fld-row{display:flex;flex-direction:column;gap:18px}
+}
