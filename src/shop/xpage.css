@@ -245,7 +245,7 @@ a.xc{transition:transform .3s var(--ease),border-color .3s}a.xc:hover{transform:
 @media (max-width:900px){
   .xh-grid{grid-template-columns:1fr;gap:36px;padding-block:20px 56px}.xh-l{gap:22px}
   .xcol>div:nth-child(2){margin-top:32px}.xcol a{border-radius:20px}.xfloat{inset-inline-start:12px;bottom:12px;padding:14px 16px;min-width:0}.xfloat b{font-size:22px}
-  .xmedia{border-radius:24px}.mwchk{position:relative;inset:auto;width:auto;margin:-40px 12px 0}.xh-big{font-size:46vw;bottom:-10vw}
+  .xmedia{border-radius:24px}.xh-r .mwchk.mwchk{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:-40px 12px 0}.xh-big{font-size:46vw;bottom:-10vw}
 }
 [dir=rtl] .xp svg.ic:has(use[href="#i-arr"]){transform:scaleX(-1)}
 
