@@ -30,10 +30,10 @@ reg({
   'fq.bat.q': 'أختار البطارية الصح إزاي؟', 'fq.ship.q': 'التوصيل بياخد قد إيه؟', 'fq.ship.a': 'بنوصّل لعنوانك أو بنجهّز طلبك في الفرع اللي تختاره. المدة ورسوم التوصيل بتظهر لك قبل ما تكمّل.',
   'fq.help': 'صفحة المساعدة',
   'in.apps': 'تطبيقات التقسيط', 'in.banks': 'تقسيط بنكي', 'in.appsp': 'قسّط شهري من التطبيق.', 'in.banksp': 'قسّط على الكريديت كارد من البنك بتاعك.', 'in.bank': 'البنك', 'in.app': 'التطبيق',
-  'bk.nbe': 'البنك الأهلي', 'bk.misr': 'بنك مصر',
+  'bk.nbe': 'البنك الأهلي المصري', 'bk.misr': 'بنك مصر', 'bk.cib': 'البنك التجاري الدولي CIB', 'bk.bdc': 'بنك القاهرة', 'bk.fab': 'بنك أبوظبي الأول', 'bk.mashreq': 'بنك المشرق', 'bk.enbd': 'بنك الإمارات دبي الوطني', 'bk.nbk': 'بنك الكويت الوطني',
   'of.mo': 'أو قسّط الـ4 إطارات من', 'of.with': 'مع', 'of.plans': 'شوف خطط التقسيط', 'in.set': '4 إطارات',
   'pmw.eye': 'الورشة المتنقلة', 'pmw.t': 'الورشة بتيجيلك.', 'pmw.p.tires': 'فريقنا بيجيلك البيت أو الشغل، ويركّب الإطارات الجديدة ويرصّصها في مكانك.', 'pmw.p.bat': 'فريقنا بيجيلك البيت أو الشغل، ويفحص العربية ويركّب البطارية الجديدة في مكانك.', 'pmw.p.oil': 'فريقنا بيجيلك البيت أو الشغل، ويغيّر الزيت والفلتر في مكانك.',
-  'pmw.s1': 'اطلب الزيارة', 'pmw.s1p': 'اختار الخدمة وقولنا العنوان.', 'pmw.s2': 'بنأكد الميعاد', 'pmw.s2p': 'بنكلمك ونحدد الوقت.', 'pmw.s3': 'الفريق يوصلك', 'pmw.s3p': 'بنخلص الشغل ونفحص قبل ما نمشي.', 'pmw.req': 'اطلب زيارة', 'pmw.more': 'اعرف أكتر',
+  'pmw.s1': 'اطلب الزيارة', 'pmw.s1p': 'اختار الخدمة وقولنا العنوان.', 'pmw.s2': 'بنأكد الميعاد', 'pmw.s2p': 'بنكلمك ونحدد الوقت.', 'pmw.s3': 'الفريق يوصلك', 'pmw.s3p': 'بنخلص الشغل ونفحص قبل ما نمشي.', 'pmw.req': 'اطلب زيارة', 'mw.fl1': 'الخط الساخن', 'mw.fl2': 'اتأكد إن منطقتك مغطّاة', 'pmw.more': 'اعرف أكتر',
   'spx.dsvc': 'التوصيل والخدمة', 'spx.del': 'التوصيل', 'spx.delv': 'لعنوانك أو استلام من الفرع', 'spx.oilc': 'تغيير الزيت', 'spx.oilcv': 'في أي فرع أو في البيت',
   'or.china': 'الصين', 'or.egypt': 'مصر', 'or.turkey': 'تركيا', 'or.italy': 'إيطاليا', 'or.france': 'فرنسا', 'or.japan': 'اليابان', 'or.germany': 'ألمانيا', 'or.korea': 'كوريا', 'or.uk': 'بريطانيا', 'or.taiwan': 'تايوان',
 });
@@ -51,9 +51,11 @@ let instFor: 'qty' | 'set' = 'qty';
 const now = sale(P), hasFit = P.cat === 'tires' || P.cat === 'bat', isTire = P.cat === 'tires';
 const apps = [['valu', 'valU'], ['forsa', 'Forsa'], ['contact', 'Contact'], ['souhoola', 'Souhoola']];
 /** Placeholder banks until NACITA sends its partner bank list (comment 14). [key, EN name, AR key] */
-const banks = [['nbe', 'NBE', 'bk.nbe'], ['misr', 'Banque Misr', 'bk.misr'], ['cib', 'CIB', ''], ['qnb', 'QNB', '']];
-const provName = (i: number) => ptype === 'app' ? apps[i][1] : (banks[i][2] ? tr(banks[i][2], banks[i][1]) : banks[i][1]);
-const provBtns = () => (ptype === 'app' ? apps : banks).map(([k], i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${esc(provName(i))}" class="${i === prov ? 'on' : ''}${ptype === 'bank' ? ' bk' : ''}" data-prov="${i}">${ptype === 'app' ? `<img alt="" src="/logos/pay-${k}.png"/>` : `<span>${esc(provName(i))}</span>`}</button>`).join('');
+// [key, EN name, AR key, logo width, logo height] - logos sized by eye so every bank reads the same weight
+const banks: [string, string, string, number, number][] = [['nbe', 'NBE', 'bk.nbe', 32, 38], ['misr', 'Banque Misr', 'bk.misr', 76, 31], ['cib', 'CIB', 'bk.cib', 73, 32], ['bdc', 'Banque du Caire', 'bk.bdc', 54, 38], ['fab', 'FAB', 'bk.fab', 63, 37], ['mashreq', 'Mashreq', 'bk.mashreq', 36, 38], ['enbd', 'Emirates NBD', 'bk.enbd', 57, 38], ['nbk', 'NBK', 'bk.nbk', 72, 33]];
+const provName = (i: number) => ptype === 'app' ? apps[i][1] : tr(banks[i][2], banks[i][1]);
+const provLogo = (i: number) => ptype === 'app' ? `<img alt="" src="/logos/pay-${apps[i][0]}.png"/>` : `<img alt="" src="/img/banks/${banks[i][0]}.webp" width="${banks[i][3]}" height="${banks[i][4]}" style="width:${banks[i][3]}px"/>`;
+const provBtns = () => (ptype === 'app' ? apps : banks).map((_, i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${esc(provName(i))}" title="${esc(provName(i))}" class="${i === prov ? 'on' : ''}${ptype === 'bank' ? ' bk' : ''}" data-prov="${i}">${provLogo(i)}</button>`).join('');
 const ptypeSeg = () => `<div class="ptype" role="tablist" aria-label="${tr('in.t', 'Installments')}">${([['app', 'in.apps', 'Installment apps'], ['bank', 'in.banks', 'Bank installments']] as const).map(([k, a, b]) => `<button type="button" role="tab" aria-selected="${k === ptype}" class="${k === ptype ? 'on' : ''}" data-ptype="${k}">${tr(a, b)}</button>`).join('')}</div>`;
 const ptypeNote = () => ptype === 'app' ? tr('in.appsp', 'Monthly plans through the app.') : tr('in.banksp', 'Split it on your bank credit card.');
 const SPEED: Record<string, number> = { T: 190, TR: 190, H: 210, V: 240, VR: 210, W: 270, Y: 300 };
@@ -156,8 +158,8 @@ function mwCard() {
   if (!hasFit && !isOil) return '';
   const k = isTire ? 'tires' : P.cat === 'bat' ? 'bat' : 'oil';
   const lead = { tires: 'Our team comes to your home or office and fits and balances your new tires on the spot.', bat: 'Our team comes to your home or office, checks your car and fits the new battery on the spot.', oil: 'Our team comes to your home or office and changes your oil and filter on the spot.' }[k];
-  const steps: [string, string][] = [['Request a visit', 'Pick the service and tell us the address.'], ['We confirm the time', 'We call and set a time.'], ['The team arrives', 'We do the job and check before we leave.']];
-  return `<div class="pmw"><div class="pmw-img"><img alt="" loading="lazy" src="/img/f/mw-van.webp"/></div><div class="pmw-tx"><span class="pmw-eye"><svg class="ic"><use href="#i-van"></use></svg>${tr('pmw.eye', 'Mobile Workshop')}</span><h3>${tr('pmw.t', 'The workshop comes to you.')}</h3><p>${tr('pmw.p.' + k, lead)}</p><ol class="pmw-st">${steps.map(([t, d], i) => `<li><span class="ltr">0${i + 1}</span><b>${tr(`pmw.s${i + 1}`, t)}</b><small>${tr(`pmw.s${i + 1}p`, d)}</small></li>`).join('')}</ol><div class="pmw-cta"><a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('pmw.req', 'Request a visit')}</a><a class="pmw-more" href="/shop/mobile-workshop/">${tr('pmw.more', 'Learn more')}<svg class="ic flip"><use href="#i-arr"></use></svg></a></div></div></div>`;
+  const steps: [string, string, string][] = [['Request a visit', 'Pick the service and tell us the address.', 'i-pin'], ['We confirm the time', 'We call and set a time.', 'i-clock'], ['The team arrives', 'We do the job and check before we leave.', 'i-van']];
+  return `<div class="pmw"><div class="pmw-tx"><span class="pmw-eye"><svg class="ic"><use href="#i-van"></use></svg>${tr('pmw.eye', 'Mobile Workshop')}</span><h3>${tr('pmw.t', 'The workshop comes to you.')}</h3><p>${tr('pmw.p.' + k, lead)}</p><ol class="pmw-st">${steps.map(([t, d, ic], i) => `<li><i><svg class="ic"><use href="#${ic}"></use></svg></i><div><span class="ltr">0${i + 1}</span><b>${tr(`pmw.s${i + 1}`, t)}</b><small>${tr(`pmw.s${i + 1}p`, d)}</small></div></li>`).join('')}</ol><div class="pmw-cta"><a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('pmw.req', 'Request a visit')}</a><a class="pmw-more" href="/shop/mobile-workshop/">${tr('pmw.more', 'Learn more')}<svg class="ic flip"><use href="#i-arr"></use></svg></a></div></div><div class="pmw-img"><img alt="" loading="lazy" src="/img/f/mw-van.webp"/><div class="pmw-fl"><i><svg class="ic"><use href="#i-phone"></use></svg></i><div><small>${tr('mw.fl1', 'Hotline')}</small><b class="ltr">19725</b><span>${tr('mw.fl2', 'Check your area')}</span></div></div></div></div>`;
 }
 function faqItems(): [string, string][] {
   const m = P.warranty;
