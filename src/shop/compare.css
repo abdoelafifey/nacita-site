@@ -8,7 +8,7 @@
 .cols,.row{display:grid;grid-template-columns:200px repeat(var(--n),minmax(210px,1fr));min-width:max-content}
 .cols{border-bottom:1px solid var(--line)}
 .col{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px 22px;border-inline-start:1px solid var(--line)}
-.col .rm{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .2s,background .2s}.col .rm:hover{border-color:var(--ink);background:var(--subtle)}.col .rm .ic{font-size:15px}
+.col .rm{position:absolute;z-index:2;background:#fff;top:34px;inset-inline-end:32px;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .2s,background .2s}.col .rm:hover{border-color:var(--ink);background:var(--subtle)}.col .rm .ic{font-size:15px}
 /* comment 20: same card for every column - badge sits on the photo, Add to cart pinned to the bottom so buttons line up */
 .col .im{position:relative;width:100%;height:180px;border-radius:18px;background:var(--subtle);display:grid;place-items:center;margin-bottom:8px;overflow:hidden}.col .im img{width:82%;height:150px;object-fit:contain;transition:transform .5s var(--ease)}.col .im:hover img{transform:scale(1.06)}
 .col .lab{color:var(--t3)}.col .nm{font-weight:600;font-size:19px}.col .sp{font-size:13px;color:var(--t2)}.col .btn{margin-top:auto}
@@ -26,4 +26,4 @@
 .lbl{padding:18px 22px;font-weight:600;font-size:14px;color:var(--t2);display:flex;align-items:center}
 .cv{padding:18px 22px;border-inline-start:1px solid var(--line);font-size:15px;display:flex;align-items:center;gap:6px}.cv .stars .ic{font-size:14px}
 @media (max-width:640px){.cm-h .h2{font-size:36px}.cm-bar .sw{margin-inline-start:0}.cols,.row{grid-template-columns:130px repeat(var(--n),200px)}.lbl{position:sticky;inset-inline-start:0;background:#fff;z-index:1;padding:14px}}
-@media (max-width:640px){.cols,.row{grid-template-columns:104px repeat(var(--n),158px)}.col{padding:16px 12px}.col .im{height:130px}.col .im img{height:108px}.col .nm{font-size:16px}.cv.span{align-items:flex-start;flex-direction:column;gap:8px}.lbl{padding:12px 10px;font-size:13px}.cv{padding:12px 12px;font-size:14px}}
+@media (max-width:640px){.cols,.row{grid-template-columns:104px repeat(var(--n),158px)}.col{padding:16px 12px}.col .rm{top:24px;inset-inline-end:20px;width:28px;height:28px}.col .im{height:130px}.col .im img{height:108px}.col .nm{font-size:16px}.cv.span{align-items:flex-start;flex-direction:column;gap:8px}.lbl{padding:12px 10px;font-size:13px}.cv{padding:12px 12px;font-size:14px}}
