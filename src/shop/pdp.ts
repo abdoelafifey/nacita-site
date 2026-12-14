@@ -15,7 +15,7 @@ reg({
   'ft.t.tires': 'تركيب مجاني في أي فرع من فروع ناسيتا', 'ft.p.tires': 'الترصيص والبلف والنيتروجين مشمولين. بتختار التركيب في الفرع أو في البيت أو توصيل بس من السلة.',
   'ft.t.bat': 'فحص وتركيب مجاني في أي فرع', 'ft.p.bat': 'بنفحص البطارية ونركّبها في الفرع. بتختار التركيب في الفرع أو في البيت أو توصيل بس من السلة.',
   'br.need': 'اختار فرعك عشان تشوف التوفر', 'br.pick': 'اختر الفرع', 'br.your': 'فرعك', 'br.chg': 'غيّر', 'br.earl': 'أقرب موعد', 'br.today': 'اليوم', 'br.tom': 'بكرة',
-  'br.out': 'خلص من فرعك', 'pd.rel': 'ممكن يعجبك كمان', 'br.outp': 'المنتج متاح في الفروع دي. اختار فرع تاني بدل ما تمشي.', 'br.use': 'اختار الفرع ده', 'br.wait': 'اختار الفرع الأول عشان تكمّل الشراء.',
+  'br.out': 'خلص من فرعك', 'pd.rel': 'ممكن يعجبك كمان', 'br.outp': 'المنتج متاح في الفروع دي. اختار فرع تاني بدل ما تمشي.', 'br.use': 'اختار الفرع ده',
   'cmpb.add': 'قارن', 'cmpb.in': 'في المقارنة', 'wish': 'أضف للمفضلة', 'wish.on': 'اتضاف للمفضلة', 'wish.off': 'اتشال من المفضلة', 'wa.tire': 'اسأل عن الإطار ده على واتساب', 'wa.prod': 'اسأل عن المنتج ده على واتساب',
   'sn.ov': 'نظرة عامة', 'sn.sp': 'المواصفات', 'sn.ao': 'الإضافات', 'sn.faq': 'أسئلة شائعة',
   'hl.tires.h': 'هادي وثابت ومعمول لمشاوير القاهرة اليومية.', 'hl.bat.h': 'بتدوّر العربية من أول مرة، كل مرة.', 'hl.t': 'ليه الإطار ده', 'hl.b': 'ليه البطارية دي',
@@ -29,6 +29,12 @@ reg({
   'fq.size.q': 'أقرا مقاس الإطار إزاي؟', 'fq.fit.q': 'هيناسب عربيتي؟', 'fq.fit.a': 'أضف سيارتك ونتأكد لك. لو المقاس غلط هنقولك بوضوح ونوريك اللي يناسبها.', 'fq.warr.q': 'الضمان بيغطي إيه؟', 'fq.fitting.q': 'التركيب بيتم إزاي؟', 'fq.fitting.a': 'التركيب في الفروع مجاني. بتختار الفرع أو البيت أو توصيل بس من السلة، ورسوم أي زيارة بتظهر لك قبل ما تأكد الطلب.', 'fq.ret.q': 'ينفع أرجّعه؟', 'fq.ret.a': 'ينفع قبل التركيب لو المنتج بحالته وتغليفه الأصلي. التفاصيل في صفحة المساعدة.',
   'fq.bat.q': 'أختار البطارية الصح إزاي؟', 'fq.ship.q': 'التوصيل بياخد قد إيه؟', 'fq.ship.a': 'بنوصّل لعنوانك أو بنجهّز طلبك في الفرع اللي تختاره. المدة ورسوم التوصيل بتظهر لك قبل ما تكمّل.',
   'fq.help': 'صفحة المساعدة',
+  'in.apps': 'تطبيقات التقسيط', 'in.banks': 'تقسيط بنكي', 'in.appsp': 'قسّط شهري من التطبيق.', 'in.banksp': 'قسّط على الكريديت كارد من البنك بتاعك.', 'in.bank': 'البنك', 'in.app': 'التطبيق',
+  'bk.nbe': 'البنك الأهلي', 'bk.misr': 'بنك مصر',
+  'of.mo': 'أو قسّط الـ4 إطارات من', 'of.with': 'مع', 'of.plans': 'شوف خطط التقسيط', 'in.set': '4 إطارات',
+  'pmw.eye': 'الورشة المتنقلة', 'pmw.t': 'الورشة بتيجيلك.', 'pmw.p.tires': 'فريقنا بيجيلك البيت أو الشغل، ويركّب الإطارات الجديدة ويرصّصها في مكانك.', 'pmw.p.bat': 'فريقنا بيجيلك البيت أو الشغل، ويفحص العربية ويركّب البطارية الجديدة في مكانك.', 'pmw.p.oil': 'فريقنا بيجيلك البيت أو الشغل، ويغيّر الزيت والفلتر في مكانك.',
+  'pmw.s1': 'اطلب الزيارة', 'pmw.s1p': 'اختار الخدمة وقولنا العنوان.', 'pmw.s2': 'بنأكد الميعاد', 'pmw.s2p': 'بنكلمك ونحدد الوقت.', 'pmw.s3': 'الفريق يوصلك', 'pmw.s3p': 'بنخلص الشغل ونفحص قبل ما نمشي.', 'pmw.req': 'اطلب زيارة', 'pmw.more': 'اعرف أكتر',
+  'spx.dsvc': 'التوصيل والخدمة', 'spx.del': 'التوصيل', 'spx.delv': 'لعنوانك أو استلام من الفرع', 'spx.oilc': 'تغيير الزيت', 'spx.oilcv': 'في أي فرع أو في البيت',
   'or.china': 'الصين', 'or.egypt': 'مصر', 'or.turkey': 'تركيا', 'or.italy': 'إيطاليا', 'or.france': 'فرنسا', 'or.japan': 'اليابان', 'or.germany': 'ألمانيا', 'or.korea': 'كوريا', 'or.uk': 'بريطانيا', 'or.taiwan': 'تايوان',
 });
 
@@ -38,8 +44,18 @@ if (!p0) { location.replace('/shop/products/'); throw new Error('no product'); }
 const P: Product = p0;
 const catEn = { tires: 'Tires', bat: 'Batteries', oil: 'Oil & fluids', care: 'Car care', acc: 'Accessories' } as const;
 let qty = 1, img = 0, prov = 0, months = 12, addTab = 'all';
+/** Client comment 14: installment apps and banks are two separate lists. */
+let ptype: 'app' | 'bank' = 'app';
+/** Client comment 25: the drawer can price the current quantity or the set of 4 (pay for 3). */
+let instFor: 'qty' | 'set' = 'qty';
 const now = sale(P), hasFit = P.cat === 'tires' || P.cat === 'bat', isTire = P.cat === 'tires';
-const provs = [['valu', 'valU'], ['forsa', 'Forsa'], ['contact', 'Contact'], ['souhoola', 'Souhoola']];
+const apps = [['valu', 'valU'], ['forsa', 'Forsa'], ['contact', 'Contact'], ['souhoola', 'Souhoola']];
+/** Placeholder banks until NACITA sends its partner bank list (comment 14). [key, EN name, AR key] */
+const banks = [['nbe', 'NBE', 'bk.nbe'], ['misr', 'Banque Misr', 'bk.misr'], ['cib', 'CIB', ''], ['qnb', 'QNB', '']];
+const provName = (i: number) => ptype === 'app' ? apps[i][1] : (banks[i][2] ? tr(banks[i][2], banks[i][1]) : banks[i][1]);
+const provBtns = () => (ptype === 'app' ? apps : banks).map(([k], i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${esc(provName(i))}" class="${i === prov ? 'on' : ''}${ptype === 'bank' ? ' bk' : ''}" data-prov="${i}">${ptype === 'app' ? `<img alt="" src="/logos/pay-${k}.png"/>` : `<span>${esc(provName(i))}</span>`}</button>`).join('');
+const ptypeSeg = () => `<div class="ptype" role="tablist" aria-label="${tr('in.t', 'Installments')}">${([['app', 'in.apps', 'Installment apps'], ['bank', 'in.banks', 'Bank installments']] as const).map(([k, a, b]) => `<button type="button" role="tab" aria-selected="${k === ptype}" class="${k === ptype ? 'on' : ''}" data-ptype="${k}">${tr(a, b)}</button>`).join('')}</div>`;
+const ptypeNote = () => ptype === 'app' ? tr('in.appsp', 'Monthly plans through the app.') : tr('in.banksp', 'Split it on your bank credit card.');
 const SPEED: Record<string, number> = { T: 190, TR: 190, H: 210, V: 240, VR: 210, W: 270, Y: 300 };
 const LOAD: Record<string, number> = { '82': 475, '87': 545, '88': 560, '91': 615, '92': 630, '95': 690, '112': 1120 };
 const kg = P.load ? LOAD[P.load] : undefined, kmh = P.speed ? SPEED[P.speed] : undefined;
@@ -53,7 +69,8 @@ const isOil = P.cat === 'oil';
 const warrTxt = () => { if (!P.warranty) return tr('pd.none', 'No warranty'); const y = P.warranty / 12; return Number.isInteger(y) ? (y === 1 ? tr('pd.yr', '1 year') : y === 2 ? tr('pd.yrs', '2 years') : tr('pd.yrs3', '3 years')) : `${P.warranty} ${tr('sp.m', 'months')}`; };
 const originName = () => tr('or.' + P.origin, P.origin[0].toUpperCase() + P.origin.slice(1));
 const stat = (): { s: 'need' | 'in' | 'low' | 'out' } => { const b = branchIdx(); if (!hasFit) return { s: P.stock === 'low' ? 'low' : 'in' }; if (b === null) return { s: 'need' }; return { s: stockAt(P, b) }; };
-const canBuy = () => stat().s !== 'need' && stat().s !== 'out';
+/** Client comment 24: Buy now stays on without a branch, the branch is picked in the cart. */
+const canBuy = () => stat().s !== 'out';
 const canAdd = () => stat().s !== 'out';
 
 function facts() {
@@ -74,14 +91,19 @@ function fitBox() {
 function offer() {
   if (!isTire) return '';
   const pay = now * 3, full = now * 4;
-  return `<div class="offer"><div class="oi"><img alt="" src="${P.img}"/><div><b>${tr('of.t', 'Buy 3, get the 4th free')}</b><span>${tr('of.p', 'Pay for 3, get 4. You save')} ${money(now)}</span></div></div><div class="ob"><div class="op"><b>${money(pay)}</b><s>${money(full).replace(/<[^>]+>/g, '')}</s><small>${tr('of.all', 'for all 4 tires · VAT included')}</small></div><button class="btn btn-brand" type="button" data-four ${canAdd() ? '' : 'disabled'}>${tr('of.btn', 'Add 4 tires')}</button></div></div>`;
+  return `<div class="offer"><div class="oi"><img alt="" src="${P.img}"/><div><b>${tr('of.t', 'Buy 3, get the 4th free')}</b><span>${tr('of.p', 'Pay for 3, get 4. You save')} ${money(now)}</span></div></div><div class="ob"><div class="op"><b>${money(pay)}</b><s>${money(full).replace(/<[^>]+>/g, '')}</s><small>${tr('of.all', 'for all 4 tires · VAT included')}</small></div><button class="btn btn-brand" type="button" data-four ${canAdd() ? '' : 'disabled'}>${tr('of.btn', 'Add 4 tires')}</button></div><div id="omo">${offerMo()}</div></div>`;
+}
+/** Client comment 25: monthly price for the set, opens the calculator for the set. */
+function offerMo() {
+  if (!isTire || now * 3 < 1000) return '';
+  return `<div class="omo"><svg class="ic"><use href="#i-card"></use></svg><span>${tr('of.mo', 'Or pay for the set from')} <b>${money(mo(months, now * 3))}</b> ${tr('in.mo', '/ month')} <small>· ${months} ${tr('in.mon', 'mo')} ${tr('of.with', 'with')} ${esc(provName(prov))}</small></span><button type="button" data-instd="set">${tr('of.plans', 'See plans')}<svg class="ic flip"><use href="#i-arr"></use></svg></button></div>`;
 }
 function instBlock() {
   if (now < 1000 || isOil) return '';
   const t = total();
-  return `<div class="inst"><div class="ih"><span class="ii"><svg class="ic"><use href="#i-card"></use></svg></span><div><b>${tr('in.from', 'From')} <span id="instMo">${money(mo(months, t))}</span> ${tr('in.mo', '/ month')}</b><small>${tr('in.prov', 'Pick a provider, then your months')}</small></div><button type="button" class="more" data-instd>${tr('in.more', 'More options')}<svg class="ic flip"><use href="#i-arrow"></use></svg></button></div>
-<div class="provs" role="radiogroup">${provs.map(([k, n], i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${n}" class="${i === prov ? 'on' : ''}" data-prov="${i}"><img alt="" src="/logos/pay-${k}.png"/></button>`).join('')}</div>
-<small class="est">${tr('in.months', 'Months with')} ${provs[prov][1]} · ${tr('in.est', 'estimate before fees')}</small>
+  return `<div class="inst"><div class="ih"><span class="ii"><svg class="ic"><use href="#i-card"></use></svg></span><div><b>${tr('in.from', 'From')} <span id="instMo">${money(mo(months, t))}</span> ${tr('in.mo', '/ month')}</b><small>${tr('in.prov', 'Pick a provider, then your months')}</small></div><button type="button" class="more" data-instd="qty">${tr('in.more', 'More options')}<svg class="ic flip"><use href="#i-arrow"></use></svg></button></div>
+${ptypeSeg()}<div class="provs" role="radiogroup">${provBtns()}</div>
+<small class="est">${tr('in.months', 'Months with')} ${esc(provName(prov))} · ${tr('in.est', 'estimate before fees')}</small>
 <div class="mons">${[6, 12, 24].map((m) => `<button type="button" class="${m === months ? 'on' : ''}" data-mon="${m}"><span>${m} ${tr('in.mon', 'mo')}</span><b>${money(mo(m, t))}</b></button>`).join('')}</div></div>`;
 }
 function fitCard() {
@@ -106,7 +128,7 @@ function buyBox() {
   const inC = compare.get().includes(P.id), w = wish.has(P.id), n = compare.get().length;
   const cmp = hasFit ? `<button type="button" class="btn btn-out cmpb${inC ? ' on' : ''}" data-cmpb aria-pressed="${inC}"><svg class="ic"><use href="#${inC ? 'i-check' : 'i-plus'}"></use></svg><span>${inC ? `${tr('cmpb.in', 'In compare')} (${n})` : tr('cmpb.add', 'Compare')}</span></button>` : '';
   const wa = `https://wa.me/?text=${encodeURIComponent(`${P.brand} ${P.name} ${P.spec}`)}`;
-  return `<div class="buyrow"><div class="qty"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b id="qn">${qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button></div><button class="btn btn-brand" type="button" id="buyBtn"${canBuy() ? '' : ' disabled'}>${tr('pd.buy', 'Buy now')}</button></div>${!canBuy() && stat().s === 'need' ? `<p class="wait">${tr('br.wait', 'Choose your branch first to continue.')}</p>` : ''}
+  return `<div class="buyrow"><div class="qty"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b id="qn">${qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button></div><button class="btn btn-brand" type="button" id="buyBtn"${canBuy() ? '' : ' disabled'}>${tr('pd.buy', 'Buy now')}</button></div>
 <div class="buyrow2"><button class="btn btn-out add" type="button" id="addBtn" data-mag${canAdd() ? '' : ' disabled'}><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('pd.add', 'Add to cart')}</span></button>${cmp}<button type="button" class="heart${w ? ' on' : ''}" data-wish aria-pressed="${w}" aria-label="${tr('wish', 'Save')}"><svg class="ic"><use href="#i-heart"></use></svg></button></div>
 <a class="wa" href="${wa}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"></use></svg>${isTire ? tr('wa.tire', 'Ask about this tire on WhatsApp') : tr('wa.prod', 'Ask about this product on WhatsApp')}</a>`;
 }
@@ -124,7 +146,18 @@ function specGroups(): [string, [string, string][]][] {
     [L('spx.build', 'Build'), [[L('pd.brand', 'Brand'), esc(P.brand)], org, [L('pd.prod', 'Production date'), prodDate()]]],
     [L('spx.service', 'Warranty & service'), svc]];
   const prodRows: [string, string][] = P.cat === 'oil' ? [[L('pd.grade', 'Viscosity'), `<span class="ltr">${P.grade}</span>`], [L('pd.pack', 'Pack'), `<span class="ltr">${P.vol}</span>`]] : [];
-  return [[L('spx.prodc', 'Product'), [...prodRows, [L('pd.brand', 'Brand'), esc(P.brand)], ...(isOil ? [] : [org])]], [L('spx.service', 'Warranty & service'), [[L('spx.ret', 'Returns'), L('spx.retv', '14 days if unused')]]]];
+  /** Client comment 17: the right card held only Returns; it now carries delivery (and oil change for oils) so both cards match. */
+  const del: [string, string] = [L('spx.del', 'Delivery'), L('spx.delv', 'To your address or branch pickup')];
+  const oilc: [string, string][] = isOil ? [[L('spx.oilc', 'Oil change'), L('spx.oilcv', 'At any branch or at home')]] : [];
+  return [[L('spx.prodc', 'Product'), [...prodRows, [L('pd.brand', 'Brand'), esc(P.brand)], ...(isOil ? [] : [org])]], [L('spx.dsvc', 'Delivery & service'), [del, ...oilc, [L('spx.ret', 'Returns'), L('spx.retv', '14 days if unused')]]]];
+}
+/** Client comments 15 and 17: the Mobile Workshop, under the details for products we fit or change. */
+function mwCard() {
+  if (!hasFit && !isOil) return '';
+  const k = isTire ? 'tires' : P.cat === 'bat' ? 'bat' : 'oil';
+  const lead = { tires: 'Our team comes to your home or office and fits and balances your new tires on the spot.', bat: 'Our team comes to your home or office, checks your car and fits the new battery on the spot.', oil: 'Our team comes to your home or office and changes your oil and filter on the spot.' }[k];
+  const steps: [string, string][] = [['Request a visit', 'Pick the service and tell us the address.'], ['We confirm the time', 'We call and set a time.'], ['The team arrives', 'We do the job and check before we leave.']];
+  return `<div class="pmw"><div class="pmw-img"><img alt="" loading="lazy" src="/img/f/mw-van.webp"/></div><div class="pmw-tx"><span class="pmw-eye"><svg class="ic"><use href="#i-van"></use></svg>${tr('pmw.eye', 'Mobile Workshop')}</span><h3>${tr('pmw.t', 'The workshop comes to you.')}</h3><p>${tr('pmw.p.' + k, lead)}</p><ol class="pmw-st">${steps.map(([t, d], i) => `<li><span class="ltr">0${i + 1}</span><b>${tr(`pmw.s${i + 1}`, t)}</b><small>${tr(`pmw.s${i + 1}p`, d)}</small></li>`).join('')}</ol><div class="pmw-cta"><a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('pmw.req', 'Request a visit')}</a><a class="pmw-more" href="/shop/mobile-workshop/">${tr('pmw.more', 'Learn more')}<svg class="ic flip"><use href="#i-arr"></use></svg></a></div></div></div>`;
 }
 function faqItems(): [string, string][] {
   const m = P.warranty;
@@ -181,7 +214,7 @@ ${offer()}<div id="inst">${instBlock()}</div>${fitCard()}
   const tabs: [string, string, string][] = [['top', 'sn.ov', 'Overview'], ['specs', 'sn.sp', 'Specifications'], ...(isTire ? [['addons', 'sn.ao', 'Add-ons'] as [string, string, string]] : []), ['faq', 'sn.faq', 'FAQ']];
   $('#subnav')!.innerHTML = `<div class="wrap sn-in"><nav aria-label="Sections">${tabs.map(([k, a, b], i) => `<a href="#${k}" data-sn="${k}" class="${i === 0 ? 'on' : ''}">${tr(a, b)}</a>`).join('')}</nav><div class="sn-buy"><span><b>${money(now)}</b><small>${tr('pd.inc', 'inc. VAT')}</small></span><button type="button" class="ico-add" data-sadd aria-label="${tr('pd.add', 'Add to cart')}" ${canAdd() ? '' : 'disabled'}><svg class="ic"><use href="#i-cart"></use></svg></button></div></div>`;
   $('#hl')!.innerHTML = highlights(); ($('#hl') as HTMLElement).hidden = !hasFit;
-  $('#specs')!.innerHTML = `<h2 class="h3">${tr('spx.h', 'The details, at a glance')}</h2><div class="spx-g">${specGroups().map(([t, rows]) => `<div class="spx-c"><h3>${t}</h3>${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`).join('')}</div>`;
+  $('#specs')!.innerHTML = `<h2 class="h3">${tr('spx.h', 'The details, at a glance')}</h2><div class="spx-g">${specGroups().map(([t, rows]) => `<div class="spx-c"><h3>${t}</h3>${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`).join('')}</div>${mwCard()}`;
   $('#addons')!.innerHTML = addonsHTML(); ($('#addons') as HTMLElement).hidden = !isTire;
   $('#faq')!.innerHTML = `<div class="faq-in"><div><h2 class="h3">${tr('fq.h', 'Good to know before you buy')}</h2><p>${tr('fq.p', 'Still unsure? Call 19725 or chat with us, we reply in minutes.')}</p></div><div class="faq-l">${faqItems().map(([q, a], i) => `<details class="acc"${i === 0 ? ' open' : ''}><summary>${q}<svg class="ic"><use href="#i-chev"></use></svg></summary><div class="accb">${a}</div></details>`).join('')}</div></div>`;
   const f = fits(P);
@@ -205,18 +238,18 @@ function spy() {
 function drawer() {
   let d = $('#instd') as HTMLElement | null;
   if (!d) { d = document.createElement('div'); d.id = 'instd'; d.className = 'idr'; d.hidden = true; document.body.appendChild(d); }
-  const t = total();
+  const set = instFor === 'set', t = set ? now * 3 : total();
   d.innerHTML = `<div class="ibk" data-iclose></div><aside role="dialog" aria-modal="true" aria-label="${tr('in.calc', 'Installment calculator')}"><header><h3>${tr('in.calc', 'Installment calculator')}</h3><button type="button" data-iclose aria-label="Close"><svg class="ic"><use href="#i-x"></use></svg></button></header>
-<div class="ibd"><span class="lab2">${tr('in.prov', 'Provider')}</span><div class="provs big" role="radiogroup">${provs.map(([k, n], i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${n}" class="${i === prov ? 'on' : ''}" data-prov="${i}"><img alt="" src="/logos/pay-${k}.png"/></button>`).join('')}</div>
+<div class="ibd">${ptypeSeg()}<span class="lab2">${ptype === 'app' ? tr('in.app', 'App') : tr('in.bank', 'Bank')}</span><div class="provs big" role="radiogroup">${provBtns()}</div><small class="tnote">${ptypeNote()}</small>
 <span class="lab2">${tr('in.dur', 'Months')}</span><div class="mons wrap6">${[6, 9, 12, 18, 24, 36].map((m) => `<button type="button" class="${m === months ? 'on' : ''}" data-mon="${m}"><span>${m} ${tr('in.mon', 'mo')}</span><b>${money(mo(m, t))}</b></button>`).join('')}</div>
-<div class="isum"><div><span>${tr('in.total', 'Total')}${qty > 1 ? ` · ${qty}` : ''}</span><b>${money(t)}</b></div><div><span>${tr('in.permo', 'Monthly')}</span><b>${money(mo(months, t))}</b></div><div><span>${tr('in.dur', 'Months')}</span><b>${months}</b></div></div>
+<div class="isum"><div><span>${tr('in.total', 'Total')}${set ? ` · ${tr('in.set', '4 tires')}` : qty > 1 ? ` · ${qty}` : ''}</span><b>${money(t)}</b></div><div><span>${tr('in.permo', 'Monthly')}</span><b>${money(mo(months, t))}</b></div><div><span>${tr('in.dur', 'Months')}</span><b>${months}</b></div></div>
 <p class="note2">${tr('in.note', 'This is an estimate before fees. The final plan is set by the provider.')}</p></div>
 <footer><button type="button" class="btn btn-brand" data-iclose>${tr('in.use', 'Done')}</button></footer></aside>`;
   return d;
 }
 function openInst() { const d = drawer(); d.hidden = false; requestAnimationFrame(() => d.classList.add('on')); lockScroll(true); }
 function closeInst() { const d = $('#instd') as HTMLElement | null; if (!d) return; d.classList.remove('on'); setTimeout(() => { d.hidden = true; }, 300); lockScroll(false); }
-function paintInst() { const el = $('#inst'); if (el) el.innerHTML = instBlock(); const d = $('#instd') as HTMLElement | null; if (d && !d.hidden) { const was = d.classList.contains('on'); drawer(); if (was) d.classList.add('on'); } }
+function paintInst() { const el = $('#inst'); if (el) el.innerHTML = instBlock(); const om = $('#omo'); if (om) om.innerHTML = offerMo(); const d = $('#instd') as HTMLElement | null; if (d && !d.hidden) { const was = d.classList.contains('on'); drawer(); if (was) d.classList.add('on'); } }
 
 /* gallery hover zoom */
 document.addEventListener('mousemove', (e) => {
@@ -239,7 +272,8 @@ document.addEventListener('click', (e) => {
   const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(P.id); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
   const pv = t.closest<HTMLElement>('[data-prov]'); if (pv) { prov = +pv.dataset.prov!; paintInst(); return; }
   const mn = t.closest<HTMLElement>('[data-mon]'); if (mn) { months = +mn.dataset.mon!; paintInst(); return; }
-  if (t.closest('[data-instd]')) { openInst(); return; }
+  const pt = t.closest<HTMLElement>('[data-ptype]'); if (pt) { const v = pt.dataset.ptype as 'app' | 'bank'; if (v !== ptype) { ptype = v; prov = 0; paintInst(); } return; }
+  const od = t.closest<HTMLElement>('[data-instd]'); if (od) { instFor = od.dataset.instd === 'set' ? 'set' : 'qty'; openInst(); return; }
   if (t.closest('[data-iclose]')) { closeInst(); return; }
   const at = t.closest<HTMLElement>('[data-ao]'); if (at) { addTab = at.dataset.ao!; $('#addons')!.innerHTML = addonsHTML(); if (!reduce) gsap.from('#addons .aoc', { y: 18, opacity: 0, duration: 0.5, ease: 'expo.out', stagger: 0.05 }); return; }
   const aa = t.closest<HTMLElement>('[data-ao-add]'); if (aa) { cart.add(aa.dataset.aoAdd!, 1); added(aa.closest('.aoc')?.querySelector('img') ?? null, tr('ao.added', 'Added to cart')); return; }
