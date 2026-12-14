@@ -38,6 +38,7 @@
 <div class="r1">
 <a aria-label="NACITA AutoCare" class="logo" href="/shop/"><img alt="NACITA AutoCare" class="l-en" src="/logos/autocare-en.svg"/><img alt="ناسيتا أوتوكير" class="l-ar" src="/logos/autocare-ar.svg"/></a>
 <label class="search" id="hsearch"><svg class="ic"><use href="#i-search"></use></svg><input aria-label="Search" data-i18n-ph="s.ph" placeholder="Search by tire size, car or product" type="search"/></label>
+<button class="scancel" id="scancel" type="button" data-i18n="sp.cancel">Cancel</button>
 <button class="chip-car" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-car"></use></svg><span data-i18n="t.mycar">My Car</span><small data-i18n="t.mycarv">Add your car</small></button>
 <span aria-label="Language" class="lang" role="group"><button class="on" data-lang="en" type="button">EN</button><button data-lang="ar" type="button">عربي</button></span>
 <a aria-label="Wishlist" class="acct wl" href="/shop/wishlist/"><svg class="ic"><use href="#i-heart"></use></svg><span class="n" id="wishN" hidden>0</span></a>
@@ -47,41 +48,38 @@
 </div>
 <div class="r2">
 <ul class="nav" id="nav">
-<li><a class="grp" href="/"><svg class="ic"><use href="#i-building"></use></svg><span data-i18n="sw.group">NACITA Group</span><svg class="ic" style="font-size:12px"><use href="#i-ext"></use></svg></a></li>
+<li><a class="grp" href="/" title="NACITA Group"><svg class="ic"><use href="#i-building"></use></svg><span data-i18n="sw.group">NACITA Group</span><svg class="ic" style="font-size:12px"><use href="#i-ext"></use></svg></a></li>
 <li aria-hidden="true" class="dv"></li>
-<li data-mega="tires"><a aria-expanded="false" class="nl" href="/shop/products/"><span data-i18n="n.shop">Shop</span><svg class="ic"><use href="#i-chev"></use></svg></a>
-<div class="mega mshop" id="m-tires"><div class="wrap">
-<div class="mrail"><nav class="mcats" aria-label="Shop categories"><a class="mc on" data-pane="tires" href="/shop/products/?c=tires"><svg class="ic"><use href="#i-tire"></use></svg><span data-i18n="ms.tires">Tires</span><svg class="ic flip"><use href="#i-chevr"></use></svg></a><a class="mc" data-pane="bat" href="/shop/products/?c=bat"><svg class="ic"><use href="#i-bat"></use></svg><span data-i18n="ms.bat">Batteries</span><svg class="ic flip"><use href="#i-chevr"></use></svg></a><a class="mc" data-pane="oil" href="/shop/products/?c=oil"><svg class="ic"><use href="#i-drop"></use></svg><span data-i18n="ms.oil">Oil &amp; fluids</span><svg class="ic flip"><use href="#i-chevr"></use></svg></a><a class="mc" data-pane="care" href="/shop/products/?c=care"><svg class="ic"><use href="#i-car"></use></svg><span data-i18n="ms.care">Car care</span><svg class="ic flip"><use href="#i-chevr"></use></svg></a><a class="mc" data-pane="acc" href="/shop/products/?c=acc"><svg class="ic"><use href="#i-bag"></use></svg><span data-i18n="ms.acc">Accessories</span><svg class="ic flip"><use href="#i-chevr"></use></svg></a></nav>
-<a class="promo" href="/shop/products/?c=tires&amp;deal=1"><b data-i18n="m.promo">Tire offers</b><span data-i18n="m.promop">25% off all tires, applied automatically at checkout.</span><span class="lnk"><span data-i18n="m.seeoffers">See offers</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"></use></svg></span></a></div>
-<div class="mpane on" data-pane="tires">
-<div><h4 data-i18n="m.brand">By brand</h4><div class="chips"><a class="chip" href="/shop/products/?c=tires&amp;brand=Sailun">Sailun</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Pirelli">Pirelli</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Michelin">Michelin</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Bridgestone">Bridgestone</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Continental">Continental</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Hankook">Hankook</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Kumho">Kumho</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Nexen">Nexen</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Nankang">Nankang</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Firestone">Firestone</a><a class="chip" href="/shop/products/?c=tires&amp;brand=Sumitomo">Sumitomo</a></div></div>
-<div><h4 data-i18n="m.type">By type</h4><ul><li><a data-i18n="m.t1" href="/shop/products/?c=tires&amp;type=passenger">Passenger</a></li><li><a data-i18n="ty2" href="/shop/products/?c=tires&amp;type=suv">SUV &amp; 4x4</a></li><li><a data-i18n="m.t3" href="/shop/products/?c=tires&amp;type=lt">Light truck</a></li><li><a data-i18n="ty4" href="/shop/products/?c=tires&amp;type=rf">Run-flat</a></li><li><a data-i18n="ty5" href="/shop/products/?c=tires&amp;type=semi">Semi-slick</a></li><li><a data-i18n="m.t6" href="/shop/products/?c=tires&amp;type=tbr">Heavy truck (TBR)</a></li><li><a data-i18n="m.all" href="/shop/products/?c=tires" class="mall">All tires</a></li></ul></div>
-<div class="fld" data-carform data-cat="tires"><h4 data-i18n="m.bycar">Search by car</h4>
-<select class="sel" data-sel="make" aria-label="Make"></select><select class="sel" data-sel="model" aria-label="Model"></select><select class="sel" data-sel="year" aria-label="Year"></select>
-<button class="btn btn-g" data-go="car" type="button" data-i18n="m.showfit">Show what fits</button></div>
-<div class="fld" data-sizeform><h4 data-i18n="m.bysize">Search by size</h4>
-<select class="sel ltr" data-sel="w" aria-label="Width"></select><select class="sel ltr" data-sel="r" aria-label="Ratio"></select><select class="sel ltr" data-sel="rim" aria-label="Rim"></select>
-<button class="btn btn-g" data-go="size" type="button" data-i18n="m.showtires">Show tires</button>
+<li data-mega="tires"><a aria-expanded="false" class="nl" href="/shop/products/?c=tires"><span data-i18n="ms.tires">Tires</span><svg class="ic"><use href="#i-chev"></use></svg></a>
+<div class="mega mcat" id="m-tires"><div class="wrap">
+<div class="mfind"><h4 data-i18n="mf.tires">Find your tires</h4>
+<a class="mf" href="/shop/?tab=tires&amp;find=car#console"><svg class="ic"><use href="#i-car"></use></svg><span><b data-i18n="m.bycar">Search by car</b><small data-i18n="mf.carp">Make, model and year</small></span><svg class="ic flip"><use href="#i-chevr"></use></svg></a>
+<a class="mf" href="/shop/?tab=tires&amp;find=size#console"><svg class="ic"><use href="#i-tire"></use></svg><span><b data-i18n="m.bysize">Search by size</b><small data-i18n="mf.sizep">Width, ratio and rim</small></span><svg class="ic flip"><use href="#i-chevr"></use></svg></a>
 <a class="hint" data-i18n="m.howsize" href="/shop/help/#size">How do I read the size?</a></div>
-</div>
-<div class="mpane" data-pane="bat">
-<div><h4 data-i18n="m.brand">By brand</h4><div class="chips"><a class="chip" href="/shop/products/?c=bat&amp;brand=Durana">Durana</a><a class="chip" href="/shop/products/?c=bat&amp;brand=Hugel">Hugel</a></div></div>
-<div><h4 data-i18n="ms.cap">By capacity</h4><ul><li><a class="ltr" href="/shop/products/?c=bat&amp;cap=45">45 Ah</a></li><li><a class="ltr" href="/shop/products/?c=bat&amp;cap=62">62 Ah</a></li><li><a class="ltr" href="/shop/products/?c=bat&amp;cap=75">75 Ah</a></li><li><a data-i18n="ms.allbat" href="/shop/products/?c=bat" class="mall">All batteries</a></li></ul></div>
-<div class="fld" data-carform data-cat="bat"><h4 data-i18n="m.bycar">Search by car</h4>
-<select class="sel" data-sel="make" aria-label="Make"></select><select class="sel" data-sel="model" aria-label="Model"></select><select class="sel" data-sel="year" aria-label="Year"></select>
-<button class="btn btn-g" data-go="car" type="button" data-i18n="m.showfit">Show what fits</button></div>
-</div>
-<div class="mpane" data-pane="oil">
-<div><h4 data-i18n="m.brand">By brand</h4><div class="chips"><a class="chip" href="/shop/products/?c=oil&amp;brand=Castrol">Castrol</a></div></div>
-<div><h4 data-i18n="ms.grade">By viscosity</h4><ul><li><a class="ltr" href="/shop/products/?c=oil&amp;grade=5W-30">5W-30</a></li><li><a class="ltr" href="/shop/products/?c=oil&amp;grade=5W-40">5W-40</a></li><li><a class="ltr" href="/shop/products/?c=oil&amp;grade=20W-50">20W-50</a></li><li><a data-i18n="ms.alloil" href="/shop/products/?c=oil" class="mall">All oil &amp; fluids</a></li></ul></div>
-</div>
-<div class="mpane" data-pane="care">
-<div><h4 data-i18n="ms.pop">Popular</h4><ul><li><a data-i18n="ms.p1" href="/shop/product/?id=care-shampoo">Car shampoo</a></li><li><a data-i18n="ms.p2" href="/shop/product/?id=care-microfiber">Microfiber kit</a></li><li><a data-i18n="ms.p3" href="/shop/product/?id=care-shine">Tire shine</a></li><li><a data-i18n="ms.allcare" href="/shop/products/?c=care" class="mall">All car care</a></li></ul></div>
-</div>
-<div class="mpane" data-pane="acc">
-<div><h4 data-i18n="ms.pop">Popular</h4><ul><li><a data-i18n="ms.a1" href="/shop/product/?id=acc-mats">Floor mats</a></li><li><a data-i18n="ms.a2" href="/shop/product/?id=acc-inflator">Tire inflator</a></li><li><a data-i18n="ms.a3" href="/shop/product/?id=acc-phone">Phone holder</a></li><li><a data-i18n="ms.a4" href="/shop/product/?id=acc-kit">Emergency kit</a></li><li><a data-i18n="ms.allacc" href="/shop/products/?c=acc" class="mall">All accessories</a></li></ul></div>
-</div>
+<div><h4 data-i18n="m.brand">By brand</h4><ul><li><a href="/shop/products/?c=tires&amp;brand=Sailun">Sailun</a></li><li><a href="/shop/products/?c=tires&amp;brand=Michelin">Michelin</a></li><li><a href="/shop/products/?c=tires&amp;brand=Pirelli">Pirelli</a></li><li><a href="/shop/products/?c=tires&amp;brand=Bridgestone">Bridgestone</a></li><li><a href="/shop/products/?c=tires&amp;brand=Continental">Continental</a></li><li><a href="/shop/products/?c=tires&amp;brand=Hankook">Hankook</a></li><li><a class="mall" data-i18n="mf.allbrands" href="/shop/brands/">All brands</a></li></ul></div>
+<div><h4 data-i18n="m.type">By type</h4><ul><li><a data-i18n="m.t1" href="/shop/products/?c=tires&amp;type=passenger">Passenger</a></li><li><a data-i18n="ty2" href="/shop/products/?c=tires&amp;type=suv">SUV &amp; 4x4</a></li><li><a data-i18n="m.t3" href="/shop/products/?c=tires&amp;type=lt">Light truck</a></li><li><a data-i18n="ty4" href="/shop/products/?c=tires&amp;type=rf">Run-flat</a></li><li><a data-i18n="ty5" href="/shop/products/?c=tires&amp;type=semi">Semi-slick</a></li><li><a data-i18n="m.t6" href="/shop/products/?c=tires&amp;type=tbr">Heavy truck (TBR)</a></li><li><a class="mall" data-i18n="m.all" href="/shop/products/?c=tires">All tires</a></li></ul></div>
+<a class="promo" href="/shop/products/?c=tires&amp;deal=1"><b data-i18n="m.promo">Tire offers</b><span data-i18n="m.promop">25% off all tires, applied automatically at checkout.</span><span class="lnk"><span data-i18n="m.seeoffers">See offers</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"></use></svg></span></a>
 </div></div></li>
+<li data-mega="bat"><a aria-expanded="false" class="nl" href="/shop/products/?c=bat"><span data-i18n="ms.bat">Batteries</span><svg class="ic"><use href="#i-chev"></use></svg></a>
+<div class="mega mcat" id="m-bat"><div class="wrap">
+<div class="mfind"><h4 data-i18n="mf.bat">Find your battery</h4>
+<a class="mf" href="/shop/?tab=bat&amp;find=car#console"><svg class="ic"><use href="#i-car"></use></svg><span><b data-i18n="m.bycar">Search by car</b><small data-i18n="mf.carp">Make, model and year</small></span><svg class="ic flip"><use href="#i-chevr"></use></svg></a>
+<a class="mf" href="/shop/book/?s=battery"><svg class="ic"><use href="#i-wrench"></use></svg><span><b data-i18n="s6">Battery service</b><small data-i18n="mf.batp">Test and fitting, at a branch or at home</small></span><svg class="ic flip"><use href="#i-chevr"></use></svg></a></div>
+<div><h4 data-i18n="m.brand">By brand</h4><ul><li><a href="/shop/products/?c=bat&amp;brand=Durana">Durana</a></li><li><a href="/shop/products/?c=bat&amp;brand=Hugel">Hugel</a></li></ul></div>
+<div><h4 data-i18n="ms.cap">By capacity</h4><ul><li><a class="ltr" href="/shop/products/?c=bat&amp;cap=45">45 Ah</a></li><li><a class="ltr" href="/shop/products/?c=bat&amp;cap=62">62 Ah</a></li><li><a class="ltr" href="/shop/products/?c=bat&amp;cap=75">75 Ah</a></li><li><a class="mall" data-i18n="ms.allbat" href="/shop/products/?c=bat">All batteries</a></li></ul></div>
+<a class="mimg" href="/shop/products/?c=bat"><img alt="" loading="lazy" src="/img/f/cat-batteries.webp"/><span><span data-i18n="ms.allbat">All batteries</span><svg class="ic flip"><use href="#i-arr"></use></svg></span></a>
+</div></div></li>
+<li data-mega="oil"><a aria-expanded="false" class="nl" href="/shop/products/?c=oil"><span data-i18n="ms.oil">Oil &amp; fluids</span><svg class="ic"><use href="#i-chev"></use></svg></a>
+<div class="mega mcat nofind" id="m-oil"><div class="wrap">
+<div><h4 data-i18n="m.brand">By brand</h4><ul><li><a href="/shop/products/?c=oil&amp;brand=Castrol">Castrol</a></li></ul></div>
+<div><h4 data-i18n="ms.grade">By viscosity</h4><ul><li><a class="ltr" href="/shop/products/?c=oil&amp;grade=5W-30">5W-30</a></li><li><a class="ltr" href="/shop/products/?c=oil&amp;grade=5W-40">5W-40</a></li><li><a class="ltr" href="/shop/products/?c=oil&amp;grade=20W-50">20W-50</a></li><li><a class="mall" data-i18n="ms.alloil" href="/shop/products/?c=oil">All oil &amp; fluids</a></li></ul></div>
+<a class="mimg" href="/shop/products/?c=oil"><img alt="" loading="lazy" src="/img/f/cat-oil.webp"/><span><span data-i18n="ms.alloil">All oil &amp; fluids</span><svg class="ic flip"><use href="#i-arr"></use></svg></span></a>
+</div></div></li>
+<li class="sm" data-mega="care"><a aria-expanded="false" class="nl" href="/shop/products/?c=care"><span data-i18n="ms.care">Car care</span><svg class="ic"><use href="#i-chev"></use></svg></a>
+<div class="mega mdrop" id="m-care"><ul><li><a data-i18n="ms.p1" href="/shop/product/?id=care-shampoo">Car shampoo</a></li><li><a data-i18n="ms.p2" href="/shop/product/?id=care-microfiber">Microfiber kit</a></li><li><a data-i18n="ms.p3" href="/shop/product/?id=care-shine">Tire shine</a></li><li><a class="mall" data-i18n="ms.allcare" href="/shop/products/?c=care">All car care</a></li></ul></div></li>
+<li class="sm" data-mega="acc"><a aria-expanded="false" class="nl" href="/shop/products/?c=acc"><span data-i18n="ms.acc">Accessories</span><svg class="ic"><use href="#i-chev"></use></svg></a>
+<div class="mega mdrop" id="m-acc"><ul><li><a data-i18n="ms.a1" href="/shop/product/?id=acc-mats">Floor mats</a></li><li><a data-i18n="ms.a2" href="/shop/product/?id=acc-inflator">Tire inflator</a></li><li><a data-i18n="ms.a3" href="/shop/product/?id=acc-phone">Phone holder</a></li><li><a data-i18n="ms.a4" href="/shop/product/?id=acc-kit">Emergency kit</a></li><li><a class="mall" data-i18n="ms.allacc" href="/shop/products/?c=acc">All accessories</a></li></ul></div></li>
+<li aria-hidden="true" class="dv"></li>
 <li data-mega="svc"><a aria-expanded="false" class="nl" href="/shop/services/"><span data-i18n="n.svc">Services</span><svg class="ic"><use href="#i-chev"></use></svg></a>
 <div class="mega s2" id="m-svc"><div class="wrap">
 <a class="promo" href="/shop/book/"><b data-i18n="m.promo3">Fitted properly</b><span data-i18n="m.promop3">Fitting, balancing, alignment and more, at our branches or at your door.</span><span class="lnk"><span data-i18n="m.book">Book a service</span><svg class="ic flip" style="width:16px;height:16px"><use href="#i-arr"></use></svg></span></a>
@@ -93,7 +91,7 @@
 <li><a data-i18n="n.br" href="/shop/branches/">Branches</a></li>
 <li><a data-i18n="n.off" href="/shop/products/?deal=1">Offers</a></li>
 </ul>
-<a class="call ltr" href="tel:19725"><svg class="ic"><use href="#i-phone"></use></svg><span data-i18n="ft.call">Call 19725</span></a>
+<a class="call ltr" href="tel:19725" title="19725"><svg class="ic"><use href="#i-phone"></use></svg><span data-i18n="ft.call">Call 19725</span></a>
 </div>
 </header>
 <div aria-hidden="true" class="drawer" id="drawer">
@@ -102,8 +100,13 @@
 <div class="dh"><span class="logo" style="width:150px;height:28px"><img alt="" class="l-en" src="/logos/autocare-en.svg"/><img alt="" class="l-ar" src="/logos/autocare-ar.svg"/></span><button aria-label="Close" class="burger" id="dclose" type="button"><svg class="ic"><use href="#i-x"></use></svg></button></div>
 <label class="search dsearch" id="dsearch"><svg class="ic"><use href="#i-search"></use></svg><input aria-label="Search" data-i18n-ph="s.ph" placeholder="Search by tire size, car or product" type="search"/></label>
 <button class="r r-car" type="button" data-open-car data-car-row><span><span data-i18n="t.mycar">My Car</span><small data-i18n="t.mycarv">Add your car</small></span><svg class="ic"><use href="#i-car"></use></svg></button>
-<button class="r r-shop" type="button" aria-expanded="false" aria-controls="dshop" id="dshopb"><span data-i18n="n.shop">Shop</span><svg class="ic"><use href="#i-chev"></use></svg></button>
-<div class="dsub" id="dshop" hidden><a href="/shop/products/?c=tires"><svg class="ic"><use href="#i-tire"></use></svg><span data-i18n="ms.tires">Tires</span></a><a href="/shop/products/?c=bat"><svg class="ic"><use href="#i-bat"></use></svg><span data-i18n="ms.bat">Batteries</span></a><a href="/shop/products/?c=oil"><svg class="ic"><use href="#i-drop"></use></svg><span data-i18n="ms.oil">Oil &amp; fluids</span></a><a href="/shop/products/?c=care"><svg class="ic"><use href="#i-car"></use></svg><span data-i18n="ms.care">Car care</span></a><a href="/shop/products/?c=acc"><svg class="ic"><use href="#i-bag"></use></svg><span data-i18n="ms.acc">Accessories</span></a><a class="dall" href="/shop/products/"><span data-i18n="ms.all">All products</span></a></div>
+<div class="dcat"><span class="dlab" data-i18n="n.shop">Shop</span><a class="dallp" data-i18n="ms.all" href="/shop/products/">All products</a></div>
+<a class="r rc" href="/shop/products/?c=tires"><svg class="ic"><use href="#i-tire"></use></svg><span data-i18n="ms.tires">Tires</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
+<a class="r rc" href="/shop/products/?c=bat"><svg class="ic"><use href="#i-bat"></use></svg><span data-i18n="ms.bat">Batteries</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
+<a class="r rc" href="/shop/products/?c=oil"><svg class="ic"><use href="#i-drop"></use></svg><span data-i18n="ms.oil">Oil &amp; fluids</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
+<a class="r rc" href="/shop/products/?c=care"><svg class="ic"><use href="#i-car"></use></svg><span data-i18n="ms.care">Car care</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
+<a class="r rc" href="/shop/products/?c=acc"><svg class="ic"><use href="#i-bag"></use></svg><span data-i18n="ms.acc">Accessories</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
+<div class="dgap"></div>
 <a class="r" href="/shop/services/"><span data-i18n="n.svc">Services</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
 <a class="r" href="/shop/mobile-workshop/"><span data-i18n="n.mw">Mobile Workshop</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>
 <a class="r" href="/shop/branches/"><span data-i18n="n.br">Branches</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>

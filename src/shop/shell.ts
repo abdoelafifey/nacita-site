@@ -3,7 +3,7 @@ import './shell.css';
 import { branches } from '../branches';
 import { footerAr } from '../footer-ar';
 import { makes, years, widths, ratios, rims, findModel, carName, tireOf, fitSizes, modelSizes, type Car } from './cars';
-import { byId, sale, type Product } from './catalog';
+import { byId, sale, products, type Product } from './catalog';
 import { initMotion, lockScroll, reveal, fly, countTo, gsap } from './motion';
 
 export { reveal, countTo, gsap, lockScroll };
@@ -18,7 +18,7 @@ export const ar: Record<string, string> = {
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',
   'n.grp': 'مجموعة ناسيتا', 'sw.group': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
   'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شاهد العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
-  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟', 'ms.tires': 'الإطارات', 'ms.bat': 'البطاريات', 'ms.oil': 'الزيوت والسوائل', 'ms.care': 'العناية بالعربية', 'ms.acc': 'الإكسسوارات', 'ms.cap': 'حسب السعة', 'ms.grade': 'حسب اللزوجة', 'ms.allbat': 'كل البطاريات', 'ms.alloil': 'كل الزيوت والسوائل', 'ms.allcare': 'كل منتجات العناية', 'ms.allacc': 'كل الإكسسوارات', 'ms.all': 'كل المنتجات', 'ms.pop': 'الأكثر طلبًا', 'ms.p1': 'شامبو عربيات', 'ms.p2': 'طقم فوط مايكروفايبر', 'ms.p3': 'ملمّع كاوتش', 'ms.a1': 'دواسات أرضية', 'ms.a2': 'منفاخ كاوتش', 'ms.a3': 'حامل موبايل', 'ms.a4': 'شنطة طوارئ',
+  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟', 'ms.tires': 'الإطارات', 'ms.bat': 'البطاريات', 'ms.oil': 'الزيوت والسوائل', 'ms.care': 'العناية بالعربية', 'ms.acc': 'الإكسسوارات', 'ms.cap': 'حسب السعة', 'ms.grade': 'حسب اللزوجة', 'ms.allbat': 'كل البطاريات', 'ms.alloil': 'كل الزيوت والسوائل', 'ms.allcare': 'كل منتجات العناية', 'ms.allacc': 'كل الإكسسوارات', 'mf.tires': 'دوّر على إطاراتك', 'mf.bat': 'دوّر على بطاريتك', 'mf.carp': 'الماركة والموديل والسنة', 'mf.sizep': 'العرض والنسبة والقطر', 'mf.batp': 'فحص وتركيب، في الفرع أو عندك', 'mf.allbrands': 'كل الماركات', 'sp.mycar': 'إطارات لعربيتك', 'sp.bycar': 'إطارات حسب العربية', 'sp.bysize': 'إطارات حسب المقاس', 'sp.batcar': 'بطارية حسب العربية', 'sp.fit': 'لاقي المناسب لعربيتك', 'sp.recent': 'آخر بحث', 'sp.clear': 'امسح', 'sp.sizes': 'مقاسات إطارات مطلوبة', 'sp.pop': 'الأكثر بحثًا', 'sp.insize': 'إطارات مقاس', 'sp.prods': 'منتج', 'sp.prodh': 'منتجات', 'sp.none': 'مالقيناش منتجات لـ', 'sp.tryhint': 'جرّب مقاس إطار زي 205/55 R16، أو اسم ماركة، أو دوّر على المناسب لعربيتك.', 'sp.all': 'اعرض كل النتائج لـ', 'sp.cancel': 'إلغاء', 'ms.all': 'كل المنتجات', 'ms.pop': 'الأكثر طلبًا', 'ms.p1': 'شامبو عربيات', 'ms.p2': 'طقم فوط مايكروفايبر', 'ms.p3': 'ملمّع كاوتش', 'ms.a1': 'دواسات أرضية', 'ms.a2': 'منفاخ كاوتش', 'ms.a3': 'حامل موبايل', 'ms.a4': 'شنطة طوارئ',
   'm.promo3': 'تركيب بإتقان', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة', 'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
   's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط الزوايا', 's4': 'إصلاح الإطارات', 's5': 'نفخ بالنيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص السيارة',
   'ty2': 'SUV و4×4', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك',
@@ -175,15 +175,6 @@ function initHeader() {
   });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
   $$('.mega a, .mega button').forEach((a) => a.addEventListener('click', closeAll));
-  // Shop mega: the category rail switches the pane on hover or focus; clicking a category opens its listing.
-  $$('.mshop').forEach((m) => {
-    const li = m.closest('li')!;
-    const show = (k: string) => { $$('.mcats .mc', m).forEach((a) => a.classList.toggle('on', a.dataset.pane === k)); $$('.mpane', m).forEach((p) => p.classList.toggle('on', p.dataset.pane === k)); };
-    $$('.mcats .mc', m).forEach((a) => { a.addEventListener('mouseenter', () => show(a.dataset.pane!)); a.addEventListener('focus', () => show(a.dataset.pane!)); });
-    li.addEventListener('mouseleave', () => window.setTimeout(() => { if (!li.classList.contains('open')) show('tires'); }, 200));
-  });
-  const dsb = $('#dshopb'), dsub = $('#dshop');
-  dsb?.addEventListener('click', () => { const open = dsb.getAttribute('aria-expanded') !== 'true'; dsb.setAttribute('aria-expanded', String(open)); dsub!.hidden = !open; });
   document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href="#"]'); if (a) e.preventDefault(); });
 
   const drawer = $('#drawer')!;
@@ -194,17 +185,113 @@ function initHeader() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); closeDrawer(); } });
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
 
-  // search → product list
-  $$<HTMLInputElement>('#hsearch input, #dsearch input').forEach((inp) => inp.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && inp.value.trim()) location.href = `/shop/products/?q=${encodeURIComponent(inp.value.trim())}`;
-  }));
-  const q = new URLSearchParams(location.search).get('q');
-  if (q) $$<HTMLInputElement>('#hsearch input, #dsearch input').forEach((i) => (i.value = q));
+  initSearch(closeDrawer);
+  document.addEventListener('nacita:navclose', () => { closeAll(); closeDrawer(); });
 
   // tab bar highlight
   const p = location.pathname;
   const key = p.startsWith('/shop/products') || p.startsWith('/shop/product') ? 'products' : p.startsWith('/shop/book') ? 'book' : p.startsWith('/shop/cart') ? 'cart' : p === '/shop/' || p === '/shop/index.html' ? 'home' : '';
   $$('.tabbar [data-tb]').forEach((a) => a.classList.toggle('on', a.dataset.tb === key));
+}
+
+/* ---------------- search: header bar + suggestions panel (comment 23) ---------------- */
+const POP_SIZES = ['205/55 R16', '195/65 R15', '185/65 R15', '215/60 R16', '205/60 R16'];
+const POP_Q: [string, string][] = [['Michelin', 'Michelin'], ['Castrol Magnatec', 'Castrol Magnatec'], ['Durana', 'Durana'], ['Tire inflator', 'منفاخ كاوتش']];
+const sizeOf = (q: string) => { const m = q.match(/(\d{3})\D*(\d{2})\D*r?\s*(\d{2})/i); return m ? `${m[1]}/${m[2]} R${m[3]}` : ''; };
+const sizeUrl = (sz: string) => `/shop/products/?c=tires&size=${sz.replace(/\s/g, '')}`;
+const nProd = (n: number) => (isAr() ? `${n} ${n === 1 ? 'منتج' : n === 2 ? 'منتجين' : n <= 10 ? 'منتجات' : 'منتج'}` : `${n} product${n === 1 ? '' : 's'}`);
+const qUrl = (q: string) => `/shop/products/?q=${encodeURIComponent(q)}`;
+/** Normalised text a product is found by, in English and Arabic (Egyptian words included), shared by the search panel and the product list. */
+export const nq = (s: string) => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^a-z0-9؀-ۿ/]+/g, '');
+const CAT_WORDS: Record<string, string> = { tires: 'tires tyres tire tyre كاوتش كفر كفرات اطار اطارات', bat: 'batteries battery بطاريه بطاريات', oil: 'oil oils fluids زيت زيوت', care: 'car care cleaning عنايه تنظيف', acc: 'accessories اكسسوارات' };
+const BRAND_AR: Record<string, string> = { Michelin: 'ميشلان', Castrol: 'كاسترول', Bridgestone: 'بريدجستون', Continental: 'كونتيننتال', Hankook: 'هانكوك', Kumho: 'كومهو', Nexen: 'نكسن', Sailun: 'سايلون', Pirelli: 'بيريلي', Nankang: 'نانكانج', Durana: 'دورانا', Hugel: 'هوجل', NACITA: 'ناسيتا' };
+const ITEM_AR: Record<string, string> = { 'care-shampoo': 'شامبو', 'care-microfiber': 'فوط مايكروفايبر', 'care-shine': 'ملمع', 'acc-mats': 'دواسات', 'acc-inflator': 'منفاخ', 'acc-phone': 'حامل موبايل', 'acc-kit': 'شنطه طوارئ' };
+export const searchText = (p: Product) => nq(p.brand + p.name + p.spec + (p.size ?? '') + (p.code ?? '') + (CAT_WORDS[p.cat] ?? '') + (BRAND_AR[p.brand] ?? '') + (ITEM_AR[p.id] ?? ''));
+export function matchSearch(p: Product, q: string) {
+  if (!q) return true;
+  const sz = sizeOf(q); if (sz) return p.size === sz;
+  const h = searchText(p);
+  return q.split(/\s+/).filter(Boolean).every((w) => h.includes(nq(w)));
+}
+const findProducts = (q: string) => products.filter((p) => matchSearch(p, q));
+const recent = {
+  get: (): string[] => { try { return JSON.parse(localStorage.getItem('nacita-recent') ?? '[]'); } catch { return []; } },
+  add(q: string) { const l = [q, ...recent.get().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 4); try { localStorage.setItem('nacita-recent', JSON.stringify(l)); } catch { /* ignore */ } },
+  clear() { try { localStorage.removeItem('nacita-recent'); } catch { /* ignore */ } },
+};
+
+function initSearch(closeDrawer: () => void) {
+  const box = $('#hsearch')!; const inp = $<HTMLInputElement>('input', box)!;
+  const cancel = $('#scancel');
+  const pan = document.createElement('div');
+  pan.className = 'spanel'; pan.id = 'spanel'; pan.hidden = true; pan.setAttribute('role', 'region'); pan.setAttribute('aria-label', 'Search');
+  document.body.appendChild(pan);
+  inp.setAttribute('aria-controls', 'spanel'); inp.dir = 'auto'; inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('autocomplete', 'off');
+  const mob = () => matchMedia('(max-width:820px)').matches;
+
+  const row = (href: string, ic: string, t: string, sub = '', cls = '') => `<a class="sp-r${cls}" href="${href}"><span class="sp-i"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="sp-t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span><svg class="ic flip sp-a"><use href="#i-chevr"></use></svg></a>`;
+  function paintIdle() {
+    const c = mycar.get();
+    const fit = (c ? row(carUrl(c), 'i-car', tr('sp.mycar', 'Tires for your car'), esc(carName(c, isAr()))) : row('/shop/?tab=tires&find=car#console', 'i-car', tr('sp.bycar', 'Tires by car'), tr('mf.carp', 'Make, model and year')))
+      + row('/shop/?tab=tires&find=size#console', 'i-tire', tr('sp.bysize', 'Tires by size'), tr('mf.sizep', 'Width, ratio and rim'))
+      + row('/shop/?tab=bat&find=car#console', 'i-bat', tr('sp.batcar', 'Battery by car'), tr('mf.batp', 'Fitting and check, at a branch or your place'));
+    const rc = recent.get();
+    pan.innerHTML = `<div class="sp-w">
+<div class="sp-g"><p class="sp-h">${tr('sp.fit', 'Find what fits your car')}</p><div class="sp-l">${fit}</div></div>
+${rc.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.recent', 'Recent searches')}<button class="sp-x" type="button" data-clr>${tr('sp.clear', 'Clear')}</button></p><div class="sp-q">${rc.map((q) => `<a href="${sizeOf(q) ? sizeUrl(sizeOf(q)) : qUrl(q)}" data-q="${esc(q)}"><svg class="ic"><use href="#i-clock"></use></svg><span class="ltr">${esc(q)}</span></a>`).join('')}</div></div>` : ''}
+<div class="sp-g"><p class="sp-h">${tr('sp.sizes', 'Popular tire sizes')}</p><div class="sp-c">${POP_SIZES.map((z) => `<a class="ltr" href="${sizeUrl(z)}" data-q="${z}">${z}</a>`).join('')}</div></div>
+<div class="sp-g"><p class="sp-h">${tr('sp.pop', 'Popular searches')}</p><div class="sp-q">${POP_Q.map(([e, a]) => `<a href="${qUrl(e)}" data-q="${esc(e)}"><svg class="ic"><use href="#i-search"></use></svg><span>${isAr() ? a : e}</span></a>`).join('')}</div></div>
+</div>`;
+  }
+  function paintTyped(q: string) {
+    const sz = sizeOf(q); const list = findProducts(q); const shown = list.slice(0, 5);
+    const head = sz ? row(sizeUrl(sz), 'i-tire', `${tr('sp.insize', 'Tires in size')} <span class="ltr">${sz}</span>`, nProd(list.length), ' sp-hit') : '';
+    const items = shown.map((p) => `<a class="sp-p" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/><span class="sp-t"><small>${esc(p.brand.toUpperCase())}</small><b class="ltr">${esc(lineName(p))}</b><small class="ltr">${esc(lineSpec(p))}</small></span><span class="sp-z">${money(sale(p))}</span></a>`).join('');
+    const none = !list.length ? `<div class="sp-none"><b>${tr('sp.none', 'No products match')} <span class="ltr">${esc(q)}</span></b><p>${tr('sp.tryhint', 'Try a tire size like 205/55 R16, a brand, or find what fits your car.')}</p><div class="sp-l">${row('/shop/?tab=tires&find=car#console', 'i-car', tr('sp.bycar', 'Tires by car'), tr('mf.carp', 'Make, model and year'))}</div></div>` : '';
+    const all = list.length ? `<a class="sp-all" href="${sz ? sizeUrl(sz) : qUrl(q)}" data-q="${esc(q)}">${tr('sp.all', 'See all results for')} <span class="ltr">${esc(q)}</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>` : '';
+    pan.innerHTML = `<div class="sp-w">${head ? `<div class="sp-l">${head}</div>` : ''}${shown.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.prodh', 'Products')}</p><div class="sp-ps">${items}</div></div>` : ''}${none}${all}</div>`;
+    paintEgp(pan);
+  }
+  const paint = () => (inp.value.trim() ? paintTyped(inp.value.trim()) : paintIdle());
+  function place() {
+    if (mob()) { pan.style.top = $('#hd')!.getBoundingClientRect().bottom + 'px'; pan.style.left = pan.style.width = ''; return; }
+    const r = box.getBoundingClientRect(); pan.style.top = r.bottom + 8 + 'px'; pan.style.left = r.left + 'px'; pan.style.width = r.width + 'px';
+  }
+  let open = false;
+  function show() {
+    if (open) { paint(); return; }
+    open = true; paint(); pan.hidden = false; document.body.classList.add('sp-on'); inp.setAttribute('aria-expanded', 'true');
+    place(); requestAnimationFrame(place); if (mob()) lockScroll(true);
+  }
+  function hide(blur = false) {
+    if (!open) return; open = false; pan.hidden = true; document.body.classList.remove('sp-on'); inp.setAttribute('aria-expanded', 'false');
+    if (mob()) lockScroll(false); if (blur) inp.blur();
+  }
+  const go = (q: string) => { q = q.trim(); if (!q) return; recent.add(q); const sz = sizeOf(q); location.href = sz ? sizeUrl(sz) : qUrl(q); };
+  inp.addEventListener('focus', show);
+  inp.addEventListener('input', () => { if (!open) show(); else paint(); });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(inp.value); if (e.key === 'Escape') hide(true); });
+  cancel?.addEventListener('click', () => { inp.value = ''; hide(true); });
+  pan.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.closest('[data-clr]')) { recent.clear(); paint(); inp.focus(); return; }
+    const a = t.closest<HTMLElement>('a[data-q]'); if (a) recent.add(a.dataset.q!);
+  });
+  document.addEventListener('pointerdown', (e) => { if (open && !pan.contains(e.target as Node) && !box.contains(e.target as Node) && e.target !== cancel && !(e.target as Element).closest?.('#dsearch')) hide(); });
+  addEventListener('resize', () => { if (open) place(); });
+  addEventListener('scroll', () => { if (open && !mob()) hide(true); }, { passive: true });
+  onLang(() => { if (open) paint(); });
+  document.addEventListener('nacita:navclose', () => hide(true));
+
+  // drawer search: hand over to the header bar so there is one search everywhere
+  $$<HTMLInputElement>('#dsearch input').forEach((d) => {
+    d.readOnly = true;
+    const hand = (e: Event) => { e.preventDefault(); closeDrawer(); inp.focus(); };
+    d.addEventListener('pointerdown', hand); d.addEventListener('focus', hand);
+  });
+
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0) $$<HTMLInputElement>('#hsearch input, #dsearch input').forEach((i) => (i.value = q0));
 }
 
 /* ---------------- car selects (mega, My Car dialog, home console) ---------------- */
@@ -241,9 +328,10 @@ function initMegaForms() {
     const cars = bindCarSelects(cf, mycar.get());
     $('[data-go=car]', cf)!.addEventListener('click', () => { const c = cars.get(); mycar.set(c); location.href = carUrl(c, cf.dataset.cat || 'tires'); });
   });
-  const sf = $('[data-sizeform]')!;
-  const sizes = bindSizeSelects(sf);
-  $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
+  $$('[data-sizeform]').forEach((sf) => {
+    const sizes = bindSizeSelects(sf);
+    $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
+  });
 }
 
 /* ---------------- My Car: chip menu (garage) + add dialog ---------------- */

@@ -1,6 +1,6 @@
 import { $, $$, boot, reg, isAr, say, cardHTML, reveal, gsap, mycar, bindCarSelects, bindSizeSelects, carUrl, setTitle, onLang, fitting, countTo } from './shell';
 import { homeIds, byId } from './catalog';
-import { reduce, ScrollTrigger } from './motion';
+import { reduce, ScrollTrigger, scrollToEl } from './motion';
 
 reg({
   // promo + header
@@ -84,6 +84,23 @@ $('#findBtn')!.addEventListener('click', (e) => {
   else location.href = '/shop/book/';
 });
 syncFind(); onLang(syncFind);
+// The shop menu links here with a tab and a mode, e.g. /shop/?tab=bat&find=car#console
+{
+  const u = new URLSearchParams(location.search), t = u.get('tab'), f = u.get('find');
+  if (t && ['tires', 'bat', 'oil', 'svc'].includes(t)) $<HTMLElement>(`.ctab[data-tab="${t}"]`)?.click();
+  if (f && ['car', 'size'].includes(f)) $<HTMLElement>(`.mode[data-mode="${f}"]`)?.click();
+}
+// Same links clicked while already on the home page (menu, search panel): set the finder here instead of reloading
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="find="]'); if (!a) return;
+  const u = new URL(a.href, location.href); if (u.pathname !== location.pathname) return;
+  e.preventDefault(); e.stopPropagation();
+  const t = u.searchParams.get('tab'), f = u.searchParams.get('find');
+  if (t && ['tires', 'bat', 'oil', 'svc'].includes(t)) $<HTMLElement>(`.ctab[data-tab="${t}"]`)?.click();
+  if (f && ['car', 'size'].includes(f)) $<HTMLElement>(`.mode[data-mode="${f}"]`)?.click();
+  document.dispatchEvent(new CustomEvent('nacita:navclose'));
+  const c = $('#console'); if (c) scrollToEl(c);
+}, true);
 
 // ---- best sellers: render from the catalogue, filter, carousel ----
 let filter = 'all';
