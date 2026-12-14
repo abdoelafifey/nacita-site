@@ -276,7 +276,7 @@ ${rc.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.recent', 'Recent searc
     if (t.closest('[data-clr]')) { recent.clear(); paint(); inp.focus(); return; }
     const a = t.closest<HTMLElement>('a[data-q]'); if (a) recent.add(a.dataset.q!);
   });
-  document.addEventListener('pointerdown', (e) => { if (open && !pan.contains(e.target as Node) && !box.contains(e.target as Node) && e.target !== cancel) hide(); });
+  document.addEventListener('pointerdown', (e) => { if (open && !pan.contains(e.target as Node) && !box.contains(e.target as Node) && e.target !== cancel && !(e.target as Element).closest?.('#dsearch')) hide(); });
   addEventListener('resize', () => { if (open) place(); });
   addEventListener('scroll', () => { if (open && !mob()) hide(true); }, { passive: true });
   onLang(() => { if (open) paint(); });
