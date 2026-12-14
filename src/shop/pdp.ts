@@ -1,6 +1,6 @@
 import './pdp.css';
 import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt } from './shell';
-import { byId, products, sale, type Product } from './catalog';
+import { byId, products, sale, SPEED_KMH as SPEED, LOAD_KG as LOAD, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce, scrollToEl } from './motion';
 
@@ -58,8 +58,6 @@ const provLogo = (i: number) => ptype === 'app' ? `<img alt="" src="/logos/pay-$
 const provBtns = () => (ptype === 'app' ? apps : banks).map((_, i) => `<button type="button" role="radio" aria-checked="${i === prov}" aria-label="${esc(provName(i))}" title="${esc(provName(i))}" class="${i === prov ? 'on' : ''}${ptype === 'bank' ? ' bk' : ''}" data-prov="${i}">${provLogo(i)}</button>`).join('');
 const ptypeSeg = () => `<div class="ptype" role="tablist" aria-label="${tr('in.t', 'Installments')}">${([['app', 'in.apps', 'Installment apps'], ['bank', 'in.banks', 'Bank installments']] as const).map(([k, a, b]) => `<button type="button" role="tab" aria-selected="${k === ptype}" class="${k === ptype ? 'on' : ''}" data-ptype="${k}">${tr(a, b)}</button>`).join('')}</div>`;
 const ptypeNote = () => ptype === 'app' ? tr('in.appsp', 'Monthly plans through the app.') : tr('in.banksp', 'Split it on your bank credit card.');
-const SPEED: Record<string, number> = { T: 190, TR: 190, H: 210, V: 240, VR: 210, W: 270, Y: 300 };
-const LOAD: Record<string, number> = { '82': 475, '87': 545, '88': 560, '91': 615, '92': 630, '95': 690, '112': 1120 };
 const kg = P.load ? LOAD[P.load] : undefined, kmh = P.speed ? SPEED[P.speed] : undefined;
 const total = () => now * (qty - (isTire ? Math.floor(qty / 4) : 0));
 const mo = (m: number, t = total()) => Math.ceil(t / m);
