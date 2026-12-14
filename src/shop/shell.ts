@@ -451,6 +451,7 @@ export function earliest(): { day: 'today' | 'tomorrow'; time: string } {
   const d = new Date(); d.setMinutes(d.getMinutes() + 120); d.setMinutes(d.getMinutes() <= 30 ? 30 : 60, 0, 0);
   let day: 'today' | 'tomorrow' = 'today';
   if (d.getHours() >= 20) { day = 'tomorrow'; d.setHours(10, 0, 0, 0); } else if (d.getHours() < 9) d.setHours(10, 0, 0, 0);
+  if (d.getDate() !== new Date().getDate()) day = 'tomorrow';
   return { day, time: d.toLocaleTimeString(isAr() ? 'ar-EG-u-nu-latn' : 'en-US', { hour: 'numeric', minute: '2-digit' }) };
 }
 let bdlg: HTMLElement, bOnPick: (() => void) | null = null, bMode: 'branch' | 'area' = 'branch';

@@ -19,7 +19,7 @@ const mwImg = ['/img/f/cat-tires.webp', '/img/f/cat-batteries.webp', '/img/f/cat
 const opts = (g: 1 | 2) => `<optgroup label="${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}">${areas.filter((a) => a.g === g).map((a) => `<option value="${a.k}"${areaOf()?.k === a.k ? ' selected' : ''}>${isAr() ? a.ar : a.en}</option>`).join('')}</optgroup>`;
 const result = () => {
   const a = areaOf();
-  if (!a) return `<p class="hint">${tr('mw.ckh', 'Pick your area to see the visit fee and the earliest time.')}</p>`;
+  if (!a) return `<p class="mwh">${tr('mw.ckh', 'Pick your area to see the visit fee and the earliest time.')}</p>`;
   const e = earliest();
   return `<p class="ok">${ic('check')}<span>${tr('mw.cov', 'We cover')} ${isAr() ? a.ar : a.en}</span></p><dl><div><dt>${tr('mw.fee', 'Visit fee')}</dt><dd>${money(a.fee)}</dd></div><div><dt>${tr('mw.van', 'Earliest time')}</dt><dd>${e.day === 'today' ? tr('mw.today', 'Today') : tr('mw.tom', 'Tomorrow')} · ${e.time}</dd></div></dl>`;
 };
