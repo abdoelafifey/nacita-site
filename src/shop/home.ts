@@ -1,4 +1,4 @@
-import { $, $$, boot, reg, isAr, say, cardHTML, reveal, gsap, mycar, bindCarSelects, bindSizeSelects, carUrl, setTitle, onLang, fitting, countTo } from './shell';
+import { $, $$, boot, reg, isAr, say, cardHTML, reveal, gsap, mycar, bindCarSelects, bindSizeSelects, carUrl, setTitle, onLang, fitting, countTo, areaOf, money, tr } from './shell';
 import { homeIds, byId } from './catalog';
 import { reduce, ScrollTrigger, scrollToEl } from './motion';
 
@@ -18,7 +18,7 @@ reg({
   'c.find': 'ابحث عن إطارات', 'c.save': 'احفظ السيارة في «سيارتي»', 'c.savep': 'سنعرض لك الإطارات والبطاريات المناسبة لها فقط.', 'c.read': 'كيف أقرأ مقاس الإطار؟', 'c.pop': 'مقاسات شائعة:',
   // mobile workshop
   'mw.engine': 'المحرك', 'mw.oil': 'تغيير الزيت', 'mw.wash': 'غسيل العربية', 'mw.h': 'نحن <br>نأتيك.', 'mw.p': 'إطارات وبطاريات وزيوت وفحص للمحرك وغسيل، في منزلك أو مكتبك، دون زيارة أي فرع.',
-  'mw.fee': 'رسوم الزيارة بتتأكد بالتليفون', 'mw.req': 'اطلب زيارة', 'mw.call': 'أو اتصل 19725', 'mw.live': 'مباشر · السيارات في الطريق الآن', 'mw.stuck': 'تعطّلت سيارتك؟ إطار مثقوب أو بطارية فارغة؟',
+  'mw.fee': 'اختار منطقتك وشوف رسوم الزيارة', 'mw.feein': 'رسوم الزيارة في', 'mw.chg': 'غيّر', 'mw.req': 'اطلب زيارة', 'mw.call': 'أو اتصل 19725', 'mw.live': 'مباشر · السيارات في الطريق الآن', 'mw.stuck': 'تعطّلت سيارتك؟ إطار مثقوب أو بطارية فارغة؟',
   'mw.eta': 'أقرب سيارة اليوم', 'mw.time': 'اليوم · 4:30 م', 'mw.book': 'احجز أونلاين', 'mw.wa': 'أرسل موقعك على واتساب', 'mw.c': 'اتصل 19725',
   'st1.t': 'اطلب زيارة', 'st1.p': 'أونلاين في دقيقة، أو عبر واتساب، أو اتصل 19725.', 'st2.t': 'نؤكد معك الموعد', 'st2.p': 'يتصل بك فريقنا لتحديد الوقت والمكان.',
   'st3.t': 'نصل إليك', 'st3.p': 'يتم التركيب في منزلك أو مكتبك، دون زيارة أي فرع.', 'st4.t': 'تشتري إطارات أونلاين؟', 'st4.p': 'اختر «في المنزل» من البحث بالأعلى. نحضر لك الإطارات ونركّبها في مكانك.',
@@ -84,6 +84,9 @@ $('#findBtn')!.addEventListener('click', (e) => {
   else location.href = '/shop/book/';
 });
 syncFind(); onLang(syncFind);
+// Mobile Workshop: the visit fee shows as soon as the driver picks an area (demo fees until NACITA sends the real ones)
+const paintFee = () => { const a = areaOf(), el = $('#mwFee'); if (!el) return; el.innerHTML = a ? `${tr('mw.feein', 'Visit fee in')} ${isAr() ? a.ar : a.en}: <b>${money(a.fee)}</b> <u>${tr('mw.chg', 'Change')}</u>` : tr('mw.fee', 'Pick your area to see the visit fee'); };
+paintFee(); onLang(paintFee); addEventListener('areachange', paintFee);
 // The shop menu links here with a tab and a mode, e.g. /shop/?tab=bat&find=car#console
 {
   const u = new URLSearchParams(location.search), t = u.get('tab'), f = u.get('find');
