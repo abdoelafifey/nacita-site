@@ -86,7 +86,7 @@ ul{list-style:none}
 .nav>li>a::after,.nav>li>.nl::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .3s var(--ease);transform-origin:left}
 [dir=rtl] .nav>li>a::after,[dir=rtl] .nav>li>.nl::after{transform-origin:right}
 .nav>li:hover>a::after,.nav>li.open>button.nl::after,.nav>li>.nl:hover::after{transform:scaleX(1)}
-.nav .ic{font-size:14px;transition:transform .25s}.nav li.open .ic{transform:rotate(180deg)}
+.nav .ic{font-size:14px;transition:transform .25s}.nav li.open>.nl .ic{transform:rotate(180deg)}
 .nav .grp{display:inline-flex;align-items:center;gap:6px}.nav .grp .ic{font-size:15px;transform:none}
 .nav .dv{width:1px;height:16px;background:var(--line)}
 .call{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.call .ic{font-size:15px}
