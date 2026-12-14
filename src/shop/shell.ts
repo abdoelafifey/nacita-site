@@ -198,14 +198,21 @@ const POP_SIZES = ['205/55 R16', '195/65 R15', '185/65 R15', '215/60 R16', '205/
 const POP_Q: [string, string][] = [['Michelin', 'Michelin'], ['Castrol Magnatec', 'Castrol Magnatec'], ['Durana', 'Durana'], ['Tire inflator', 'منفاخ كاوتش']];
 const sizeOf = (q: string) => { const m = q.match(/(\d{3})\D*(\d{2})\D*r?\s*(\d{2})/i); return m ? `${m[1]}/${m[2]} R${m[3]}` : ''; };
 const sizeUrl = (sz: string) => `/shop/products/?c=tires&size=${sz.replace(/\s/g, '')}`;
+const nProd = (n: number) => (isAr() ? `${n} ${n === 1 ? 'منتج' : n === 2 ? 'منتجين' : n <= 10 ? 'منتجات' : 'منتج'}` : `${n} product${n === 1 ? '' : 's'}`);
 const qUrl = (q: string) => `/shop/products/?q=${encodeURIComponent(q)}`;
-const nq = (s: string) => s.toLowerCase().replace(/[^a-z0-9؀-ۿ/]+/g, '');
-function findProducts(q: string) {
-  const sz = sizeOf(q);
-  if (sz) return products.filter((p) => p.size === sz);
-  const t = q.toLowerCase().split(/\s+/).filter(Boolean);
-  return products.filter((p) => t.every((w) => nq(p.brand + p.name + p.spec + (p.size ?? '') + (p.code ?? '')).includes(nq(w))));
+/** Normalised text a product is found by, in English and Arabic (Egyptian words included), shared by the search panel and the product list. */
+export const nq = (s: string) => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^a-z0-9؀-ۿ/]+/g, '');
+const CAT_WORDS: Record<string, string> = { tires: 'tires tyres tire tyre كاوتش كفر كفرات اطار اطارات', bat: 'batteries battery بطاريه بطاريات', oil: 'oil oils fluids زيت زيوت', care: 'car care cleaning عنايه تنظيف', acc: 'accessories اكسسوارات' };
+const BRAND_AR: Record<string, string> = { Michelin: 'ميشلان', Castrol: 'كاسترول', Bridgestone: 'بريدجستون', Continental: 'كونتيننتال', Hankook: 'هانكوك', Kumho: 'كومهو', Nexen: 'نكسن', Sailun: 'سايلون', Pirelli: 'بيريلي', Nankang: 'نانكانج', Durana: 'دورانا', Hugel: 'هوجل', NACITA: 'ناسيتا' };
+const ITEM_AR: Record<string, string> = { 'care-shampoo': 'شامبو', 'care-microfiber': 'فوط مايكروفايبر', 'care-shine': 'ملمع', 'acc-mats': 'دواسات', 'acc-inflator': 'منفاخ', 'acc-phone': 'حامل موبايل', 'acc-kit': 'شنطه طوارئ' };
+export const searchText = (p: Product) => nq(p.brand + p.name + p.spec + (p.size ?? '') + (p.code ?? '') + (CAT_WORDS[p.cat] ?? '') + (BRAND_AR[p.brand] ?? '') + (ITEM_AR[p.id] ?? ''));
+export function matchSearch(p: Product, q: string) {
+  if (!q) return true;
+  const sz = sizeOf(q); if (sz) return p.size === sz;
+  const h = searchText(p);
+  return q.split(/\s+/).filter(Boolean).every((w) => h.includes(nq(w)));
 }
+const findProducts = (q: string) => products.filter((p) => matchSearch(p, q));
 const recent = {
   get: (): string[] => { try { return JSON.parse(localStorage.getItem('nacita-recent') ?? '[]'); } catch { return []; } },
   add(q: string) { const l = [q, ...recent.get().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 4); try { localStorage.setItem('nacita-recent', JSON.stringify(l)); } catch { /* ignore */ } },
@@ -218,7 +225,7 @@ function initSearch(closeDrawer: () => void) {
   const pan = document.createElement('div');
   pan.className = 'spanel'; pan.id = 'spanel'; pan.hidden = true; pan.setAttribute('role', 'region'); pan.setAttribute('aria-label', 'Search');
   document.body.appendChild(pan);
-  inp.setAttribute('aria-controls', 'spanel'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('autocomplete', 'off');
+  inp.setAttribute('aria-controls', 'spanel'); inp.dir = 'auto'; inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('autocomplete', 'off');
   const mob = () => matchMedia('(max-width:820px)').matches;
 
   const row = (href: string, ic: string, t: string, sub = '', cls = '') => `<a class="sp-r${cls}" href="${href}"><span class="sp-i"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="sp-t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span><svg class="ic flip sp-a"><use href="#i-chevr"></use></svg></a>`;
@@ -237,10 +244,10 @@ ${rc.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.recent', 'Recent searc
   }
   function paintTyped(q: string) {
     const sz = sizeOf(q); const list = findProducts(q); const shown = list.slice(0, 5);
-    const head = sz ? row(sizeUrl(sz), 'i-tire', `${tr('sp.insize', 'Tires in size')} <span class="ltr">${sz}</span>`, `${list.length} ${tr('sp.prods', 'products')}`, ' sp-hit') : '';
+    const head = sz ? row(sizeUrl(sz), 'i-tire', `${tr('sp.insize', 'Tires in size')} <span class="ltr">${sz}</span>`, nProd(list.length), ' sp-hit') : '';
     const items = shown.map((p) => `<a class="sp-p" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/><span class="sp-t"><small>${esc(p.brand.toUpperCase())}</small><b class="ltr">${esc(lineName(p))}</b><small class="ltr">${esc(lineSpec(p))}</small></span><span class="sp-z">${money(sale(p))}</span></a>`).join('');
-    const none = !list.length ? `<div class="sp-none"><b>${tr('sp.none', 'No products match')} “<span class="ltr">${esc(q)}</span>”</b><p>${tr('sp.tryhint', 'Try a tire size like 205/55 R16, a brand, or find what fits your car.')}</p><div class="sp-l">${row('/shop/?tab=tires&find=car#console', 'i-car', tr('sp.bycar', 'Tires by car'), tr('mf.carp', 'Make, model and year'))}</div></div>` : '';
-    const all = list.length ? `<a class="sp-all" href="${sz ? sizeUrl(sz) : qUrl(q)}" data-q="${esc(q)}">${tr('sp.all', 'See all results for')} “<span class="ltr">${esc(q)}</span>”<svg class="ic flip"><use href="#i-arr"></use></svg></a>` : '';
+    const none = !list.length ? `<div class="sp-none"><b>${tr('sp.none', 'No products match')} <span class="ltr">${esc(q)}</span></b><p>${tr('sp.tryhint', 'Try a tire size like 205/55 R16, a brand, or find what fits your car.')}</p><div class="sp-l">${row('/shop/?tab=tires&find=car#console', 'i-car', tr('sp.bycar', 'Tires by car'), tr('mf.carp', 'Make, model and year'))}</div></div>` : '';
+    const all = list.length ? `<a class="sp-all" href="${sz ? sizeUrl(sz) : qUrl(q)}" data-q="${esc(q)}">${tr('sp.all', 'See all results for')} <span class="ltr">${esc(q)}</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>` : '';
     pan.innerHTML = `<div class="sp-w">${head ? `<div class="sp-l">${head}</div>` : ''}${shown.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.prodh', 'Products')}</p><div class="sp-ps">${items}</div></div>` : ''}${none}${all}</div>`;
     paintEgp(pan);
   }

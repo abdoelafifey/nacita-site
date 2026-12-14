@@ -627,3 +627,6 @@ body.is-compare .tray{display:none}
   body.sp-on .r1 #hsearch{flex:1 1 calc(100% - 90px);min-width:0}
   body.sp-on .scancel{display:block;order:11}
 }
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+[dir=rtl] .search input[dir=auto]{text-align:right}
+.sp-all .ltr,.sp-none>b .ltr{font-weight:700}

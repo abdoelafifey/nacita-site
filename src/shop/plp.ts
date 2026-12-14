@@ -1,5 +1,5 @@
 import './plp.css';
-import { $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, plainMoney, openCar, countTo, makeName, modelName, applyI18n } from './shell';
+import { $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, plainMoney, openCar, countTo, makeName, modelName, applyI18n, matchSearch } from './shell';
 import { products, sale, type Cat, type Product } from './catalog';
 import { findModel, carName, fitSizes } from './cars';
 import { reduce, lockScroll } from './motion';
@@ -48,13 +48,7 @@ function sync() {
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9؀-ۿ/]+/g, '');
-function matchQ(p: Product, q: string) {
-  if (!q) return true;
-  const digits = q.match(/(\d{3})\D*(\d{2})\D*r?(\d{2})/i);
-  if (digits && p.size) return p.size === `${digits[1]}/${digits[2]} R${digits[3]}`;
-  return q.toLowerCase().split(/\s+/).every((t) => norm(p.brand + p.name + p.spec + (p.size ?? '') + (p.code ?? '') + catEn[p.cat]).includes(norm(t)));
-}
+const matchQ = (p: Product, q: string) => matchSearch(p, q);
 function base(skip?: string) {
   const m = findModel(mycar.get());
   return products.filter((p) => {
