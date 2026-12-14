@@ -18,7 +18,7 @@ export const ar: Record<string, string> = {
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',
   'n.grp': 'مجموعة ناسيتا', 'sw.group': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
   'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شاهد العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
-  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟', 'ms.tires': 'الإطارات', 'ms.bat': 'البطاريات', 'ms.oil': 'الزيوت والسوائل', 'ms.care': 'العناية بالعربية', 'ms.acc': 'الإكسسوارات', 'ms.cap': 'حسب السعة', 'ms.grade': 'حسب اللزوجة', 'ms.allbat': 'كل البطاريات', 'ms.alloil': 'كل الزيوت والسوائل', 'ms.allcare': 'كل منتجات العناية', 'ms.allacc': 'كل الإكسسوارات', 'ms.all': 'كل المنتجات', 'ms.pop': 'الأكثر طلبًا', 'ms.p1': 'شامبو عربيات', 'ms.p2': 'طقم فوط مايكروفايبر', 'ms.p3': 'ملمّع كاوتش', 'ms.a1': 'دواسات أرضية', 'ms.a2': 'منفاخ كاوتش', 'ms.a3': 'حامل موبايل', 'ms.a4': 'شنطة طوارئ',
+  'm.t1': 'ملاكي', 'm.t3': 'نقل خفيف', 'm.t6': 'نقل ثقيل (TBR)', 'm.all': 'كل الإطارات', 'm.bycar': 'ابحث بالسيارة', 'm.bysize': 'ابحث بالمقاس', 'm.showfit': 'اعرض المناسب', 'm.showtires': 'اعرض الإطارات', 'm.howsize': 'كيف أقرأ المقاس؟', 'ms.tires': 'الإطارات', 'ms.bat': 'البطاريات', 'ms.oil': 'الزيوت والسوائل', 'ms.care': 'العناية بالعربية', 'ms.acc': 'الإكسسوارات', 'ms.cap': 'حسب السعة', 'ms.grade': 'حسب اللزوجة', 'ms.allbat': 'كل البطاريات', 'ms.alloil': 'كل الزيوت والسوائل', 'ms.allcare': 'كل منتجات العناية', 'ms.allacc': 'كل الإكسسوارات', 'mf.tires': 'دوّر على إطاراتك', 'mf.bat': 'دوّر على بطاريتك', 'mf.carp': 'الماركة والموديل والسنة', 'mf.sizep': 'العرض والنسبة والقطر', 'mf.batp': 'فحص وتركيب، في الفرع أو عندك', 'mf.allbrands': 'كل الماركات', 'ms.all': 'كل المنتجات', 'ms.pop': 'الأكثر طلبًا', 'ms.p1': 'شامبو عربيات', 'ms.p2': 'طقم فوط مايكروفايبر', 'ms.p3': 'ملمّع كاوتش', 'ms.a1': 'دواسات أرضية', 'ms.a2': 'منفاخ كاوتش', 'ms.a3': 'حامل موبايل', 'ms.a4': 'شنطة طوارئ',
   'm.promo3': 'تركيب بإتقان', 'm.promop3': 'تركيب وترصيص وضبط زوايا وأكتر، في فروعنا أو عند بابك.', 'm.book': 'احجز خدمة', 'm.stires': 'خدمات الإطارات', 'm.scar': 'صيانة العربية', 'm.more': 'المزيد',
   's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط الزوايا', 's4': 'إصلاح الإطارات', 's5': 'نفخ بالنيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص السيارة',
   'ty2': 'SUV و4×4', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك',
@@ -175,15 +175,6 @@ function initHeader() {
   });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('#nav')) closeAll(); });
   $$('.mega a, .mega button').forEach((a) => a.addEventListener('click', closeAll));
-  // Shop mega: the category rail switches the pane on hover or focus; clicking a category opens its listing.
-  $$('.mshop').forEach((m) => {
-    const li = m.closest('li')!;
-    const show = (k: string) => { $$('.mcats .mc', m).forEach((a) => a.classList.toggle('on', a.dataset.pane === k)); $$('.mpane', m).forEach((p) => p.classList.toggle('on', p.dataset.pane === k)); };
-    $$('.mcats .mc', m).forEach((a) => { a.addEventListener('mouseenter', () => show(a.dataset.pane!)); a.addEventListener('focus', () => show(a.dataset.pane!)); });
-    li.addEventListener('mouseleave', () => window.setTimeout(() => { if (!li.classList.contains('open')) show('tires'); }, 200));
-  });
-  const dsb = $('#dshopb'), dsub = $('#dshop');
-  dsb?.addEventListener('click', () => { const open = dsb.getAttribute('aria-expanded') !== 'true'; dsb.setAttribute('aria-expanded', String(open)); dsub!.hidden = !open; });
   document.addEventListener('click', (e) => { const a = (e.target as Element).closest('a[href="#"]'); if (a) e.preventDefault(); });
 
   const drawer = $('#drawer')!;
@@ -241,9 +232,10 @@ function initMegaForms() {
     const cars = bindCarSelects(cf, mycar.get());
     $('[data-go=car]', cf)!.addEventListener('click', () => { const c = cars.get(); mycar.set(c); location.href = carUrl(c, cf.dataset.cat || 'tires'); });
   });
-  const sf = $('[data-sizeform]')!;
-  const sizes = bindSizeSelects(sf);
-  $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
+  $$('[data-sizeform]').forEach((sf) => {
+    const sizes = bindSizeSelects(sf);
+    $('[data-go=size]', sf)!.addEventListener('click', () => { const s = sizes.get(); location.href = `/shop/products/?c=tires&size=${s.w}/${s.r}${s.rim}`; });
+  });
 }
 
 /* ---------------- My Car: chip menu (garage) + add dialog ---------------- */

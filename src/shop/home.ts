@@ -84,6 +84,12 @@ $('#findBtn')!.addEventListener('click', (e) => {
   else location.href = '/shop/book/';
 });
 syncFind(); onLang(syncFind);
+// The shop menu links here with a tab and a mode, e.g. /shop/?tab=bat&find=car#console
+{
+  const u = new URLSearchParams(location.search), t = u.get('tab'), f = u.get('find');
+  if (t && ['tires', 'bat', 'oil', 'svc'].includes(t)) $<HTMLElement>(`.ctab[data-tab="${t}"]`)?.click();
+  if (f && ['car', 'size'].includes(f)) $<HTMLElement>(`.mode[data-mode="${f}"]`)?.click();
+}
 
 // ---- best sellers: render from the catalogue, filter, carousel ----
 let filter = 'all';
