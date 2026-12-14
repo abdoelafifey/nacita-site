@@ -584,3 +584,9 @@ body.is-compare .tray{display:none}
 .wsh.on .ic{fill:#E5484D;stroke:#E5484D}
 .acct.wl{position:relative}.acct.wl .n{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--brand);color:var(--deep);border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;font-size:10.5px;font-weight:700;padding-inline:4px}
 .acct.wl .n[hidden]{display:none}
+
+/* shop nav: keep every item on one line as the window narrows */
+.nav>li>a,.nav>li>.nl,.call{white-space:nowrap}
+@media (max-width:1360px){.nav .grp>span,.nav .grp .ic:last-child{display:none}.nav .grp{padding:0 9px}}
+@media (max-width:1240px){.nav{gap:16px}.call span{display:none}}
+@media (max-width:1000px){.nav{gap:12px;font-size:13px}}
