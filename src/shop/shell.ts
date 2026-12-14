@@ -186,6 +186,7 @@ function initHeader() {
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang as Lang)));
 
   initSearch(closeDrawer);
+  document.addEventListener('nacita:navclose', () => { closeAll(); closeDrawer(); });
 
   // tab bar highlight
   const p = location.pathname;
@@ -280,6 +281,7 @@ ${rc.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.recent', 'Recent searc
   addEventListener('resize', () => { if (open) place(); });
   addEventListener('scroll', () => { if (open && !mob()) hide(true); }, { passive: true });
   onLang(() => { if (open) paint(); });
+  document.addEventListener('nacita:navclose', () => hide(true));
 
   // drawer search: hand over to the header bar so there is one search everywhere
   $$<HTMLInputElement>('#dsearch input').forEach((d) => {
