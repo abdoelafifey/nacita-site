@@ -5,7 +5,7 @@ import { carName } from './cars';
 import { reduce, scrollToEl } from './motion';
 
 reg({
-  'pd.home': 'الرئيسية', 'pd.tires': 'الإطارات', 'pd.bat': 'البطاريات', 'pd.oil': 'الزيوت والسوائل', 'pd.care': 'العناية بالعربية',
+  'pd.home': 'الرئيسية', 'pd.tires': 'الإطارات', 'pd.bat': 'البطاريات', 'pd.oil': 'الزيوت والسوائل', 'pd.care': 'العناية بالعربية', 'pd.acc': 'الإكسسوارات',
   'pd.save': 'وفّر', 'pd.inc': 'شامل الضريبة', 'pd.pertire': 'للإطار الواحد',
   'pd.fit.yes': 'مناسب لـ', 'pd.fit.no': 'المقاس ده مش مناسب لـ', 'pd.fit.seeok': 'شوف المناسب', 'pd.fit.add': 'تأكد إنه يناسب عربيتك', 'pd.fit.addp': 'أضف سيارتك ونتأكد لك في ثانية.', 'pd.fit.btn': 'أضف سيارتي', 'pd.fit.okp': 'المقاس مطابق لعربيتك ومش محتاج مقاس تاني.',
   'pd.qty': 'الكمية', 'pd.total': 'الإجمالي', 'pd.add': 'أضف للسلة', 'pd.buy': 'اشترِ الآن', 'pd.free3': 'ضيف إطار كمان والرابع مجانًا', 'pd.free4': 'الإطار الرابع مجانًا', 'pd.stock.low': 'كمية محدودة', 'pd.stock.in': 'متاح',
@@ -36,7 +36,7 @@ const id = new URLSearchParams(location.search).get('id') ?? '';
 const p0 = byId(id);
 if (!p0) { location.replace('/shop/products/'); throw new Error('no product'); }
 const P: Product = p0;
-const catEn = { tires: 'Tires', bat: 'Batteries', oil: 'Oil & fluids', care: 'Car care' } as const;
+const catEn = { tires: 'Tires', bat: 'Batteries', oil: 'Oil & fluids', care: 'Car care', acc: 'Accessories' } as const;
 let qty = 1, img = 0, prov = 0, months = 12, addTab = 'all';
 const now = sale(P), hasFit = P.cat === 'tires' || P.cat === 'bat', isTire = P.cat === 'tires';
 const provs = [['valu', 'valU'], ['forsa', 'Forsa'], ['contact', 'Contact'], ['souhoola', 'Souhoola']];
@@ -59,7 +59,7 @@ function facts() {
   if (P.warranty) cells.push(['i-shield', tr('pd.warr', 'Warranty'), warrTxt()]);
   if (hasFit) cells.push(['i-cal', tr('pd.prod', 'Production'), prodDate()]);
   if (P.cat === 'oil') cells.push(['i-drop', tr('pd.pack', 'Pack'), `<span class="ltr">${P.vol}</span>`], ['i-tag', tr('pd.grade', 'Viscosity'), `<span class="ltr">${P.grade}</span>`]);
-  if (P.cat === 'care') cells.push(['i-tag', tr('pd.brand', 'Brand'), esc(P.brand)]);
+  if (P.cat === 'care' || P.cat === 'acc') cells.push(['i-tag', tr('pd.brand', 'Brand'), esc(P.brand)]);
   return `<div class="facts">${cells.map(([ic, l, v]) => `<div><span><svg class="ic"><use href="#${ic}"></use></svg>${l}</span><b>${v}</b></div>`).join('')}</div>`;
 }
 function fitBox() {

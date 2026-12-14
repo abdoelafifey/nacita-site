@@ -1,6 +1,6 @@
 import { $, $$, boot, reg, isAr, say, cardHTML, reveal, gsap, mycar, bindCarSelects, bindSizeSelects, carUrl, setTitle, onLang, fitting, countTo } from './shell';
 import { homeIds, byId } from './catalog';
-import { reduce, ScrollTrigger } from './motion';
+import { reduce, ScrollTrigger, scrollToEl } from './motion';
 
 reg({
   // promo + header
@@ -25,7 +25,7 @@ reg({
   // categories
   'cat.h': 'ماذا تحتاج<br>سيارتك؟', 'cat.p': 'كل ما تحتاجه للطريق، يُفحص ويُركَّب على أيدي فنيّينا.', 'cat.most': 'الأكثر شراءً', 'cat.pop': 'شائع',
   'ty1': 'ملاكي', 'ty2': 'SUV و4×4', 'ty3': 'نقل خفيف', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك', 'ty6': 'نقل وأتوبيس', 'cat.shopall': 'تسوّق كل الإطارات',
-  'cat.oil': 'الزيوت والسوائل', 'cat.care': 'العناية بالعربية', 'cat.carep': 'إكسسوارات · تنظيف',
+  'cat.oil': 'الزيوت والسوائل', 'cat.care': 'العناية بالعربية', 'cat.carep': 'تنظيف · تلميع',
   // best sellers
   'bs.h': 'الأكثر مبيعًا', 'bs.all': 'الكل', 'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'p.cmp': 'قارن', 'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا',
   'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف',
@@ -84,6 +84,23 @@ $('#findBtn')!.addEventListener('click', (e) => {
   else location.href = '/shop/book/';
 });
 syncFind(); onLang(syncFind);
+// The shop menu links here with a tab and a mode, e.g. /shop/?tab=bat&find=car#console
+{
+  const u = new URLSearchParams(location.search), t = u.get('tab'), f = u.get('find');
+  if (t && ['tires', 'bat', 'oil', 'svc'].includes(t)) $<HTMLElement>(`.ctab[data-tab="${t}"]`)?.click();
+  if (f && ['car', 'size'].includes(f)) $<HTMLElement>(`.mode[data-mode="${f}"]`)?.click();
+}
+// Same links clicked while already on the home page (menu, search panel): set the finder here instead of reloading
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="find="]'); if (!a) return;
+  const u = new URL(a.href, location.href); if (u.pathname !== location.pathname) return;
+  e.preventDefault(); e.stopPropagation();
+  const t = u.searchParams.get('tab'), f = u.searchParams.get('find');
+  if (t && ['tires', 'bat', 'oil', 'svc'].includes(t)) $<HTMLElement>(`.ctab[data-tab="${t}"]`)?.click();
+  if (f && ['car', 'size'].includes(f)) $<HTMLElement>(`.mode[data-mode="${f}"]`)?.click();
+  document.dispatchEvent(new CustomEvent('nacita:navclose'));
+  const c = $('#console'); if (c) scrollToEl(c);
+}, true);
 
 // ---- best sellers: render from the catalogue, filter, carousel ----
 let filter = 'all';

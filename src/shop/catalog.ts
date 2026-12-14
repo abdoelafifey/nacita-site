@@ -1,5 +1,5 @@
 // Demo catalogue (prices in EGP). Deals follow the "25% off all tires" promo; the live store replaces this with Shopify data.
-export type Cat = 'tires' | 'bat' | 'oil' | 'care';
+export type Cat = 'tires' | 'bat' | 'oil' | 'care' | 'acc';
 export type Product = {
   id: string; cat: Cat; brand: string; origin: 'china' | 'egypt' | 'turkey' | 'italy' | 'france' | 'japan' | 'germany' | 'korea' | 'uk' | 'taiwan';
   name: string; spec: string; img: string; list: number; deal: boolean;
@@ -18,6 +18,8 @@ export const products: Product[] = [
   { id: 'continental-cc6', cat: 'tires', brand: 'Continental', origin: 'germany', name: 'ComfortContact 6', spec: '205/55 R16 · V', img: E + 'p-sailun-eco.webp', list: 5530, deal: true, warranty: 36, stock: 'in', tag: 'new', type: 'passenger', size: '205/55 R16', w: '205', r: '55', rim: 'R16', load: '91', speed: 'V', season: 'all', rating: 4.7, reviews: 58 },
   { id: 'nankang-as1', cat: 'tires', brand: 'Nankang', origin: 'taiwan', name: 'AS-1', spec: '185/65 R15 · H', img: E + 'p-sailun-eco.webp', list: 3050, deal: true, warranty: 24, stock: 'in', type: 'passenger', size: '185/65 R15', w: '185', r: '65', rim: 'R15', load: '88', speed: 'H', season: 'all', rating: 4.3, reviews: 73 },
   { id: 'hankook-k435', cat: 'tires', brand: 'Hankook', origin: 'korea', name: 'Kinergy Eco', spec: '195/65 R15 · H', img: E + 'p-sailun-elite.webp', list: 3970, deal: true, warranty: 24, stock: 'in', type: 'passenger', size: '195/65 R15', w: '195', r: '65', rim: 'R15', load: '91', speed: 'H', season: 'all', rating: 4.5, reviews: 102 },
+  { id: 'kumho-es31', cat: 'tires', brand: 'Kumho', origin: 'korea', name: 'Ecsta HS52', spec: '205/55 R16 · V', img: E + 'p-sailun-elite.webp', list: 4280, deal: true, warranty: 24, stock: 'in', type: 'passenger', size: '205/55 R16', w: '205', r: '55', rim: 'R16', load: '91', speed: 'V', season: 'summer', rating: 4.4, reviews: 46 },
+  { id: 'nexen-nblue', cat: 'tires', brand: 'Nexen', origin: 'korea', name: "N'blue HD Plus", spec: '195/65 R15 · H', img: E + 'p-sailun-eco.webp', list: 3640, deal: true, warranty: 24, stock: 'in', type: 'passenger', size: '195/65 R15', w: '195', r: '65', rim: 'R15', load: '91', speed: 'H', season: 'all', rating: 4.3, reviews: 38 },
   { id: 'sailun-terramax', cat: 'tires', brand: 'Sailun', origin: 'china', name: 'Terramax CVR', spec: '265/65 R17 · H', img: E + 'p-sailun-elite.webp', list: 6370, deal: true, warranty: 24, stock: 'low', type: 'suv', size: '265/65 R17', w: '265', r: '65', rim: 'R17', load: '112', speed: 'H', season: 'all', rating: 4.4, reviews: 41 },
   { id: 'bat-durana-plus', cat: 'bat', brand: 'Durana', origin: 'egypt', name: 'TD70L Plus', spec: '62 Ah · 480 CCA', img: E + 'p-durana.webp', list: 2745, deal: true, warranty: 12, stock: 'low', tag: 'best', ah: 62, cca: 480, code: 'TD70L', rating: 4.5, reviews: 154 },
   { id: 'bat-hugel-ultra', cat: 'bat', brand: 'Hugel', origin: 'turkey', name: 'TD70L Ultra', spec: '62 Ah · L2 062 054 013', img: E + 'p-hugel.webp', list: 4253, deal: true, warranty: 18, stock: 'low', tag: 'prem', ah: 62, cca: 540, code: 'L2 062 054 013', rating: 4.7, reviews: 89 },
@@ -29,6 +31,11 @@ export const products: Product[] = [
   { id: 'care-shampoo', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Car shampoo', spec: '1 L · pH neutral', img: E + 'cat-care.webp', list: 180, deal: false, warranty: 0, stock: 'in', rating: 4.3, reviews: 34 },
   { id: 'care-microfiber', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Microfiber kit', spec: '5 cloths', img: E + 'cat-care.webp', list: 220, deal: false, warranty: 0, stock: 'in', rating: 4.5, reviews: 28 },
   { id: 'care-shine', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Tire shine', spec: '500 ml spray', img: E + 'cat-care.webp', list: 150, deal: false, warranty: 0, stock: 'in', rating: 4.2, reviews: 19 },
+  // Accessories: demo items with a placeholder picture until NACITA sends the real range and photos.
+  { id: 'acc-mats', cat: 'acc', brand: 'NACITA', origin: 'egypt', name: 'Floor mats', spec: 'Set of 4 · rubber', img: E + 'acc.svg', list: 650, deal: false, warranty: 0, stock: 'in', rating: 4.4, reviews: 22 },
+  { id: 'acc-inflator', cat: 'acc', brand: 'NACITA', origin: 'china', name: 'Tire inflator', spec: '12 V · digital gauge', img: E + 'acc.svg', list: 1450, deal: false, warranty: 12, stock: 'in', rating: 4.5, reviews: 31 },
+  { id: 'acc-phone', cat: 'acc', brand: 'NACITA', origin: 'china', name: 'Phone holder', spec: 'Vent mount', img: E + 'acc.svg', list: 280, deal: false, warranty: 0, stock: 'in', rating: 4.1, reviews: 17 },
+  { id: 'acc-kit', cat: 'acc', brand: 'NACITA', origin: 'egypt', name: 'Emergency kit', spec: 'Triangle, cables, first aid', img: E + 'acc.svg', list: 520, deal: false, warranty: 0, stock: 'in', rating: 4.6, reviews: 12 },
 ];
 /** Add-on services sold from the PDP. Kept out of `products` so they never show in listings, but they travel in the cart like any product. */
 export const services: Product[] = [

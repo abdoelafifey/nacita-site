@@ -1,5 +1,6 @@
 // Demo vehicle data. The real fitment table comes from the Shopify catalog later.
-export type Car = { make: string; model: string; year: string };
+/** `size` is the tire size the driver chose in My Car. Empty means "use what NACITA recommends for the model". */
+export type Car = { make: string; model: string; year: string; size?: string };
 type Model = { id: string; ar: string; tires: string[]; bat: string[] };
 type Make = { id: string; ar: string; models: Model[] };
 
@@ -43,3 +44,9 @@ export const carName = (c: Car, ar: boolean) => {
   const m = makes.find((x) => x.id === c.make); const mo = m?.models.find((x) => x.id === c.model);
   return `${ar ? m?.ar : c.make} ${ar ? mo?.ar : c.model} ${c.year}`;
 };
+/** Sizes NACITA lists for the model; the first one is the recommended size. */
+export const modelSizes = (c: Car | null) => findModel(c)?.tires ?? [];
+/** The size we show and filter by: the driver's own choice, or the recommended one. */
+export const tireOf = (c: Car | null) => (c?.size || modelSizes(c)[0]) ?? '';
+/** Tire sizes that count as fitting the car: only the chosen size when the driver picked one. */
+export const fitSizes = (c: Car | null) => (c?.size ? [c.size] : modelSizes(c));

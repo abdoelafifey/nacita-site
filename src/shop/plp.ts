@@ -1,12 +1,12 @@
 import './plp.css';
-import { $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, plainMoney, openCar, countTo, makeName, modelName, applyI18n } from './shell';
+import { $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, plainMoney, openCar, countTo, makeName, modelName, applyI18n, matchSearch } from './shell';
 import { products, sale, type Cat, type Product } from './catalog';
-import { findModel, carName } from './cars';
+import { findModel, carName, fitSizes } from './cars';
 import { reduce, lockScroll } from './motion';
 
 reg({
-  'pl.home': 'الرئيسية', 'pl.shop': 'المتجر', 'pl.tires': 'الإطارات', 'pl.bat': 'البطاريات', 'pl.oil': 'الزيوت والسوائل', 'pl.care': 'العناية بالعربية', 'pl.all': 'كل المنتجات', 'pl.search': 'نتائج البحث',
-  'pl.sub.tires': 'اشتري أونلاين وركّبها في الفرع أو في البيت.', 'pl.sub.bat': 'بطاريات أصلية بضمان، وبنركّبها لك ونفحص الشحن.', 'pl.sub.oil': 'زيوت كاسترول الأصلية، شريكنا الرسمي.', 'pl.sub.care': 'حاجات بسيطة تخلّي عربيتك دايمًا نضيفة.', 'pl.sub.q': 'اللي لقيناه لبحثك',
+  'pl.home': 'الرئيسية', 'pl.shop': 'المتجر', 'pl.tires': 'الإطارات', 'pl.bat': 'البطاريات', 'pl.oil': 'الزيوت والسوائل', 'pl.care': 'العناية بالعربية', 'pl.acc': 'الإكسسوارات', 'pl.all': 'كل المنتجات', 'pl.search': 'نتائج البحث',
+  'pl.sub.tires': 'اشتري أونلاين وركّبها في الفرع أو في البيت.', 'pl.sub.bat': 'بطاريات أصلية بضمان، وبنركّبها لك ونفحص الشحن.', 'pl.sub.oil': 'زيوت كاسترول الأصلية، شريكنا الرسمي.', 'pl.sub.care': 'حاجات بسيطة تخلّي عربيتك دايمًا نضيفة.', 'pl.sub.acc': 'دواسات، حوامل موبايل، منفاخ كاوتش وشنطة طوارئ.', 'pl.sub.q': 'اللي لقيناه لبحثك',
   'pl.items': 'منتج', 'pl.item1': 'منتج', 'pl.sort': 'الترتيب', 's.feat': 'الأنسب', 's.pa': 'السعر: من الأقل', 's.pd': 'السعر: من الأعلى', 's.disc': 'أعلى خصم', 's.rate': 'الأعلى تقييمًا',
   'pl.filters': 'فلترة', 'pl.clear': 'مسح الكل', 'pl.show': 'اعرض', 'pl.results': 'نتيجة', 'pl.close': 'إغلاق',
   'fl.fit': 'يناسب سيارتي', 'fl.deal': 'عليه خصم', 'fl.stock': 'متاح فقط', 'fl.brand': 'الماركة', 'fl.type': 'النوع', 'fl.size': 'المقاس', 'fl.season': 'الموسم', 'fl.cap': 'السعة (Ah)', 'fl.grade': 'اللزوجة', 'fl.price': 'السعر', 'fl.upto': 'حتى',
@@ -17,10 +17,10 @@ reg({
   'fit.note': 'لو العربية مش مضافة، المنتجات كلها بتظهر.', 'ins.t': 'قسّط مع',
 });
 
-const catList: Cat[] = ['tires', 'bat', 'oil', 'care'];
-const catEn: Record<Cat, string> = { tires: 'Tires', bat: 'Batteries', oil: 'Oil & fluids', care: 'Car care' };
-const catIcon: Record<Cat, string> = { tires: 'i-tire', bat: 'i-bat', oil: 'i-drop', care: 'i-car' };
-const subEn: Record<Cat, string> = { tires: 'Buy online and get them fitted at a branch or at home.', bat: 'Genuine batteries with warranty. We fit them and test the charging.', oil: 'Genuine Castrol oils, our official partner.', care: 'Small things that keep your car looking right.' };
+const catList: Cat[] = ['tires', 'bat', 'oil', 'care', 'acc'];
+const catEn: Record<Cat, string> = { tires: 'Tires', bat: 'Batteries', oil: 'Oil & fluids', care: 'Car care', acc: 'Accessories' };
+const catIcon: Record<Cat, string> = { tires: 'i-tire', bat: 'i-bat', oil: 'i-drop', care: 'i-car', acc: 'i-bag' };
+const subEn: Record<Cat, string> = { tires: 'Buy online and get them fitted at a branch or at home.', bat: 'Genuine batteries with warranty. We fit them and test the charging.', oil: 'Genuine Castrol oils, our official partner.', care: 'Small things that keep your car looking right.', acc: 'Mats, phone holders, inflators and emergency kits.' };
 const sortEn: [string, string][] = [['feat', 'Best match'], ['pa', 'Price: low to high'], ['pd', 'Price: high to low'], ['disc', 'Biggest discount']];
 const sortKey: Record<string, string> = { feat: 's.feat', pa: 's.pa', pd: 's.pd', disc: 's.disc', rate: 's.rate' };
 
@@ -48,13 +48,7 @@ function sync() {
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9؀-ۿ/]+/g, '');
-function matchQ(p: Product, q: string) {
-  if (!q) return true;
-  const digits = q.match(/(\d{3})\D*(\d{2})\D*r?(\d{2})/i);
-  if (digits && p.size) return p.size === `${digits[1]}/${digits[2]} R${digits[3]}`;
-  return q.toLowerCase().split(/\s+/).every((t) => norm(p.brand + p.name + p.spec + (p.size ?? '') + (p.code ?? '') + catEn[p.cat]).includes(norm(t)));
-}
+const matchQ = (p: Product, q: string) => matchSearch(p, q);
 function base(skip?: string) {
   const m = findModel(mycar.get());
   return products.filter((p) => {
@@ -70,7 +64,7 @@ function base(skip?: string) {
     if (skip !== 'season' && st.seasons.size && !(p.season && st.seasons.has(p.season))) return false;
     if (skip !== 'cap' && st.caps.size && !(p.ah && st.caps.has(String(p.ah)))) return false;
     if (skip !== 'grade' && st.grades.size && !(p.grade && st.grades.has(p.grade))) return false;
-    if (st.fit && m && (p.cat === 'tires' || p.cat === 'bat')) { if (p.cat === 'tires' ? !m.tires.includes(p.size!) : !m.bat.includes(p.id)) return false; }
+    if (st.fit && m && (p.cat === 'tires' || p.cat === 'bat')) { if (p.cat === 'tires' ? !fitSizes(mycar.get()).includes(p.size!) : !m.bat.includes(p.id)) return false; }
     return true;
   });
 }
