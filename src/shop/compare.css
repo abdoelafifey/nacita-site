@@ -31,3 +31,5 @@
 .cm-bar .sw+.sw{margin-inline-start:0}
 .lbl .lsub{display:block;font-size:12.5px;font-weight:500;color:var(--brand-d);margin-top:2px}
 .cvv b.ok{color:var(--brand-d)}
+
+.cvv .trs{margin-top:0;margin-bottom:4px}

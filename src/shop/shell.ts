@@ -85,23 +85,32 @@ const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 
 export type Line = { id: string; qty: number; old?: boolean };
-/** Client comment 13: the shopper's last choice on handing in an old battery. Default: yes. */
-export const oldBat = { get: () => read<boolean>('nacita-oldbat', true), set: (v: boolean) => { write('nacita-oldbat', v); dispatchEvent(new Event('oldbatchange')); } };
-/** Price as the shopper sees it: a battery follows the old-battery choice. */
-export const shownPrice = (p: Product) => (oldBat.get() ? withOld(p) : sale(p));
+/** Client comment 13: one old battery goes with one new battery, so each battery keeps its own choice. Default: yes.
+ *  The cart line of that battery follows the same choice. */
+const oldMap = () => read<Record<string, boolean>>('nacita-oldbat-each', {});
+export const oldBat = {
+  get: (id: string) => oldMap()[id] ?? read<Line[]>('nacita-cart', []).find((l) => l.id === id)?.old ?? true,
+  set(id: string, v: boolean) {
+    write('nacita-oldbat-each', { ...oldMap(), [id]: v });
+    const l = cart.get(); if (l.some((i) => i.id === id && i.old !== v)) cart.set(l.map((i) => (i.id === id ? { ...i, old: v } : i)));
+    dispatchEvent(new CustomEvent('oldbatchange', { detail: id }));
+  },
+};
+/** Price as the shopper sees it: a battery follows its own old-battery choice. */
+export const shownPrice = (p: Product) => (oldBat.get(p.id) ? withOld(p) : sale(p));
 const lineOld = (p: Product, l: Line) => tradeOff(p) > 0 && (l.old ?? true);
 export const cart = {
   get: (): Line[] => read<Line[]>('nacita-cart', []).filter((l) => byId(l.id)),
   set(l: Line[]) { write('nacita-cart', l); dispatchEvent(new Event('cartchange')); },
   /** `old`: battery trade-in choice. Left out, a battery takes the shopper's last choice. */
   add(id: string, qty = 1, old?: boolean) {
-    const p = byId(id); const can = !!p && tradeOff(p) > 0; const o = old ?? oldBat.get();
+    const p = byId(id); const can = !!p && tradeOff(p) > 0; const o = old ?? oldBat.get(id);
     const l = cart.get(); const x = l.find((i) => i.id === id);
-    if (x) { x.qty = Math.min(12, x.qty + qty); if (can && old !== undefined) x.old = old; } else l.push(can ? { id, qty, old: o } : { id, qty });
+    if (x) { x.qty = Math.min(12, x.qty + qty); if (can) x.old = o; } else l.push(can ? { id, qty, old: o } : { id, qty });
     cart.set(l);
   },
   setQty(id: string, qty: number) { cart.set(cart.get().map((i) => (i.id === id ? { ...i, qty: Math.max(1, Math.min(12, qty)) } : i))); },
-  setOld(id: string, old: boolean) { oldBat.set(old); cart.set(cart.get().map((i) => (i.id === id ? { ...i, old } : i))); },
+  setOld(id: string, old: boolean) { oldBat.set(id, old); },
   remove(id: string) { cart.set(cart.get().filter((i) => i.id !== id)); },
   clear() { cart.set([]); },
   count: () => cart.get().reduce((a, b) => a + b.qty, 0),
@@ -545,15 +554,15 @@ export const stars = (n: number) => `<span class="stars" aria-label="${n} / 5">$
 /** Client comment 13 (as on Nahla's reference, Battireo): one switch on the card, "With your old battery", and one price that follows it. */
 const tradePrice = (p: Product) => `<b>${money(shownPrice(p))}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}`;
 function tradePrices(p: Product) {
-  const on = oldBat.get();
-  return `<label class="trs"><input type="checkbox" data-oldbat${on ? ' checked' : ''}/><i></i><span>${tr('p.old', 'With your old battery')} <b>−${money(tradeOff(p))}</b></span></label><div class="pr" data-trp="${p.id}">${tradePrice(p)}</div><span class="sv">${tr('p.vat', 'inc. VAT')}</span>`;
+  const on = oldBat.get(p.id);
+  return `<label class="trs"><input type="checkbox" data-oldbat="${p.id}"${on ? ' checked' : ''}/><i></i><span>${tr('p.old', 'With your old battery')} <b>−${money(tradeOff(p))}</b></span></label><div class="pr" data-trp="${p.id}">${tradePrice(p)}</div><span class="sv">${tr('p.vat', 'inc. VAT')}</span>`;
 }
-/** Flip the old-battery choice anywhere: every battery card on the page follows. */
-document.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.matches?.('[data-oldbat]')) oldBat.set(i.checked); });
-addEventListener('oldbatchange', () => {
-  const on = oldBat.get();
-  document.querySelectorAll<HTMLInputElement>('[data-oldbat]').forEach((i) => { i.checked = on; });
-  document.querySelectorAll<HTMLElement>('[data-trp]').forEach((d) => { const p = byId(d.dataset.trp!); if (p) d.innerHTML = tradePrice(p); });
+/** Flip the old-battery choice of one battery: only that battery's switches and prices follow. */
+document.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.matches?.('[data-oldbat]') && i.dataset.oldbat) oldBat.set(i.dataset.oldbat, i.checked); });
+addEventListener('oldbatchange', (e) => {
+  const id = (e as CustomEvent<string>).detail; const p = byId(id); if (!p) return; const on = oldBat.get(id);
+  document.querySelectorAll<HTMLInputElement>(`[data-oldbat="${id}"]`).forEach((i) => { i.checked = on; });
+  document.querySelectorAll<HTMLElement>(`[data-trp="${id}"]`).forEach((d) => { d.innerHTML = tradePrice(p); });
 });
 export function cardHTML(p: Product) {
   const tag = p.tag ? `<span class="bdg ${tagCls[p.tag]}">${tr(tagKey[p.tag][0], tagKey[p.tag][1])}</span>` : '';

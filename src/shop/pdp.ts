@@ -63,7 +63,7 @@ const ptypeNote = () => ptype === 'app' ? tr('in.appsp', 'Monthly plans through 
 const kg = P.load ? LOAD[P.load] : undefined, kmh = P.speed ? SPEED[P.speed] : undefined;
 /** Client comment 13: batteries can be bought with or without handing in the old one. */
 const canTrade = tradeOff(P) > 0;
-let old = oldBat.get();
+let old = oldBat.get(P.id);
 const unit = () => (canTrade && old ? withOld(P) : now);
 const total = () => unit() * (qty - (isTire ? Math.floor(qty / 4) : 0));
 const mo = (m: number, t = total()) => Math.ceil(t / m);
@@ -115,7 +115,7 @@ ${ptypeSeg()}<div class="provs" role="radiogroup">${provBtns()}</div>
 /** Client comment 13, as on Nahla's reference (Battireo): one switch, on by default; the price above follows it and the choice goes to the cart. */
 function tradeBox() {
   if (!canTrade) return '';
-  return `<div class="trade"><label class="trsw"><span class="fi"><svg class="ic"><use href="#i-swap"></use></svg></span><span class="ft"><b>${tr('tr.t', 'Hand in your old battery')}</b><small>${tr('tr.sub', 'and save')} ${money(tradeOff(P))} ${tr('tr.sub2', 'on this battery')}</small></span><input type="checkbox" data-oldbat${old ? ' checked' : ''}/><i></i></label>
+  return `<div class="trade"><label class="trsw"><span class="fi"><svg class="ic"><use href="#i-swap"></use></svg></span><span class="ft"><b>${tr('tr.t', 'Hand in your old battery')}</b><small>${tr('tr.sub', 'and save')} ${money(tradeOff(P))} ${tr('tr.sub2', 'on this battery')}</small></span><input type="checkbox" data-oldbat="${P.id}"${old ? ' checked' : ''}/><i></i></label>
 <p class="trn"><svg class="ic"><use href="#i-info"></use></svg><span>${tr('tr.how', 'We take the old one when we fit the new one, at the branch, or the Mobile Workshop takes it at your place.')} ${tr('tr.rule', 'It must be a car battery, the same size or bigger, and not cracked or leaking.')}</span></p></div>`;
 }
 function fitCard() {
@@ -295,7 +295,7 @@ document.addEventListener('click', (e) => {
   const sn = t.closest<HTMLAnchorElement>('[data-sn]'); if (sn) { e.preventDefault(); const k = sn.dataset.sn!; scrollToEl(k === 'top' ? 0 : $('#' + k)!, -90); return; }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInst(); });
-addEventListener('oldbatchange', () => { if (!canTrade || old === oldBat.get()) return; old = oldBat.get(); render(); });
+addEventListener('oldbatchange', (e) => { if (!canTrade || (e as CustomEvent<string>).detail !== P.id || old === oldBat.get(P.id)) return; old = oldBat.get(P.id); render(); });
 /** quantity change: update numbers without rebuilding the gallery (keeps zoom/scroll steady) */
 function softUpdate() {
   $('#qn')!.textContent = String(qty);
