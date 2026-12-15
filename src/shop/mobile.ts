@@ -68,20 +68,22 @@ function setJob(n: number, focus = false) {
   if (!reduce) gsap.fromTo(p.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out' });
 }
 
-/* ---------- 2. Inside the van (hotspots on /img/mobile.webp) ---------- */
+/* ---------- 2. Inside the van (hotspots on /img/x/mw-van.webp) ---------- */
 const kit: [number, number, string, string, string, string][] = [
-  [24.6, 32, 'Tires on board', 'إطارات جاهزة معانا', 'The tires you ordered, or the common sizes for your car, racked and ready.', 'الإطارات اللي طلبتها، أو المقاسات المنتشرة لعربيتك، متعلّقة وجاهزة.'],
-  [34, 24, 'Torque wrench and tools', 'مفتاح عزم وعدّة كاملة', 'Every wheel nut is tightened to the setting your car maker gives.', 'كل صامولة بتتربط بالعزم اللي الشركة المصنّعة محدداه.'],
-  [34.5, 46, 'Parts drawer', 'درج قطع الغيار', 'Valves, oil filters, balancing weights and battery terminals.', 'بلوف، فلاتر زيت، أوزان ترصيص وأقطاب بطاريات.'],
-  [29.5, 53, 'Its own air and power', 'هوا وكهربا خاصين بيها', 'A compressor and power on board, so we need nothing from your home.', 'كمبروسر وكهربا جوه العربية، فمش محتاجين منك أي حاجة من البيت.'],
-  [26, 62, 'Jack and stands', 'كريك وحوامل', 'Your car is lifted on level ground and held on stands while we work.', 'عربيتك بتترفع على أرض مستوية وبتتسند على حوامل وإحنا شغالين.'],
-  [72, 70, 'A trained technician', 'فني متدرّب', 'From our branches, in NACITA uniform, and goes over the job with you.', 'من فروعنا، بلبس نسيتا، وبيراجع الشغل معاك.'],
-  [51, 88, 'Old parts leave with us', 'القديم بيمشي معانا', 'Old tires, batteries and oil go back for recycling.', 'الإطارات والبطاريات والزيت القديم بيرجعوا لإعادة التدوير.'],
+  [27.5, 40, 'Tires on board', 'إطارات جاهزة معانا', 'The tires you ordered, or the common sizes for your car, racked and ready.', 'الإطارات اللي طلبتها، أو المقاسات المنتشرة لعربيتك، متعلّقة وجاهزة.'],
+  [40, 27, 'Torque wrench and tools', 'مفتاح عزم وعدّة كاملة', 'Every wheel nut is tightened to the setting your car maker gives.', 'كل صامولة بتتربط بالعزم اللي الشركة المصنّعة محدداه.'],
+  [35.8, 52, 'Tire changer and balancer', 'مكنة فك وتركيب وترصيص', 'Your tires are mounted and balanced on these machines, right next to your car.', 'الإطارات بتتركّب وتترصّص على المكن ده، جنب عربيتك على طول.'],
+  [42.5, 42, 'Parts drawer', 'درج قطع الغيار', 'Valves, oil filters, balancing weights and battery terminals.', 'بلوف، فلاتر زيت، أوزان ترصيص وأقطاب بطاريات.'],
+  [56, 58, 'Its own air and power', 'هوا وكهربا خاصين بيها', 'A compressor and power on board, so we need nothing from your home.', 'كمبروسر وكهربا جوه العربية، فمش محتاجين منك أي حاجة من البيت.'],
+  [44, 70, 'Jack and stands', 'كريك وحوامل', 'Your car is lifted on level ground and held on stands while we work.', 'عربيتك بتترفع على أرض مستوية وبتتسند على حوامل وإحنا شغالين.'],
+  [73, 45, 'A trained technician', 'فني متدرّب', 'From our branches, in NACITA uniform, and goes over the job with you.', 'من فروعنا، بلبس نسيتا، وبيراجع الشغل معاك.'],
 ];
-const also: [string, string][] = [['Tire changer', 'مكنة فك وتركيب'], ['Wheel balancer', 'مكنة ترصيص'], ['Battery tester', 'جهاز فحص بطاريات'], ['Oil drain tank', 'تانك تفريغ زيت'], ['Safety cones', 'أقماع أمان'], ['Fire extinguisher', 'طفاية حريق']];
+// labels that would cover a neighbouring pin open to the left
+const tipL = (n: number) => n === 0 || n === 2 || kit[n][0] > 60;
+const also: [string, string][] = [['Battery tester', 'جهاز فحص بطاريات'], ['Oil drain tank', 'تانك تفريغ زيت'], ['Safety cones', 'أقماع أمان'], ['Fire extinguisher', 'طفاية حريق']];
 let pin = 0;
 const van = () => `<section class="xs ink mwv"><div class="wrap">${sectionHead(L('A tire bay on wheels', 'ورشة كاملة على عجل'), L('Tap a number to see what each part of the van does.', 'دوس على أي رقم وشوف كل حاجة في العربية بتعمل إيه.'))}
-<div class="mwv-g"><div class="mwv-m rv"><img src="/img/mobile.webp" alt="${L('Inside the NACITA Mobile Workshop van', 'جوه عربية ورشة نسيتا المتنقلة')}" loading="lazy"/>${kit.map(([x, y, e, a], n) => `<button type="button" class="pin${n === pin ? ' on' : ''}" style="--x:${x}%;--y:${y}%" data-pin="${n}" aria-label="${n + 1}. ${L(e, a)}">${n + 1}</button>`).join('')}<span class="mwv-tip${kit[pin][0] > 60 ? ' l' : ''}" id="mwTip" style="--x:${kit[pin][0]}%;--y:${kit[pin][1]}%" aria-hidden="true">${L(kit[pin][2], kit[pin][3])}</span></div>
+<div class="mwv-g"><div class="mwv-m rv"><img src="/img/x/mw-van.webp" alt="${L('Inside the NACITA Mobile Workshop van', 'جوه عربية ورشة نسيتا المتنقلة')}" loading="lazy"/>${kit.map(([x, y, e, a], n) => `<button type="button" class="pin${n === pin ? ' on' : ''}" style="--x:${x}%;--y:${y}%" data-pin="${n}" aria-label="${n + 1}. ${L(e, a)}">${n + 1}</button>`).join('')}<span class="mwv-tip${tipL(pin) ? ' l' : ''}" id="mwTip" style="--x:${kit[pin][0]}%;--y:${kit[pin][1]}%" aria-hidden="true">${L(kit[pin][2], kit[pin][3])}</span></div>
 <ol class="mwv-l rv">${kit.map(([, , e, a, pe, pa], n) => `<li><button type="button" class="${n === pin ? 'on' : ''}" aria-expanded="${n === pin}" data-pin="${n}"><span class="n">${n + 1}</span><b>${L(e, a)}</b><p>${L(pe, pa)}</p></button></li>`).join('')}</ol></div>
 <div class="mwv-also rv"><span class="lab">${L('Also on board', 'وكمان جوه العربية')}</span><ul>${also.map(([e, a]) => `<li>${ic('check')}${L(e, a)}</li>`).join('')}</ul></div></div></section>`;
 function setPin(n: number) {
@@ -89,7 +91,7 @@ function setPin(n: number) {
   $$('.mwv [data-pin]').forEach((b) => { const on = Number(b.dataset.pin) === n; b.classList.toggle('on', on); if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(on)); });
   const t = $('#mwTip'); if (!t) return;
   t.style.setProperty('--x', kit[n][0] + '%'); t.style.setProperty('--y', kit[n][1] + '%');
-  t.classList.toggle('l', kit[n][0] > 60);
+  t.classList.toggle('l', tipL(n));
   t.textContent = L(kit[n][2], kit[n][3]);
 }
 
@@ -149,13 +151,13 @@ const cmp = () => {
     [L('Extra cost', 'تكلفة زيادة'), `<b>${L('Visit fee by area', 'رسوم زيارة حسب المنطقة')}</b>`, `<b>${L('None', 'مفيش')}</b>`, ''],
   ];
   const col = (k: 1 | 2, cls: string, title: string, icon: string, cta: string) => `<div class="${cls} rv"><h3><span class="ico">${ic(icon)}</span>${title}</h3><ul>${rows.map((r) => `<li><span>${r[0]}</span>${r[k]}</li>`).join('')}</ul>${cta}</div>`;
-  return `<section class="xs"><div class="wrap">${sectionHead(L('At home or at a branch?', 'في مكانك ولا في الفرع؟'), L('Most jobs work where you are. A few need a branch.', 'أغلب الشغل ينفع عندك، وفيه شغل محتاج فرع.'))}
+  return `<section class="xs tint"><div class="wrap">${sectionHead(L('At home or at a branch?', 'في مكانك ولا في الفرع؟'), L('Most jobs work where you are. A few need a branch.', 'أغلب الشغل ينفع عندك، وفيه شغل محتاج فرع.'))}
 <div class="mwc2">${col(1, 'hi', tr('mw.crumb', 'Mobile Workshop'), 'van', `<a class="btn btn-brand" href="/shop/book/?s=mobile">${ic('cal')}${L('Book a visit', 'احجز زيارة')}</a>`)}${col(2, '', L('Branch', 'الفرع'), 'building', `<a class="btn btn-out" href="/shop/branches/">${ic('pin')}${L('Find a branch', 'شوف أقرب فرع')}</a>`)}</div></div></section>`;
 };
 
 /* ---------- 6. Areas and fees ---------- */
 const chips = (g: 1 | 2) => `<div><span class="lab">${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}</span><div class="mwa-c">${areas.filter((a) => a.g === g).map((a) => `<button type="button" data-mwa="${a.k}" aria-pressed="${areaOf()?.k === a.k}">${ic('check')}<span>${isAr() ? a.ar : a.en}</span><small>${money(a.fee)}</small></button>`).join('')}</div></div>`;
-const where = () => `<section class="xs sub"><div class="wrap">${sectionHead(L('Where we go', 'بنروح فين'), L('Tap your area to see the visit fee. Not on the list? Call 19725 and ask.', 'دوس على منطقتك وشوف رسوم الزيارة. منطقتك مش موجودة؟ اتصل بـ 19725 واسأل.'))}<div class="mwa rv">${chips(1)}${chips(2)}</div></div></section>`;
+const where = () => `<section class="xs"><div class="wrap">${sectionHead(L('Where we go', 'بنروح فين'), L('Tap your area to see the visit fee. Not on the list? Call 19725 and ask.', 'دوس على منطقتك وشوف رسوم الزيارة. منطقتك مش موجودة؟ اتصل بـ 19725 واسأل.'))}<div class="mwa rv">${chips(1)}${chips(2)}</div></div></section>`;
 
 /* ---------- Hero area checker (comment 19) ---------- */
 const opts = (g: 1 | 2) => `<optgroup label="${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}">${areas.filter((a) => a.g === g).map((a) => `<option value="${a.k}"${areaOf()?.k === a.k ? ' selected' : ''}>${isAr() ? a.ar : a.en}</option>`).join('')}</optgroup>`;
@@ -205,17 +207,18 @@ function after() {
   sts.push(ScrollTrigger.create({ trigger: l, start: 'top 58%', end: 'bottom 58%', onUpdate: (s) => sync(s.progress), onRefresh: (s) => sync(s.progress) }));
 }
 
-/* ---------- Hero: headline, actions, a wide photo of a visit, three facts and the area checker ---------- */
-const top = () => `<header class="mwhero"><div class="wrap"><div class="mwhero-crumb">${crumb([[tr('x.home', 'Home'), '/shop/'], [tr('mw.crumb', 'Mobile Workshop')]])}</div>
-<div class="mwhero-head"><h1 class="rv">${tr('mw.h', 'The workshop<br>comes to you.')}</h1><div class="mwhero-side rv"><p>${tr('mw.p', 'Tire fitting, battery and oil changes at your home or office, without losing your day.')}</p>
+/* ---------- Hero: full-bleed photo of a visit, headline, actions and facts; the area checker docks under it ---------- */
+const top = () => `<header class="mwhero"><div class="mwhero-bg"><img src="/img/x/mw-hero.webp" alt="${L('A NACITA technician fitting a tire on a driveway, next to the Mobile Workshop van', 'فني نسيتا بيركّب إطار قدام البيت، جنب عربية الورشة المتنقلة')}" fetchpriority="high"/></div>
+<div class="wrap mwhero-crumb">${crumb([[tr('x.home', 'Home'), '/shop/'], [tr('mw.crumb', 'Mobile Workshop')]])}</div>
+<div class="wrap mwhero-in"><h1 class="rv">${tr('mw.h', 'The workshop<br>comes to you.')}</h1>
+<div class="mwhero-row rv"><div class="mwhero-side"><p>${tr('mw.p', 'Tire fitting, battery and oil changes at your home or office, without losing your day.')}</p>
 <div class="mwhero-cta"><a class="btn btn-brand" href="/shop/book/?s=mobile">${ic('cal')}${tr('mw.bo', 'Book online')}</a><a class="btn mwhero-wa" href="https://wa.me/" target="_blank" rel="noopener">${ic('chat')}${tr('mw.wa', 'WhatsApp your location')}</a></div>
-<a class="mwhero-call" href="tel:19725">${ic('phone')}<span>${L('Or call us on', 'أو كلّمنا على')} <b>19725</b></span></a></div></div>
-<div class="mwhero-stage rv"><div class="mwhero-img"><img src="/img/x/mw-hero.webp" alt="${L('A NACITA technician fitting a tire on a driveway, next to the Mobile Workshop van', 'فني نسيتا بيركّب إطار قدام البيت، جنب عربية الورشة المتنقلة')}" fetchpriority="high"/></div>
-<ul class="mwhero-facts">${([[L('20–45 min', '20–45 دقيقة'), L('for most jobs', 'لأغلب الشغل')], [String(areas.length), L('areas in Cairo and Alex', 'منطقة في القاهرة وإسكندرية')], [L('Free check', 'فحص مجاني'), L('with every visit', 'مع كل زيارة')]] as const).map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>
-${checker()}</div></div></header>`;
+<a class="mwhero-call" href="tel:19725">${ic('phone')}<span>${L('Or call us on', 'أو كلّمنا على')} <b>19725</b></span></a></div>
+<ul class="mwhero-facts">${([[L('20–45 min', '20–45 دقيقة'), L('for most jobs', 'لأغلب الشغل')], [String(areas.length), L('areas in Cairo and Alex', 'منطقة في القاهرة وإسكندرية')], [L('Free check', 'فحص مجاني'), L('with every visit', 'مع كل زيارة')]] as const).map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul></div></div></header>
+<div class="wrap mwhero-dock rv">${checker()}</div>`;
 
 const render = () => top()
-  + explorer() + van() + timeline() + prep() + cmp() + where()
+  + explorer() + cmp() + van() + timeline() + prep() + where()
   + faq(tr('mw.fq', 'Mobile Workshop questions'), tr('mw.fqp', 'Need something? Call us.'), [
     [tr('mw.q1', 'Which areas do you cover?'), tr('mw.a1', 'Greater Cairo and Alexandria. Pick your area at the top of the page to see if we cover it and the visit fee.')],
     [L('How long does it take?', 'بياخد قد إيه؟'), L('Most jobs take 20 to 45 minutes once the van is set up. Four tires take about 45 minutes.', 'أغلب الشغل بياخد من 20 لـ 45 دقيقة بعد ما نجهّز. أربع إطارات بياخدوا حوالي 45 دقيقة.')],
@@ -224,6 +227,6 @@ const render = () => top()
     [L('What happens to my old parts?', 'القطع القديمة بتروح فين؟'), L('We take old tires, batteries and oil with us for recycling, unless you’d like to keep them.', 'بناخد الإطارات والبطاريات والزيت القديم معانا لإعادة التدوير، إلا لو حابب تحتفظ بيهم.')],
     [L('How do I pay?', 'بدفع إزاي؟'), L('Online when you book, or by card when the job is done.', 'أونلاين وانت بتحجز، أو بالكارت بعد ما نخلص.')],
     [tr('mw.q2', 'Does the price change?'), tr('mw.a2', 'We tell you the price before we start.')],
-  ])
-  + ctaBand({ img: '/img/mobile.webp', pos: '40% 50%', title: tr('mw.cta', 'Ready to request a visit?'), lead: tr('mw.ctap', 'Pick the service and address and we will confirm.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('mw.b', 'Request a visit')}</a>` });
+  ]).replace('class="xs"', 'class="xs tint"')
+  + ctaBand({ img: '/img/x/mw-van.webp', pos: '50% 50%', title: tr('mw.cta', 'Ready to request a visit?'), lead: tr('mw.ctap', 'Pick the service and address and we will confirm.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('mw.b', 'Request a visit')}</a>` });
 page(render, after);
