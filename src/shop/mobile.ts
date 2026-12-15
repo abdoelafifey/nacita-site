@@ -114,11 +114,11 @@ const timeline = () => `<section class="xs mwt"><div class="wrap">${sectionHead(
 <div><small class="mwt-of" id="mwOf">${L(`Step ${step + 1} of ${steps.length}`, `خطوة ${step + 1} من ${steps.length}`)}</small><p class="mwt-st" id="mwSt">${L(steps[step][4], steps[step][5])}</p><p class="mwt-hint" id="mwHi">${hint(step)}</p></div>
 <div class="mwt-trk" style="--p:${pct(step)}%"><span class="mwt-fill"></span>${steps.map((_, n) => `<i style="left:${pct(n)}%"></i>`).join('')}<span class="mwt-van">${ic('van')}</span></div>
 <div class="mwt-foot" id="mwFt">${cardFoot()}</div></aside>
-<div class="mwt-lw"><span class="mwt-line"></span><ol class="mwt-l">${steps.map(([e, a, pe, pa], n) => `<li class="${n === step ? 'on' : n < step ? 'done' : ''}" data-step="${n}"><span class="no">${n + 1}</span><h3>${L(e, a)}</h3><p>${L(pe, pa)}</p></li>`).join('')}</ol></div></div></div></section>`;
+<div class="mwt-lw"><span class="mwt-line"></span><ol class="mwt-l">${steps.map(([e, a, pe, pa], n) => `<li class="${n === step ? 'on' : n < step ? 'past' : ''}" data-step="${n}"><span class="no">${n + 1}</span><h3>${L(e, a)}</h3><p>${L(pe, pa)}</p></li>`).join('')}</ol></div></div></div></section>`;
 function setStep(n: number) {
   if (n === step && $('#mwSt')?.dataset.s === String(n)) return;
   step = n;
-  $$('.mwt-l li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('done', i < n); });
+  $$('.mwt-l li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('past', i < n); });
   const st = $('#mwSt'), hi = $('#mwHi'), of = $('#mwOf'), tk = $('.mwt-trk');
   if (!st || !hi || !of || !tk) return;
   st.dataset.s = String(n);

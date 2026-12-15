@@ -50,6 +50,7 @@
 @keyframes mwpulse{0%{transform:scale(.75);opacity:1}100%{transform:scale(1.55);opacity:0}}
 .mwv-tip{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(28px,-50%);background:#fff;color:var(--ink);border-radius:14px;padding:9px 14px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 16px 36px -14px rgba(0,0,0,.55);pointer-events:none;transition:left .4s var(--ease),top .4s var(--ease)}
 .mwv-tip.l{transform:translate(calc(-100% - 28px),-50%)}
+.mwv-l,.mwt-l{list-style:none}
 .mwv-l{display:flex;flex-direction:column;gap:4px}
 .mwv-l button{width:100%;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:0 14px;text-align:start;padding:12px 14px;border-radius:18px;transition:background .2s}
 .mwv-l button:hover{background:rgba(255,255,255,.05)}
@@ -96,10 +97,10 @@
 .mwt-l li{position:relative;padding:clamp(28px,6vh,60px) 0 clamp(28px,6vh,60px) 68px;cursor:pointer;transition:opacity .35s}
 [dir=rtl] .mwt-l li{padding-left:0;padding-right:68px}
 .mwt-l li:not(.on){opacity:.42}
-.mwt-l li.done{opacity:.7}
+.mwt-l li.past{opacity:.7}
 .mwt-l .no{position:absolute;left:0;top:clamp(24px,calc(6vh - 4px),56px);width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:15px;transition:background .3s,color .3s,border-color .3s}
 [dir=rtl] .mwt-l .no{left:auto;right:0}
-.mwt-l li.on .no,.mwt-l li.done .no{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mwt-l li.on .no,.mwt-l li.past .no{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mwt-l h3{font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
 [dir=rtl] .mwt-l h3{letter-spacing:0}
 .mwt-l p{color:var(--t2);font-size:16.5px;line-height:1.55;margin-top:8px;max-width:44ch}
