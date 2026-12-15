@@ -1,13 +1,16 @@
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { page, hero, ctaBand, ic, reg, tr, $, $$ } from './x';
+import { page, crumb, ctaBand, ic, reg, tr, $, $$ } from './x';
+import './mw.css';
 import { branches } from '../branches';
 import { branchIdx, pickBranch, isAr, paintBranchUI } from './shell';
 
 reg({
   'x.call': 'اتصل 19725', 'x.home': 'الرئيسية',
   'br.crumb': 'الفروع', 'br.h': '16 فرع.<br>معيار واحد.', 'br.p': 'اختار الفرع الأقرب ليك، وهتشوف التوفر والمواعيد على أساسه في كل صفحة.',
-  's.br': 'فرع', 's.cg': 'القاهرة والجيزة', 's.alx': 'الإسكندرية',
+  's.br': 'فرع', 's.cg': 'في القاهرة والجيزة', 's.alx': 'في الإسكندرية',
+  'br.alt': 'فرع ناسيتا أوتوكير وقت المغرب، والفني بيستقبل عميل قدام أماكن التركيب', 'br.go': 'شوف أقرب فرع', 'br.bk': 'احجز خدمة', 'br.or': 'أو كلّمنا على',
+  'br.yl': 'فرعك', 'br.nol': 'لسه ما اخترتش فرع', 'br.nop': 'اختار الفرع الأقرب ليك من القايمة أو الخريطة تحت.', 'br.show': 'شوفه على الخريطة', 'br.pick': 'اختار فرعك',
   'br.find': 'الفرع اللي يناسبك', 'br.findp': 'دوس على نقطة في الخريطة أو اختار من القايمة، وكمّل شراء أو حجز من نفس الفرع.',
   'br.all': 'الكل', 'br.cg': 'القاهرة والجيزة', 'br.alx': 'الإسكندرية', 'br.search': 'ابحث عن فرع', 'br.none': 'مفيش فرع بالاسم ده. جرّب اسم تاني.',
   'br.choose': 'اختر الفرع ده', 'br.yours': 'فرعك', 'br.book': 'احجز هنا', 'br.hot': 'خدمة العملاء',
@@ -56,14 +59,23 @@ function select(i: number, open = true) {
   if (map && open) { map.flyTo(pos(i), Math.max(map.getZoom(), 13), { duration: 0.7 }); pins[i].bindPopup(popup(i), { offset: [0, -14], closeButton: false, autoPanPadding: [30, 30] }).openPopup(); }
 }
 
+const dockHTML = () => {
+  const i = branchIdx();
+  if (i === null || i < 0 || !flat[i]) return `<div class="brdock"><span class="brdock-ic">${ic('pin')}</span><div class="brdock-t"><small>${tr('br.nol', 'No branch picked yet')}</small><b>${tr('br.nop', 'Pick the one closest to you from the list or the map below.')}</b></div><div class="brdock-a"><a class="btn btn-dark" href="#find">${tr('br.pick', 'Pick your branch')}</a></div></div>`;
+  return `<div class="brdock"><span class="brdock-ic">${ic('pin')}</span><div class="brdock-t"><small>${tr('br.yl', 'Your branch')}</small><b>${nm(i)}<span>${flat[i].g === 1 ? tr('br.cg', 'Cairo & Giza') : tr('br.alx', 'Alexandria')}</span></b></div><div class="brdock-a"><a class="btn btn-dark" href="/shop/book/">${ic('cal')}${tr('br.book', 'Book here')}</a><button class="btn btn-out" type="button" data-show="${i}">${ic('pin')}${tr('br.show', 'Show it on the map')}</button></div></div>`;
+};
+const top = () => `<header class="mwhero brhero"><div class="mwhero-bg"><img src="/img/x/br-hero.webp" alt="${tr('br.alt', 'A NACITA AutoCare branch at dusk, a technician welcoming a customer in front of the fitting bays')}" fetchpriority="high"/></div>
+<div class="wrap mwhero-crumb">${crumb([[tr('x.home', 'Home'), '/shop/'], [tr('br.crumb', 'Branches')]])}</div>
+<div class="wrap mwhero-in"><h1 class="rv">${tr('br.h', '16 branches.<br>One standard.')}</h1>
+<div class="mwhero-row rv"><div class="mwhero-side"><p>${tr('br.p', 'Pick the branch closest to you and we show stock and appointments for it across the shop.')}</p>
+<div class="mwhero-cta"><a class="btn btn-brand" href="#find">${ic('pin')}${tr('br.go', 'Find your nearest branch')}</a><a class="btn mwhero-wa" href="/shop/book/">${ic('cal')}${tr('br.bk', 'Book a service')}</a></div>
+<a class="mwhero-call" href="tel:19725">${ic('phone')}<span>${tr('br.or', 'Or call us on')} <b>19725</b></span></a></div>
+<ul class="mwhero-facts">${([[16, tr('s.br', 'branches')], [14, tr('s.cg', 'in Cairo & Giza')], [2, tr('s.alx', 'in Alexandria')]] as const).map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul></div></div></header>
+<div class="wrap mwhero-dock rv" id="bdock">${dockHTML()}</div>`;
+
 function render() {
   const rows = [[0, 'br.all', 'All', 16], [1, 'br.cg', 'Cairo & Giza', 14], [2, 'br.alx', 'Alexandria', 2]] as [number, string, string, number][];
-  return hero({
-    v: 'ink', crumbs: [[tr('x.home', 'Home'), '/shop/'], [tr('br.crumb', 'Branches')]],
-    title: tr('br.h', '16 branches.<br>One standard.'), lead: tr('br.p', 'Pick the branch closest to you and we show stock and appointments for it across the shop.'),
-    stats: [[16, tr('s.br', 'branches')], [14, tr('s.cg', 'Cairo & Giza')], [2, tr('s.alx', 'Alexandria')]],
-    below: '<div class="xh-big" aria-hidden="true">16</div>',
-  }) + `<section class="xs"><div class="wrap"><div class="xs-h rv"><h2>${tr('br.find', 'Find your branch')}</h2><p>${tr('br.findp', 'Tap a pin on the map or pick from the list, then carry on shopping or booking from that branch.')}</p></div>
+  return top() + `<section class="xs" id="find"><div class="wrap"><div class="xs-h rv"><h2>${tr('br.find', 'Find your branch')}</h2><p>${tr('br.findp', 'Tap a pin on the map or pick from the list, then carry on shopping or booking from that branch.')}</p></div>
 <div class="loc rv"><aside class="loc-p"><div class="loc-t"><div class="xchips" id="bc">${rows.map(([v, k, e, n]) => `<button type="button" data-c="${v}" class="${city === v ? 'on' : ''}">${tr(k, e)}<small>${n}</small></button>`).join('')}</div>
 <label class="br-s">${ic('search')}<input id="bq" type="search" value="${q.replace(/"/g, '&quot;')}" placeholder="${tr('br.search', 'Search for a branch')}" autocomplete="off"/></label></div><div class="loc-l" id="bl">${listHTML()}</div></aside>
 <div class="loc-m"><div id="bmap"></div><button class="loc-alx" id="balx" type="button">${ic('pin')}${tr('br.alxp', '2 branches in Alexandria')}${ic('arr')}</button></div></div>
@@ -75,21 +87,28 @@ page(render, () => {
   if (map) { map.remove(); map = null; }
   map = L.map('bmap', { zoomControl: false, scrollWheelZoom: false, attributionControl: false }).setView([30.06, 31.3], 11);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
-  L.control.attribution({ position: 'bottomleft', prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd' }).addTo(map);
+  L.control.attribution({ position: 'bottomleft', prefix: false }).addAttribution('© OpenStreetMap contributors').addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'br-tiles' }).addTo(map);
   const sel = branchIdx();
   pins = flat.map((_, i) => L.marker(pos(i), { icon: pinIcon(i, false, sel === i), riseOnHover: true }).addTo(map!).on('click', () => select(i)));
   fit();
   const mapEl = $('#bmap')!;
   mapEl.addEventListener('click', (e) => {
     const t = e.target as Element, p = t.closest<HTMLElement>('[data-pick]'), b = t.closest<HTMLElement>('[data-book]');
-    if (p) { pickBranch(Number(p.dataset.pick)); paintBranchUI(); $('#bl')!.innerHTML = listHTML(); paintPins(); map?.closePopup(); }
+    if (p) { pickBranch(Number(p.dataset.pick)); paintBranchUI(); $('#bl')!.innerHTML = listHTML(); $('#bdock')!.innerHTML = dockHTML(); paintPins(); map?.closePopup(); }
     if (b) { pickBranch(Number(b.dataset.book)); location.href = '/shop/book/'; }
   });
   const refresh = () => { $('#bl')!.innerHTML = listHTML(); $$('#bl .rv').forEach((e) => e.classList.add('in')); paintPins(); };
   $('#bc')!.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-c]'); if (!b) return; city = Number(b.dataset.c) as 0 | 1 | 2; $$('#bc button').forEach((x) => x.classList.toggle('on', x === b)); active = -1; refresh(); fit(); });
   $('#bq')!.addEventListener('input', (e) => { q = (e.target as HTMLInputElement).value; refresh(); fit(); });
   $('#balx')!.addEventListener('click', () => { city = 2; $$('#bc button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.c === '2')); active = -1; refresh(); fit(); });
+  $('#bdock')!.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-show]'); if (!b) return;
+    const i = Number(b.dataset.show);
+    if ((city !== 0 && flat[i].g !== city) || q) { city = 0; q = ''; ($('#bq') as HTMLInputElement).value = ''; $$('#bc button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.c === '0')); refresh(); fit(); }
+    $('#find')!.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => select(i), 600);
+  });
   $('#bl')!.addEventListener('click', (e) => { const r = (e.target as Element).closest<HTMLElement>('.lr'); if (r) select(Number(r.dataset.i)); });
   $('#bl')!.addEventListener('mouseover', (e) => { const r = (e.target as Element).closest<HTMLElement>('.lr'); if (r && active !== Number(r.dataset.i)) { active = Number(r.dataset.i); paintPins(); } });
 });
+addEventListener('branchchange', () => { const d = $('#bdock'); if (d) d.innerHTML = dockHTML(); });

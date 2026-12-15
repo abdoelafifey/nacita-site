@@ -99,7 +99,7 @@
 /* chip filters */
 .xchips{display:flex;gap:8px;flex-wrap:wrap}
 .xchips button{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;background:#fff;transition:background .2s,border-color .2s,color .2s}
-.xchips button:hover{border-color:var(--ink)}.xchips button.on{background:var(--brand);border-color:var(--brand);color:var(--deep)}
+.xchips button:hover{border-color:var(--ink)}.xchips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .xchips small{opacity:.6;margin-inline-start:6px}
 
 @media (max-width:900px){
