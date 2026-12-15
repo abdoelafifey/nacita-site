@@ -56,7 +56,7 @@ function fit() {
 function select(i: number, open = true) {
   active = i; paintPins(); $$('#bl .lr').forEach((r) => r.classList.toggle('on', Number((r as HTMLElement).dataset.i) === i));
   const on = $('#bl .lr.on'); if (on) { const bl = $('#bl')!; bl.scrollTo({ top: (on as HTMLElement).offsetTop - bl.clientHeight / 2 + 40, behavior: 'smooth' }); }
-  if (map && open) { map.flyTo(pos(i), Math.max(map.getZoom(), 13), { duration: 0.7 }); pins[i].bindPopup(popup(i), { offset: [0, -14], closeButton: false, autoPanPadding: [30, 30] }).openPopup(); }
+  if (map && open) { const z = Math.max(map.getZoom(), 13); map.flyTo(map.unproject(map.project(pos(i), z).subtract([0, 110]), z), z, { duration: 0.7 }); pins[i].bindPopup(popup(i), { offset: [0, -14], closeButton: false, autoPanPadding: [30, 30] }).openPopup(); }
 }
 
 const dockHTML = () => {
