@@ -36,7 +36,7 @@
 .trs input:checked+i{background:var(--brand)}.trs input:checked+i::after{transform:translateX(12px)}[dir=rtl] .trs input:checked+i::after{transform:translateX(-12px)}
 .trs input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
 .trs b{font-weight:600;color:var(--brand-d);white-space:nowrap}.trs b .ltr{display:inline}
-.trs input:not(:checked)~span b{color:var(--t3);text-decoration:line-through;font-weight:500}
+.trs input:not(:checked)~span b{color:var(--t3)}
 .trs+.pr{padding-top:8px}
 .mc-i .oldt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--brand-d);margin-top:2px}.mc-i .oldt .ic{font-size:13px;stroke-width:2.2}.mc-i .oldt b{font-weight:600;white-space:nowrap}.mc-i .oldt b .ltr{display:inline}
 

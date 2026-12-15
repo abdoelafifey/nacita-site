@@ -18,7 +18,7 @@ reg({
   'ck.rec': 'ممكن يعجبك كمان', 'ck.recall': 'تسوّق الكل',
   'ck.ok': 'تم استلام طلبك', 'ck.okp': 'هنكلّمك عشان نأكد الميعاد. رقم طلبك:', 'ck.okp2': 'هنبعتلك رسالة لما طلبك يخرج. رقم طلبك:', 'ck.track': 'تتبّع الطلب', 'ck.sumry': 'تفاصيل الطلب', 'ck.when2': 'الموعد', 'ck.area': 'المنطقة',
   'ck.old': 'سلّم بطاريتك القديمة', 'ck.oldeach': 'للبطارية', 'ck.trade': 'تسليم البطارية القديمة', 'ck.oldtag': 'مع تسليم القديمة',
-  'ck.oldnone': 'تسليم البطارية القديمة بيتم وقت التركيب. اختار التركيب في الفرع أو في البيت، أو شيل علامة «هسلّم بطاريتي القديمة».', 'ck.oldhand': 'جهّز بطاريتك القديمة، هنستلمها وقت تركيب الجديدة.',
+  'ck.oldnone': 'تسليم البطارية القديمة بيتم وقت التركيب. اختار التركيب في الفرع أو في البيت، أو اقفل «سلّم بطاريتك القديمة».', 'ck.oldhand': 'جهّز بطاريتك القديمة، هنستلمها وقت تركيب الجديدة.',
   'ck.visit': 'رسوم الزيارة', 'ck.areap': 'اختار منطقتك وهتظهر رسوم الزيارة',
   'ck.acc.h': 'احفظ عربيتك وبياناتك للمرة الجاية', 'ck.acc.p': 'من غير باسورد. هنبعتلك كود على إيميلك تأكد بيه، وبنفس الطريقة هتدخل كل مرة.',
   'ck.acc.em': 'الإيميل', 'ck.acc.send': 'ابعتلي الكود', 'ck.acc.emerr': 'اكتب إيميل صحيح',
@@ -71,7 +71,7 @@ function fitCard() {
     ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="fl">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>${when}`
     : m === 'home'
       ? `${areaSelect(errs.harea)}${when}<p class="cknote"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.addrnote', 'You will add your full address at checkout.')}</p>`
-      : `<p class="cknote"><svg class="ic"><use href="#i-truck"></use></svg>${tr('ck.delnote', 'You will add the delivery address at checkout, where the shipping fee is shown before you pay.')}</p>${hasOld ? `<p class="cknote warn"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.oldnone', 'Your old battery is handed in when we fit the new one. Choose fitting at a branch or at home, or untick "I will hand in my old battery".')}</p>` : ''}`;
+      : `<p class="cknote"><svg class="ic"><use href="#i-truck"></use></svg>${tr('ck.delnote', 'You will add the delivery address at checkout, where the shipping fee is shown before you pay.')}</p>${hasOld ? `<p class="cknote warn"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.oldnone', 'Your old battery is handed in when we fit the new one. Choose fitting at a branch or at home, or switch off "Hand in your old battery".')}</p>` : ''}`;
   const car = `<div class="carrow"><svg class="ic"><use href="#i-car"></use></svg><span><small>${tr('ck.car', 'Your car')}</small><b>${c ? esc(carName(c, isAr())) : tr('ck.carp', 'So we can check it fits')}</b></span><button type="button" data-act="chcar">${c ? tr('ck.chcar', 'Change') : tr('ck.addcar', 'Add your car')}</button></div>`;
   return `<div class="card fitc"><div class="fh"><h3>${tr('ck.fitq', 'Where do you want it fitted?')}</h3><p>${tr('ck.fitp', 'Pick where and when here, then go to checkout.')}</p></div><div class="fopts">${o('branch', 'i-pin', tr('ck.f.branch', 'At a NACITA branch'), tr('ck.f.branchp', 'Free inspection with fitting'))}${o('home', 'i-van', tr('ck.f.home', 'At home'), tr('ck.f.homep', 'The Mobile Workshop comes to you'))}${o('none', 'i-truck', tr('ck.f.none', 'Delivery only'), tr('ck.f.nonep', 'No fitting'))}</div>
 <div class="fdet">${det}</div>${car}</div>`;

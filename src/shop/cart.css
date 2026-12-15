@@ -94,7 +94,7 @@
 [dir=rtl] .oldb i::after{left:auto;right:2px}
 .oldb input:checked+i{background:var(--brand)}.oldb input:checked+i::after{transform:translateX(12px)}[dir=rtl] .oldb input:checked+i::after{transform:translateX(-12px)}
 .oldb input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
-.oldb b{font-weight:600;color:var(--brand-d);white-space:nowrap}.oldb input:not(:checked)~span b{color:var(--t3);text-decoration:line-through;font-weight:500}.oldb small{color:var(--t3);font-size:12px}
+.oldb b{font-weight:600;color:var(--brand-d);white-space:nowrap}.oldb input:not(:checked)~span b{color:var(--t3)}.oldb small{color:var(--t3);font-size:12px}
 .sr .nm .ot{display:inline-flex;align-items:center;gap:4px;color:var(--brand-d);font-weight:600;font-size:12px}.sr .nm .ot .ic{font-size:12px;stroke-width:2.2}
 .cknote.warn{background:#FFF7E6;border-radius:12px;padding:10px 12px;color:var(--ink)}
 .dl .cknote{margin:8px 0 2px;font-size:13.5px}
