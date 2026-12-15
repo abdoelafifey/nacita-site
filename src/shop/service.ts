@@ -34,6 +34,6 @@ const render = () => {
     + `<section class="xs sstep"><img class="sstep-bg" src="${im(s.id, 2)}" alt="" loading="lazy"/><div class="wrap">${sectionHead(tr('sd.how', 'How it works'), tr('sd.howp', 'Three clear steps.'))}<div class="sst">${L(s.steps.en, s.steps.ar).map(([h, p], i) => `<div class="rv"><span class="no">0${i + 1}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>`
     + faq(tr('sd.fq', 'Common questions'), tr('sd.fqp', 'Need something else? Call us.'), L(s.faq.en, s.faq.ar))
     + `<section class="xs sub"><div class="wrap">${sectionHead(tr('sd.more', 'Other services'), tr('sd.morep', 'You may need these with it.'))}<div class="osv">${svcs.filter((x) => x.id !== s.id).map((x) => `<a class="rv" href="/shop/service/?id=${x.id}"><img src="${x.img}" alt="" loading="lazy"/><span>${L(x.title.en, x.title.ar)}${ic('arr')}</span></a>`).join('')}</div></div></div></section>`
-    + ctaBand({ img: '/img/showroom.webp', pos: '50% 60%', title: tr('sd.cta.h', 'Ready to book?'), lead: tr('sd.cta.p', 'Pick a branch and a time and we confirm by phone.'), ctas: bk });
+    + ctaBand({ img: '/img/x/br-hero.webp', pos: '50% 60%', title: tr('sd.cta.h', 'Ready to book?'), lead: tr('sd.cta.p', 'Pick a branch and a time and we confirm by phone.'), ctas: bk });
 };
 page(render);

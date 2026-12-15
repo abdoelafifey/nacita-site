@@ -23,7 +23,7 @@ const render = () => {
 <div class="ph2-i rv"><img src="${p.img}" alt="" style="object-position:${p.pos}" data-par="30" fetchpriority="high"/></div></div></header>
 <section class="xs"><div class="wrap ps2"><aside><a class="bk" href="/shop/blog/">${ic('arr')}${tr('ps.back', 'All articles')}</a></aside><article><p class="lead rv">${L(p.ex[0], p.ex[1])}</p>${art}${call}</article></div></section>
 <section class="xs sub"><div class="wrap"><div class="xs-h rv"><h2>${tr('ps.more', 'Read next')}</h2></div><div class="jn-g">${more.map((m) => `<a class="jn-c rv" href="/shop/post/?id=${m.id}"><div class="jn-m"><img src="${m.img}" alt="" loading="lazy" style="object-position:${m.pos}"/></div><div class="jn-b"><small>${fdate(m.date)} · ${m.min} ${tr('jn.min', 'min read')}</small><h3>${L(m.title[0], m.title[1])}</h3></div></a>`).join('')}</div></div></section>`
-    + ctaBand({ img: '/img/showroom.webp', pos: '50% 60%', title: tr('ps.cta', 'Need a check or a service?'), lead: tr('ps.ctap', 'Book at your nearest branch.'), ctas: `<a class="btn btn-brand" href="/shop/services/">${tr('ps.ctab', 'Book a service')}</a>` });
+    + ctaBand({ img: '/img/x/br-hero.webp', pos: '50% 60%', title: tr('ps.cta', 'Need a check or a service?'), lead: tr('ps.ctap', 'Book at your nearest branch.'), ctas: `<a class="btn btn-brand" href="/shop/services/">${tr('ps.ctab', 'Book a service')}</a>` });
 };
 page(render, () => {
   $('#pcp')?.addEventListener('click', () => { navigator.clipboard?.writeText(location.href).catch(() => {}); say(tr('ps.copied', 'Link copied')); });

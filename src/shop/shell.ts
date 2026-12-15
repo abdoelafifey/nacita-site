@@ -192,7 +192,7 @@ function initHeader() {
 
   // tab bar highlight
   const p = location.pathname;
-  const key = p.startsWith('/shop/products') || p.startsWith('/shop/product') ? 'products' : p.startsWith('/shop/book') ? 'book' : p.startsWith('/shop/cart') ? 'cart' : p === '/shop/' || p === '/shop/index.html' ? 'home' : '';
+  const key = p.startsWith('/shop/products') || p.startsWith('/shop/product') ? 'products' : p.startsWith('/shop/book') ? 'book' : p.startsWith('/shop/cart') ? 'cart' : p.startsWith('/shop/branches') ? 'branches' : p === '/shop/' || p === '/shop/index.html' ? 'home' : '';
   $$('.tabbar [data-tb]').forEach((a) => a.classList.toggle('on', a.dataset.tb === key));
 }
 

@@ -22,7 +22,7 @@ const render = () => hero({ v: 'light', aside: chan, crumbs: [[tr('x.home', 'Hom
 <label><span>${tr('ct.t', 'Topic')}</span><select name="t">${[1, 2, 3, 4].map((i) => `<option>${tr('ct.t' + i, ['', 'Product question', 'Book a service', 'Request a quote', 'Something else'][i])}</option>`).join('')}</select></label>
 <label><span>${tr('ct.m', 'Your message')}</span><textarea name="m" rows="4"></textarea></label><button class="btn btn-brand" type="submit">${tr('ct.send', 'Send message')}</button></form></div>
 <div class="xsp-m rv"><img src="/img/team.webp" alt="" loading="lazy" style="object-position:50% 40%"/></div></div></section>`
-  + ctaBand({ img: '/img/showroom.webp', pos: '50% 60%', title: tr('ct.br', 'Visit your nearest branch'), lead: tr('ct.brp', '16 branches across Cairo, Giza and Alexandria.'), ctas: `<a class="btn btn-brand" href="/shop/branches/">${tr('ct.brb', 'See branches')}</a>` });
+  + ctaBand({ img: '/img/x/br-hero.webp', pos: '50% 60%', title: tr('ct.br', 'Visit your nearest branch'), lead: tr('ct.brp', '16 branches across Cairo, Giza and Alexandria.'), ctas: `<a class="btn btn-brand" href="/shop/branches/">${tr('ct.brb', 'See branches')}</a>` });
 page(render, () => $('#cf')!.addEventListener('submit', (e) => {
   e.preventDefault(); const f = e.target as HTMLFormElement; const bad = ['n', 'p'].filter((k) => !(f.elements.namedItem(k) as HTMLInputElement).value.trim());
   f.querySelectorAll('input').forEach((i) => i.classList.toggle('bad', bad.includes(i.name)));

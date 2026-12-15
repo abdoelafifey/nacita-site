@@ -29,7 +29,7 @@ const render = () => {
 <div class="jh-r"><h1 class="xh-h rv">${tr('jn.h', 'Tips<br>and news.')}</h1><p class="rv">${tr('jn.p', 'Simple reads on tires, batteries and car care, plus the latest from NACITA and Sailun.')}</p></div>
 <div class="xchips rv" id="jt">${(['all', 'tips', 'sailun', 'nacita'] as Tab[]).map((k) => `<button type="button" data-t="${k}" class="${tab === k ? 'on' : ''}">${k === 'all' ? tr('jn.all', 'All') : tags(k)}<small>${n(k)}</small></button>`).join('')}</div></div></header>
 <section class="xs jn-s"><div class="wrap" id="jb">${body()}</div></section>`
-    + ctaBand({ img: '/img/showroom.webp', pos: '50% 60%', title: tr('jn.cta', 'Need a hand?'), lead: tr('jn.ctap', 'Our team answers any question.'), ctas: `<a class="btn btn-brand" href="/shop/contact/">${tr('jn.ctab', 'Contact us')}</a>` });
+    + ctaBand({ img: '/img/x/br-hero.webp', pos: '50% 60%', title: tr('jn.cta', 'Need a hand?'), lead: tr('jn.ctap', 'Our team answers any question.'), ctas: `<a class="btn btn-brand" href="/shop/contact/">${tr('jn.ctab', 'Contact us')}</a>` });
 };
 page(render, () => $('#jt')!.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-t]'); if (!b) return; tab = b.dataset.t as Tab;
