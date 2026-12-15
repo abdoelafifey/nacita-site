@@ -66,7 +66,7 @@
 .conote{font-size:13px;color:var(--t2);text-align:center;line-height:1.5;margin-top:-6px}
 .sum .demo{align-items:flex-start;line-height:1.5;border-top:1px dashed var(--line);padding-top:12px}.sum .demo .ic{margin-top:1px;flex:none}
 /* You may also like */
-.crec{margin-top:88px}
+.crec{margin-top:72px}
 .crec-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.crec-h .h3{font-size:36px}
 .crec-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 /* optional account after the order */
@@ -78,4 +78,5 @@
 .accb.ok{flex-direction:row;align-items:center;gap:14px}.accb.ok .ai{background:#E6F6EC}.accb.ok .ai .ic{color:var(--brand-d);stroke-width:3}
 .accno{margin-top:18px;font-size:14px;color:var(--t2)}
 @media (max-width:1100px){.crec-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.crec{margin-top:56px}.crec-h{margin-bottom:18px}.crec-h .h3{font-size:26px}.crec-g{gap:12px}.crec-g .pc{border-radius:16px}.accb .aa .btn{width:100%}.accb .aa{justify-content:center}}
+@media (max-width:640px){.crec{margin-top:40px}.crec-h{margin-bottom:18px}.crec-h .h3{font-size:26px}.crec-g{gap:12px}.crec-g .pc{border-radius:16px}.accb .aa .btn{width:100%}.accb .aa{justify-content:center}}
+.bsel .fl{font-size:13px;font-weight:600;color:var(--t2)}

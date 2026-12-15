@@ -7,7 +7,7 @@ import { reduce } from './motion';
 reg({
   'ck.home': 'الرئيسية', 'ck.cart': 'السلة',
   'ck.empty': 'سلتك فاضية لسه', 'ck.emptyp': 'اختار إطارات أو بطارية، وهنركّبها لك في الفرع أو في بيتك.', 'ck.shop': 'تسوّق الإطارات', 'ck.bat': 'شوف البطاريات',
-  'ck.title': 'سلتك', 'ck.items': 'منتج', 'ck.rm': 'إزالة', 'ck.each': 'للقطعة', 'ck.free': 'إطار مجانًا', 'ck.nudge': 'ضيف إطار كمان والرابع مجانًا',
+  'ck.title': 'سلتك', 'ck.items': 'منتجات', 'ck.item1': 'منتج', 'ck.rm': 'إزالة', 'ck.each': 'للقطعة', 'ck.free': 'إطار مجانًا', 'ck.nudge': 'ضيف إطار كمان والرابع مجانًا',
   'ck.fitq': 'فين هتركّب؟', 'ck.fitp': 'اختار مكان التركيب وميعادك هنا، وبعدها كمّل للدفع.', 'ck.f.branch': 'في أحد فروعنا', 'ck.f.branchp': 'فحص مجاني مع التركيب', 'ck.f.home': 'في بيتك', 'ck.f.homep': 'الورشة المتنقلة بتوصلك', 'ck.f.none': 'توصيل بس', 'ck.f.nonep': 'من غير تركيب', 'ck.pick': 'اختر الفرع',
   'ck.cont': 'كمّل تسوّق',
   'ck.sum': 'ملخص الطلب', 'ck.worth': 'قيمة المنتجات', 'ck.save': 'وفّرت', 'ck.ship': 'التوصيل والتركيب', 'ck.shipco': 'بيتحسب في صفحة الدفع', 'ck.incl': 'شامل الضريبة', 'ck.total': 'الإجمالي',
@@ -55,20 +55,20 @@ function fitCard() {
   const o = (k: string, ic: string, t: string, s: string) => `<label class="fo${m === k ? ' on' : ''}"><input type="radio" name="fit" value="${k}"${m === k ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="ft"><b>${t}</b><small>${s}</small></span><i></i></label>`;
   const when = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]));
   const det = m === 'branch'
-    ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="lab">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>${when}`
+    ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="fl">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>${when}`
     : m === 'home'
       ? `${areaSelect(errs.harea)}${when}<p class="hint"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.addrnote', 'You will add your full address at checkout.')}</p>`
       : `<p class="hint"><svg class="ic"><use href="#i-truck"></use></svg>${tr('ck.delnote', 'You will add the delivery address at checkout, where the shipping fee is shown before you pay.')}</p>`;
   const car = `<div class="carrow"><svg class="ic"><use href="#i-car"></use></svg><span><small>${tr('ck.car', 'Your car')}</small><b>${c ? esc(carName(c, isAr())) : tr('ck.carp', 'So we can check it fits')}</b></span><button type="button" data-act="chcar">${c ? tr('ck.chcar', 'Change') : tr('ck.addcar', 'Add your car')}</button></div>`;
   return `<div class="card fitc"><div class="fh"><h3>${tr('ck.fitq', 'Where do you want it fitted?')}</h3><p>${tr('ck.fitp', 'Pick where and when here, then go to checkout.')}</p></div><div class="fopts">${o('branch', 'i-pin', tr('ck.f.branch', 'At a NACITA branch'), tr('ck.f.branchp', 'Free inspection with fitting'))}${o('home', 'i-van', tr('ck.f.home', 'At home'), tr('ck.f.homep', 'The Mobile Workshop comes to you'))}${o('none', 'i-truck', tr('ck.f.none', 'Delivery only'), tr('ck.f.nonep', 'No fitting'))}</div>
-<div class="fdet">${m === 'none' ? '' : `<span class="lab">${tr('ck.when', 'Appointment')}</span>`}${det}</div>${car}</div>`;
+<div class="fdet">${det}</div>${car}</div>`;
 }
 /** "You may also like": items not in the cart, other categories first so they add to the order. */
 function recs() {
   const inCart = new Set(cart.get().map((i) => i.id));
   const cats = new Set(cart.totals().lines.map((l) => l.p.cat));
   const pool = products.filter((p) => !inCart.has(p.id) && p.img);
-  const score = (p: Product) => (cats.has(p.cat) ? 0 : 2) + (fits(p) === true ? 3 : 0) + (p.deal ? 1 : 0) + (p.tag === 'best' ? 1 : 0);
+  const score = (p: Product) => (cats.has(p.cat) ? 0 : 5) + (fits(p) === true ? 3 : 0) + (p.deal ? 1 : 0) + (p.tag === 'best' ? 1 : 0);
   const out: Product[] = []; const used = new Set<string>();
   for (const p of [...pool].sort((a, b) => score(b) - score(a))) { if (out.length >= 4) break; if (used.has(p.cat) && out.length < 3) continue; out.push(p); used.add(p.cat); }
   for (const p of pool) { if (out.length >= 4) break; if (!out.includes(p)) out.push(p); }
@@ -79,7 +79,7 @@ function cartView() {
   const t = cart.totals();
   if (!t.lines.length) return `<div class="empty"><svg class="ic"><use href="#i-cart"></use></svg><h1>${tr('ck.empty', 'Your cart is empty')}</h1><p>${tr('ck.emptyp', 'Pick tires or a battery and we will fit them for you.')}</p><div><a class="btn btn-brand" href="/shop/products/?c=tires">${tr('ck.shop', 'Shop tires')}</a><a class="btn btn-out" href="/shop/products/?c=bat">${tr('ck.bat', 'See batteries')}</a></div></div>${recs()}`;
   const nudge = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);
-  return `<div class="ck-grid"><div class="main"><div class="hd2"><h1 class="h3">${tr('ck.title', 'Your cart')}</h1><span>${cart.count()} ${tr('ck.items', 'items')}</span></div>${nudge ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('ck.nudge', 'Add one more tire and the 4th is free')}</span>` : ''}
+  return `<div class="ck-grid"><div class="main"><div class="hd2"><h1 class="h3">${tr('ck.title', 'Your cart')}</h1><span>${cart.count()} ${cart.count() === 1 ? tr('ck.item1', 'item') : tr('ck.items', 'items')}</span></div>${nudge ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('ck.nudge', 'Add one more tire and the 4th is free')}</span>` : ''}
 <div class="lines">${t.lines.map((l) => `<div class="ln2" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ltr">${esc(lineSpec(l.p))}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('ck.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('ck.free', 'free tire')}</span>` : `<small>${l.unit === 0 ? '' : money(l.unit) + ' ' + tr('ck.each', 'each')}</small>`}</div></div>`).join('')}</div>
 ${fitCard()}<div class="nav2"><a class="tlink" href="/shop/products/?c=tires"><svg class="ic"><use href="#i-chevl"></use></svg><span>${tr('ck.cont', 'Continue shopping')}</span></a></div></div>${summary(t)}</div>${recs()}`;
 }
