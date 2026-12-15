@@ -193,9 +193,16 @@ document.addEventListener('keydown', (e) => {
 let sts: ScrollTrigger[] = [];
 function after() {
   sts.forEach((s) => s.kill()); sts = [];
-  $$('.mwt-l li').forEach((li, n) => sts.push(ScrollTrigger.create({ trigger: li, start: 'top 58%', end: 'bottom 58%', onToggle: (s) => { if (s.isActive) setStep(n); } })));
   const l = $('.mwt-lw');
-  if (l) sts.push(ScrollTrigger.create({ trigger: l, start: 'top 58%', end: 'bottom 58%', onUpdate: (s) => l.style.setProperty('--lp', s.progress.toFixed(3)) }));
+  if (!l) return;
+  // One trigger for the whole list: the step is the last one whose top has passed the 58% line, so a fast scroll never skips a step.
+  const sync = (p: number) => {
+    l.style.setProperty('--lp', p.toFixed(3));
+    const y = innerHeight * 0.58; let n = 0;
+    $$('.mwt-l li').forEach((li, i) => { if (li.getBoundingClientRect().top <= y) n = i; });
+    if (n !== step) setStep(n);
+  };
+  sts.push(ScrollTrigger.create({ trigger: l, start: 'top 58%', end: 'bottom 58%', onUpdate: (s) => sync(s.progress), onRefresh: (s) => sync(s.progress) }));
 }
 
 const render = () => hero({ v: 'ink', aside: `<div class="xmedia"><img src="/img/f/mw-van.webp" alt="" style="object-position:50% 50%" fetchpriority="high"/></div>${checker()}`, crumbs: [[tr('x.home', 'Home'), '/shop/'], [tr('mw.crumb', 'Mobile Workshop')]], title: tr('mw.h', 'The workshop<br>comes to you.'), lead: tr('mw.p', 'Tire fitting, battery and oil changes at your home or office, without losing your day.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${ic('cal')}${tr('mw.bo', 'Book online')}</a><a class="btn btn-ghost" href="https://wa.me/" target="_blank" rel="noopener">${ic('chat')}${tr('mw.wa', 'WhatsApp your location')}</a><a class="btn btn-ghost" href="tel:19725">${ic('phone')}${tr('mw.call', 'Call 19725')}</a>` })
