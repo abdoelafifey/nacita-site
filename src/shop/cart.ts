@@ -18,14 +18,18 @@ reg({
   'ck.rec': 'ممكن يعجبك كمان', 'ck.recall': 'تسوّق الكل',
   'ck.ok': 'تم استلام طلبك', 'ck.okp': 'هنكلّمك عشان نأكد الميعاد. رقم طلبك:', 'ck.okp2': 'هنبعتلك رسالة لما طلبك يخرج. رقم طلبك:', 'ck.track': 'تتبّع الطلب', 'ck.sumry': 'تفاصيل الطلب', 'ck.when2': 'الموعد', 'ck.area': 'المنطقة',
   'ck.visit': 'رسوم الزيارة', 'ck.areap': 'اختار منطقتك وهتظهر رسوم الزيارة',
-  'ck.acc.h': 'احفظ عربيتك وبياناتك للمرة الجاية', 'ck.acc.p': 'هنعملك حساب بالبيانات اللي كتبتها في الطلب، من غير باسورد. لما تدخل، هنبعتلك كود على موبايلك.',
+  'ck.acc.h': 'احفظ عربيتك وبياناتك للمرة الجاية', 'ck.acc.p': 'من غير باسورد. هنبعتلك كود على إيميلك تأكد بيه إنه إيميلك، وبنفس الطريقة بتدخل كل مرة.',
+  'ck.acc.em': 'الإيميل', 'ck.acc.send': 'ابعتلي الكود', 'ck.acc.emerr': 'اكتب إيميل صحيح',
+  'ck.acc.ch': 'اكتب الكود اللي وصلك', 'ck.acc.cp': 'بعتنا كود من 6 أرقام على', 'ck.acc.code': 'الكود', 'ck.acc.conf': 'أكّد وافتح حسابي',
+  'ck.acc.cerr': 'الكود 6 أرقام', 'ck.acc.chg': 'غيّر الإيميل', 'ck.acc.rs': 'ابعت الكود تاني', 'ck.acc.rsin': 'تقدر تطلب كود تاني بعد', 'ck.acc.sec': 'ث',
+  'ck.acc.sent': 'بعتنالك كود جديد', 'ck.acc.spam': 'مش لاقيه؟ بص في الـ Spam.', 'ck.acc.demo': 'نسخة تجريبية: أي 6 أرقام هتشتغل.',
   'ck.acc.b1': 'عربيتك محفوظة، فتشوف على طول إيه اللي يركب عليها', 'ck.acc.b2': 'عروض على قد عربيتك واحتياجاتها', 'ck.acc.b3': 'طلباتك ومواعيدك في مكان واحد',
   'ck.acc.go': 'اعمل حسابي', 'ck.acc.no': 'مش دلوقتي', 'ck.acc.ok': 'حسابك جاهز', 'ck.acc.okp': 'طلبك وعربيتك محفوظين في حسابك.', 'ck.acc.okp2': 'طلبك محفوظ في حسابك. ضيف عربيتك في أي وقت عشان تشوف اللي يركب عليها.', 'ck.acc.soon': 'تقدر تعمل حسابك بعدين من صفحة طلبك.',
 });
 
 
 /** One cart page: items, fitting and appointment, then Checkout (Shopify checkout in the live store). */
-let done = false, acc: 'ask' | 'ok' | 'no' = 'ask';
+let done = false, acc: 'ask' | 'code' | 'ok' | 'no' = 'ask', accEmail = '', accErr = '', accWait = 0, accTimer = 0;
 let orderNo = '';
 type Form = { date: string; slot: string };
 const f: Form = { date: '', slot: '' };
@@ -90,10 +94,32 @@ function accBlock() {
   const c = mycar.get();
   if (acc === 'ok') return `<div class="card accb ok"><span class="ai"><svg class="ic"><use href="#i-check"></use></svg></span><div><h3>${tr('ck.acc.ok', 'Your account is ready')}</h3><p>${c ? tr('ck.acc.okp', 'Your order and car are saved in your account.') : tr('ck.acc.okp2', 'Your order is saved in your account. Add your car anytime to see what fits.')}</p></div></div>`;
   if (acc === 'no') return `<p class="accno">${tr('ck.acc.soon', 'You can create your account later from your order page.')}</p>`;
-  return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.h', 'Save your car and details for next time')}</h3><p>${tr('ck.acc.p', 'We make your account from the details you just entered. No password: we text a code to your mobile when you sign in.')}</p></div></div>
+  if (acc === 'code') return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.ch', 'Enter the code we sent you')}</h3><p>${tr('ck.acc.cp', 'We sent a 6-digit code to')} <b class="ltr">${esc(accEmail)}</b></p></div></div>
+<form class="accf" data-accform="code" novalidate><label class="fd${accErr ? ' bad' : ''}"><span>${tr('ck.acc.code', 'Code')}</span><input class="otp ltr" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-describedby="accdemo"/>${accErr ? `<em>${accErr}</em>` : ''}</label><button class="btn btn-brand" type="submit">${tr('ck.acc.conf', 'Confirm and open my account')}</button></form>
+<p class="accmeta">${accWait > 0 ? `<span>${tr('ck.acc.rsin', 'You can ask for a new code in')} <b data-accwait>${accWait}</b> ${tr('ck.acc.sec', 's')}</span>` : `<button class="tlink" type="button" data-accdo="resend">${tr('ck.acc.rs', 'Send the code again')}</button>`}<button class="tlink" type="button" data-accdo="change">${tr('ck.acc.chg', 'Change email')}</button></p>
+<p class="cknote" id="accdemo">${tr('ck.acc.spam', "Can't find it? Check your spam folder.")} ${tr('ck.acc.demo', 'Prototype: any 6 digits work.')}</p></div>`;
+  return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.h', 'Save your car and details for next time')}</h3><p>${tr('ck.acc.p', "No password. We email you a code to confirm it's you, and you sign in the same way every time.")}</p></div></div>
 <ul>${c ? `<li><svg class="ic"><use href="#i-car"></use></svg><span>${tr('ck.acc.b1', 'Your car is saved, so you see what fits right away')}<b class="ltr">${esc(carName(c, isAr()))}</b></span></li>` : `<li><svg class="ic"><use href="#i-car"></use></svg><span>${tr('ck.acc.b1', 'Your car is saved, so you see what fits right away')}</span></li>`}<li><svg class="ic"><use href="#i-tag"></use></svg><span>${tr('ck.acc.b2', 'Offers picked for your car')}</span></li><li><svg class="ic"><use href="#i-cal"></use></svg><span>${tr('ck.acc.b3', 'Your orders and bookings in one place')}</span></li></ul>
-<div class="aa"><button class="btn btn-brand" type="button" data-acc="ok">${tr('ck.acc.go', 'Create my account')}</button><button class="tlink btnl" type="button" data-acc="no">${tr('ck.acc.no', 'Not now')}</button></div></div>`;
+<form class="accf" data-accform="email" novalidate><label class="fd${accErr ? ' bad' : ''}"><span>${tr('ck.acc.em', 'Email')}</span><input class="ltr" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com" value="${esc(accEmail)}"/>${accErr ? `<em>${accErr}</em>` : ''}</label><button class="btn btn-brand" type="submit">${tr('ck.acc.send', 'Send me the code')}</button></form>
+<div class="aa"><button class="tlink btnl" type="button" data-acc="no">${tr('ck.acc.no', 'Not now')}</button></div></div>`;
 }
+function accTick() {
+  clearInterval(accTimer); accWait = 30;
+  accTimer = window.setInterval(() => { accWait--; const w = $('[data-accwait]'); if (accWait <= 0) { clearInterval(accTimer); if (acc === 'code') { const v = $<HTMLInputElement>('.otp')?.value ?? ''; render(); const o = $<HTMLInputElement>('.otp'); if (o) o.value = v; } } else if (w) w.textContent = String(accWait); }, 1000);
+}
+document.addEventListener('submit', (e) => {
+  const fm = (e.target as Element).closest<HTMLFormElement>('[data-accform]'); if (!fm) return; e.preventDefault();
+  if (fm.dataset.accform === 'email') {
+    const v = (fm.elements.namedItem('email') as HTMLInputElement).value.trim(); accEmail = v;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { accErr = tr('ck.acc.emerr', 'Enter a valid email'); render(); $<HTMLInputElement>('[data-accform] input')?.focus(); return; }
+    accErr = ''; acc = 'code'; accTick(); render(); $<HTMLInputElement>('.otp')?.focus();
+  } else {
+    const v = (fm.elements.namedItem('code') as HTMLInputElement).value.replace(/\D/g, '');
+    if (v.length !== 6) { accErr = tr('ck.acc.cerr', 'The code is 6 digits'); render(); const o = $<HTMLInputElement>('.otp'); if (o) { o.value = v; o.focus(); } return; }
+    accErr = ''; clearInterval(accTimer); acc = 'ok'; render(); say(tr('ck.acc.ok', 'Your account is ready'));
+  }
+});
+document.addEventListener('input', (e) => { const o = e.target as HTMLInputElement; if (o.matches?.('.otp')) o.value = o.value.replace(/\D/g, '').slice(0, 6); });
 function doneView() {
   const t = snap!; const m = snapMode; const d = f.date ? fmtD(new Date(f.date), { weekday: 'long', day: 'numeric', month: 'long' }) : '';
   const sl = slots.find((s) => s[0] === f.slot); const sltxt = sl ? (isAr() ? sl[3] : sl[2]) : '';
@@ -130,10 +156,11 @@ document.addEventListener('click', (e) => {
   const q = t.closest<HTMLElement>('.ln2 [data-q]'); if (q) { const id = q.closest<HTMLElement>('.ln2')!.dataset.id!; const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); return; }
   if (t.closest('.ln2 [data-rm]')) { cart.remove(t.closest<HTMLElement>('.ln2')!.dataset.id!); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }
-  const a = t.closest<HTMLElement>('[data-acc]'); if (a) { acc = a.dataset.acc as 'ok' | 'no'; render(); if (acc === 'ok') say(tr('ck.acc.ok', 'Your account is ready')); return; }
+  const a = t.closest<HTMLElement>('[data-acc]'); if (a) { acc = 'no'; accErr = ''; clearInterval(accTimer); render(); return; }
+  const ad = t.closest<HTMLElement>('[data-accdo]'); if (ad) { accErr = ''; if (ad.dataset.accdo === 'change') { acc = 'ask'; clearInterval(accTimer); render(); $<HTMLInputElement>('[data-accform] input')?.focus(); } else { accTick(); render(); say(tr('ck.acc.sent', 'We sent you a new code')); $<HTMLInputElement>('.otp')?.focus(); } return; }
   if (t.closest('[data-checkout]')) {
     if (!validate()) { render(); $('.fitc .bad')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    snap = cart.totals(); snapFee = visitFee(); snapMode = fit(); orderNo = 'NA-' + Math.floor(100000 + Math.random() * 900000); done = true; acc = 'ask'; cart.clear(); render(true); scrollTo({ top: 0 });
+    snap = cart.totals(); snapFee = visitFee(); snapMode = fit(); orderNo = 'NA-' + Math.floor(100000 + Math.random() * 900000); done = true; acc = 'ask'; accErr = ''; clearInterval(accTimer); cart.clear(); render(true); scrollTo({ top: 0 });
   }
 });
 document.addEventListener('change', (e) => {
