@@ -33,11 +33,21 @@
 .fo.on>i{box-shadow:inset 0 0 0 6px var(--brand)}
 .fo .pick{align-self:flex-start;margin-top:6px;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--brand-d)}
 /* client comment 13: old battery trade-in choice */
-.trade{padding-top:4px}.trade h4{font-size:15px;font-weight:600;margin-bottom:2px}
-.tro .fp{font-weight:700;font-size:16px;white-space:nowrap}
-.tro.on .fi{background:#E6F6EC}.tro.on .fi .ic{color:var(--brand-d)}
-.trade .trn{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--t2);line-height:1.55;margin-top:2px}.trade .trn .ic{font-size:16px;flex:none;margin-top:2px}
-@media (max-width:560px){.tro{gap:12px;padding:12px 14px}.tro .fi{width:36px;height:36px}.tro .fp{font-size:15px}}
+.trade{display:flex;flex-direction:column;gap:10px}
+.trsw{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .25s,background .25s}
+.trsw:hover{border-color:#C9CEC8}.trsw:has(input:checked){border-color:var(--ink)}
+.trsw .fi{width:40px;height:40px;border-radius:12px;background:var(--subtle);display:grid;place-items:center;flex:none}.trsw .fi .ic{font-size:19px}
+.trsw:has(input:checked) .fi{background:#E6F6EC}.trsw:has(input:checked) .fi .ic{color:var(--brand-d)}
+.trsw .ft{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.trsw .ft b{font-size:15px;font-weight:600}.trsw .ft small{font-size:13.5px;color:var(--t2)}.trsw .ft small .ltr,.trsw .ft small .egp-ar{display:inline;font-weight:600;color:var(--ink)}
+.trsw input{position:absolute;opacity:0;pointer-events:none}
+.trsw i{width:42px;height:24px;border-radius:12px;background:#CBD0CA;position:relative;transition:background .25s;flex:none}
+.trsw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+[dir=rtl] .trsw i::after{left:auto;right:3px}
+.trsw input:checked+i{background:var(--brand)}.trsw input:checked+i::after{transform:translateX(18px)}[dir=rtl] .trsw input:checked+i::after{transform:translateX(-18px)}
+.trsw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.trade .trn{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--t2);line-height:1.55}.trade .trn .ic{font-size:16px;flex:none;margin-top:2px}
+.price .trl{display:block;width:100%;font-size:14px;font-weight:500;color:var(--t2);margin-top:2px}.price .trl.on{color:var(--brand-d)}.price .trl b{font-size:14px;letter-spacing:0;line-height:inherit;font-weight:600;white-space:nowrap}.price .trl b .ltr,.price .trl b .egp-ar{display:inline}
+@media (max-width:560px){.trsw{gap:12px;padding:12px 14px}.trsw .fi{width:36px;height:36px}}
 .buyrow{display:flex;gap:10px;align-items:center;padding-top:8px;flex-wrap:wrap}
 .qty{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px;height:56px}
 .qty button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:background .2s}.qty button:hover{background:var(--subtle)}.qty .ic{font-size:18px}
@@ -187,7 +197,7 @@
   .rel-g .pi .pfx{margin-top:2px}.rel-g .pi .fact.prd{font-size:10.5px;padding:3px 6px;gap:3px}.rel-g .pi .fact.prd .ic{font-size:10px}
   .rel-g .pr b{font-size:16px}.rel-g .pr s{font-size:12px}
   .rel-g .pi .sv{font-size:11px}
-  .rel-g .trp .tl,.rel-g .trp .t2{font-size:11px}.rel-g .trp .tl .ic{font-size:11px}.rel-g .trp{padding-top:6px}
+  .rel-g .trs{font-size:11.5px;padding:6px 8px;gap:6px}
   .rel-g .pa{padding:8px 12px 12px;flex-direction:column;gap:6px}
   .rel-g .pa .buy{display:none}
   .rel-g .pa .add{width:100%;justify-content:center;background:var(--brand);color:var(--deep);border-color:var(--brand)}

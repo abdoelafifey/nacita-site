@@ -17,7 +17,7 @@ reg({
   'ck.co': 'إتمام الشراء', 'ck.conote': 'العنوان والدفع في الخطوة الجاية: بطاقة أو تقسيط بنكي أو تطبيقات التقسيط.', 'ck.demo': 'نسخة تجريبية: في المتجر الحقيقي الزرار ده بيفتح صفحة الدفع على Shopify.',
   'ck.rec': 'ممكن يعجبك كمان', 'ck.recall': 'تسوّق الكل',
   'ck.ok': 'تم استلام طلبك', 'ck.okp': 'هنكلّمك عشان نأكد الميعاد. رقم طلبك:', 'ck.okp2': 'هنبعتلك رسالة لما طلبك يخرج. رقم طلبك:', 'ck.track': 'تتبّع الطلب', 'ck.sumry': 'تفاصيل الطلب', 'ck.when2': 'الموعد', 'ck.area': 'المنطقة',
-  'ck.old': 'هسلّم بطاريتي القديمة', 'ck.oldeach': 'للبطارية', 'ck.trade': 'تسليم البطارية القديمة', 'ck.oldtag': 'مع تسليم البطارية القديمة',
+  'ck.old': 'سلّم بطاريتك القديمة', 'ck.oldeach': 'للبطارية', 'ck.trade': 'تسليم البطارية القديمة', 'ck.oldtag': 'مع تسليم القديمة',
   'ck.oldnone': 'تسليم البطارية القديمة بيتم وقت التركيب. اختار التركيب في الفرع أو في البيت، أو شيل علامة «هسلّم بطاريتي القديمة».', 'ck.oldhand': 'جهّز بطاريتك القديمة، هنستلمها وقت تركيب الجديدة.',
   'ck.visit': 'رسوم الزيارة', 'ck.areap': 'اختار منطقتك وهتظهر رسوم الزيارة',
   'ck.acc.h': 'احفظ عربيتك وبياناتك للمرة الجاية', 'ck.acc.p': 'من غير باسورد. هنبعتلك كود على إيميلك تأكد بيه، وبنفس الطريقة هتدخل كل مرة.',
@@ -49,7 +49,7 @@ const thumb = (l: ReturnType<typeof cart.totals>['lines'][number]) => `<span cla
 type TLine = ReturnType<typeof cart.totals>['lines'][number];
 /** Client comment 13: a battery line notes the old battery trade-in. */
 const oldTag = (l: TLine) => (l.old ? `<small class="ot"><svg class="ic"><use href="#i-swap"></use></svg>${tr('ck.oldtag', 'With your old battery')}</small>` : '');
-const oldTick = (l: TLine) => (tradeOff(l.p) ? `<label class="oldb"><input type="checkbox" data-old${l.old ? ' checked' : ''}/><i><svg class="ic"><use href="#i-check"></use></svg></i><span>${tr('ck.old', 'I will hand in my old battery')} <b>− ${money(tradeOff(l.p))}</b>${l.qty > 1 ? ` <small>${tr('ck.oldeach', 'each')}</small>` : ''}</span></label>` : '');
+const oldTick = (l: TLine) => (tradeOff(l.p) ? `<label class="oldb"><input type="checkbox" data-old${l.old ? ' checked' : ''}/><i></i><span>${tr('ck.old', 'Hand in your old battery')} <b>− ${money(tradeOff(l.p))}</b>${l.qty > 1 ? ` <small>${tr('ck.oldeach', 'each')}</small>` : ''}</span></label>` : '');
 const tradeRow = (t: ReturnType<typeof cart.totals>) => (t.trade > 0 ? `<div class="sv"><dt>${tr('ck.trade', 'Old battery trade-in')}</dt><dd>− ${money(t.trade)}</dd></div>` : '');
 function summary(t = cart.totals()) {
   const m = fit(), a = areaOf();

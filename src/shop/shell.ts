@@ -30,7 +30,7 @@ export const ar: Record<string, string> = {
   'mc.t': 'سلتك', 'mc.note': 'مكان التركيب وميعاده بتختارهم في السلة. رسوم التوصيل بتظهر قبل ما تدفع.', 'mc.go': 'اذهب للسلة', 'ct.sub': 'الإجمالي الفرعي',
   'mycar.eye': 'سيارتي', 'mycar.t': 'ضيف سيارتك', 'mycar.p': 'هنعرض لك الإطارات والبطاريات والزيت المناسبة لسيارتك بس. وبتتحفظ على جهازك.', 'mycar.save': 'احفظ السيارة',
   // product cards (shared)
-  'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.old': 'مع تسليم بطاريتك القديمة', 'p.noold': 'من غير تسليم القديمة', 'mc.old': 'مع تسليم البطارية القديمة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
+  'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.old': 'مع بطاريتك القديمة', 'p.noold': 'من غير تسليم القديمة', 'mc.old': 'تسليم البطارية القديمة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
   'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا', 'o.italy': '· إيطاليا', 'o.france': '· فرنسا', 'o.japan': '· اليابان', 'o.germany': '· ألمانيا', 'o.korea': '· كوريا', 'o.uk': '· بريطانيا', 'o.taiwan': '· تايوان',
   'w.3y': 'ضمان 3 سنين', 'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر', 'p.prod': 'الإنتاج:', 'p.sku': 'كود المنتج',
 };
@@ -86,7 +86,9 @@ const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.st
 
 export type Line = { id: string; qty: number; old?: boolean };
 /** Client comment 13: the shopper's last choice on handing in an old battery. Default: yes. */
-export const oldBat = { get: () => read<boolean>('nacita-oldbat', true), set: (v: boolean) => write('nacita-oldbat', v) };
+export const oldBat = { get: () => read<boolean>('nacita-oldbat', true), set: (v: boolean) => { write('nacita-oldbat', v); dispatchEvent(new Event('oldbatchange')); } };
+/** Price as the shopper sees it: a battery follows the old-battery choice. */
+export const shownPrice = (p: Product) => (oldBat.get() ? withOld(p) : sale(p));
 const lineOld = (p: Product, l: Line) => tradeOff(p) > 0 && (l.old ?? true);
 export const cart = {
   get: (): Line[] => read<Line[]>('nacita-cart', []).filter((l) => byId(l.id)),
@@ -259,7 +261,7 @@ ${rc.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.recent', 'Recent searc
   function paintTyped(q: string) {
     const sz = sizeOf(q); const list = findProducts(q); const shown = list.slice(0, 5);
     const head = sz ? row(sizeUrl(sz), 'i-tire', `${tr('sp.insize', 'Tires in size')} <span class="ltr">${sz}</span>`, nProd(list.length), ' sp-hit') : '';
-    const items = shown.map((p) => `<a class="sp-p" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/><span class="sp-t"><small>${esc(p.brand.toUpperCase())}</small><b class="ltr">${esc(lineName(p))}</b><small class="${specDir(p)}">${esc(lineSpec(p))}</small></span><span class="sp-z">${money(sale(p))}</span></a>`).join('');
+    const items = shown.map((p) => `<a class="sp-p" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/><span class="sp-t"><small>${esc(p.brand.toUpperCase())}</small><b class="ltr">${esc(lineName(p))}</b><small class="${specDir(p)}">${esc(lineSpec(p))}</small></span><span class="sp-z">${money(shownPrice(p))}</span></a>`).join('');
     const none = !list.length ? `<div class="sp-none"><b>${tr('sp.none', 'No products match')} <span class="ltr">${esc(q)}</span></b><p>${tr('sp.tryhint', 'Try a tire size like 205/55 R16, a brand, or find what fits your car.')}</p><div class="sp-l">${row('/shop/?tab=tires&find=car#console', 'i-car', tr('sp.bycar', 'Tires by car'), tr('mf.carp', 'Make, model and year'))}</div></div>` : '';
     const all = list.length ? `<a class="sp-all" href="${sz ? sizeUrl(sz) : qUrl(q)}" data-q="${esc(q)}">${tr('sp.all', 'See all results for')} <span class="ltr">${esc(q)}</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>` : '';
     pan.innerHTML = `<div class="sp-w">${head ? `<div class="sp-l">${head}</div>` : ''}${shown.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.prodh', 'Products')}</p><div class="sp-ps">${items}</div></div>` : ''}${none}${all}</div>`;
@@ -540,11 +542,19 @@ export function fits(p: Product): boolean | null {
   return null;
 }
 export const stars = (n: number) => `<span class="stars" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg class="ic${i + 1 <= Math.round(n) ? ' on' : ''}"><use href="#i-star"></use></svg>`).join('')}</span>`;
-/** Client comment 13: batteries show two labelled prices, with and without handing in the old battery. */
+/** Client comment 13 (as on Nahla's reference, Battireo): one switch on the card, "With your old battery", and one price that follows it. */
+const tradePrice = (p: Product) => `<b>${money(shownPrice(p))}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}`;
 function tradePrices(p: Product) {
-  const strike = p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : '';
-  return `<div class="trp"><span class="tl"><svg class="ic"><use href="#i-swap"></use></svg>${tr('p.old', 'With your old battery')}</span><div class="pr"><b>${money(withOld(p))}</b>${strike}</div><span class="t2"><span>${tr('p.noold', 'Without old battery')}</span><b>${money(sale(p))}</b></span></div><span class="sv">${tr('p.vat', 'inc. VAT')}</span>`;
+  const on = oldBat.get();
+  return `<label class="trs"><input type="checkbox" data-oldbat${on ? ' checked' : ''}/><i></i><span>${tr('p.old', 'With your old battery')} <b>−${money(tradeOff(p))}</b></span></label><div class="pr" data-trp="${p.id}">${tradePrice(p)}</div><span class="sv">${tr('p.vat', 'inc. VAT')}</span>`;
 }
+/** Flip the old-battery choice anywhere: every battery card on the page follows. */
+document.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.matches?.('[data-oldbat]')) oldBat.set(i.checked); });
+addEventListener('oldbatchange', () => {
+  const on = oldBat.get();
+  document.querySelectorAll<HTMLInputElement>('[data-oldbat]').forEach((i) => { i.checked = on; });
+  document.querySelectorAll<HTMLElement>('[data-trp]').forEach((d) => { const p = byId(d.dataset.trp!); if (p) d.innerHTML = tradePrice(p); });
+});
 export function cardHTML(p: Product) {
   const tag = p.tag ? `<span class="bdg ${tagCls[p.tag]}">${tr(tagKey[p.tag][0], tagKey[p.tag][1])}</span>` : '';
   const off = p.deal ? `<span class="bdg deal ltr">-25%</span>` : "";
@@ -598,7 +608,7 @@ export function paintCartUI() {
     $('.mc-f', mcd)!.hidden = true; $('#mcShip')!.innerHTML = ''; return;
   }
   $('.mc-f', mcd)!.hidden = false;
-  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ${specDir(l.p)}">${esc(lineSpec(l.p))}</span>${l.old ? `<span class="oldt"><svg class="ic"><use href="#i-swap"></use></svg>${tr('mc.old', 'With your old battery')}</span>` : ''}<div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
+  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ${specDir(l.p)}">${esc(lineSpec(l.p))}</span>${l.old ? `<span class="oldt"><svg class="ic"><use href="#i-swap"></use></svg>${tr('mc.old', 'Old battery hand-in')} <b>−${money(l.trade)}</b></span>` : ''}<div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
   const sub = $('#mcSub')!; countTo(sub, t.total, (v) => money(v));
   // 4th tire free nudge
   const tires = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);

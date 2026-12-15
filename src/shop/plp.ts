@@ -1,5 +1,5 @@
 import './plp.css';
-import { $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, plainMoney, openCar, countTo, makeName, modelName, applyI18n, matchSearch } from './shell';
+import { $, $$, boot, shownPrice, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, plainMoney, openCar, countTo, makeName, modelName, applyI18n, matchSearch } from './shell';
 import { products, sale, isNewProd, NEW_MONTHS, type Cat, type Product } from './catalog';
 import { findModel, carName, fitSizes } from './cars';
 import { reduce, lockScroll } from './motion';
@@ -68,7 +68,7 @@ function base(skip?: string) {
     if (st.stock && p.stock !== 'in') return false;
     if (st.prem && p.tag !== 'prem') return false;
     if (st.best && p.tag !== 'best') return false;
-    if (st.max && sale(p) > st.max) return false;
+    if (st.max && shownPrice(p) > st.max) return false;
     if (st.size && p.size !== st.size) return false;
     if (skip !== 'brand' && st.brands.size && !st.brands.has(p.brand)) return false;
     if (skip !== 'type' && st.types.size && !(p.type && st.types.has(p.type))) return false;
@@ -85,7 +85,7 @@ function base(skip?: string) {
 }
 const sorters: Record<string, (a: Product, b: Product) => number> = {
   feat: (a, b) => (b.tag === 'best' ? 1 : 0) - (a.tag === 'best' ? 1 : 0) || b.reviews - a.reviews,
-  pa: (a, b) => sale(a) - sale(b), pd: (a, b) => sale(b) - sale(a),
+  pa: (a, b) => shownPrice(a) - shownPrice(b), pd: (a, b) => shownPrice(b) - shownPrice(a),
   disc: (a, b) => (b.deal ? b.list - sale(b) : 0) - (a.deal ? a.list - sale(a) : 0), rate: (a, b) => b.rating - a.rating,
   warr: (a, b) => b.warranty - a.warranty || sorters.feat(a, b),
   pnew: (a, b) => (a.made ?? 1e3) - (b.made ?? 1e3), pold: (a, b) => (b.made ?? -1) - (a.made ?? -1),

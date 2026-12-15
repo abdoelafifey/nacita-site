@@ -27,15 +27,18 @@
 .pc .pi .sv{font-size:13px;color:var(--t2)}
 .pc .sv .ltr{display:inline}
 .pc .pr s .ltr,.pc .pr s{font-size:15px;color:var(--t3);margin-inline-start:8px;font-weight:400;text-decoration:line-through}
-/* client comment 13: battery card, price with and without the old battery */
-.trp{display:flex;flex-direction:column;padding-top:10px}
-.trp .tl{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--brand-d);line-height:1.3}
-.trp .tl .ic{font-size:13px;stroke-width:2.2;flex:none}
-.trp .pr{padding-top:2px}
-.trp .t2{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--t2);line-height:1.35}
-.trp .t2 b{font-weight:600;color:var(--ink);white-space:nowrap}
-.trp+.sv{margin-top:2px}
-.mc-i .oldt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--brand-d);margin-top:2px}.mc-i .oldt .ic{font-size:13px;stroke-width:2.2}
+/* client comment 13: battery card, one switch "With your old battery" and one price that follows it */
+.trs{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border-radius:10px;background:var(--subtle);font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.3;cursor:pointer;width:fit-content;max-width:100%}
+.trs input{position:absolute;opacity:0;pointer-events:none}
+.trs i{width:30px;height:18px;border-radius:9px;background:#CBD0CA;position:relative;transition:background .25s;flex:none}
+.trs i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+[dir=rtl] .trs i::after{left:auto;right:2px}
+.trs input:checked+i{background:var(--brand)}.trs input:checked+i::after{transform:translateX(12px)}[dir=rtl] .trs input:checked+i::after{transform:translateX(-12px)}
+.trs input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.trs b{font-weight:600;color:var(--brand-d);white-space:nowrap}.trs b .ltr{display:inline}
+.trs input:not(:checked)~span b{color:var(--t3);text-decoration:line-through;font-weight:500}
+.trs+.pr{padding-top:8px}
+.mc-i .oldt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--brand-d);margin-top:2px}.mc-i .oldt .ic{font-size:13px;stroke-width:2.2}.mc-i .oldt b{font-weight:600;white-space:nowrap}.mc-i .oldt b .ltr{display:inline}
 
 /* mini cart */
 .mcd{position:fixed;inset:0;z-index:130;visibility:hidden}.mcd.open{visibility:visible}

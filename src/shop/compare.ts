@@ -1,6 +1,6 @@
 import './cart.css';
 import './compare.css';
-import { $, $$, boot, reg, tr, isAr, esc, gsap, onLang, setTitle, money, compare, cart, originTxt, addToCart, mycar, openCar, fits, prodTxt, branchIdx, branchLabel, stockAt, lineSpec, specDir } from './shell';
+import { $, $$, boot, reg, tr, isAr, esc, gsap, onLang, setTitle, money, compare, cart, oldBat, originTxt, addToCart, mycar, openCar, fits, prodTxt, branchIdx, branchLabel, stockAt, lineSpec, specDir } from './shell';
 import { byId, sale, withOld, tradeOff, SPEED_KMH, LOAD_KG, type Cat, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce } from './motion';
@@ -16,7 +16,7 @@ reg({
   'cp.batsz': 'مقاس البطارية', 'cp.batszp': 'نفس الكود المكتوب على بطاريتك الحالية',
   'cp.prod': 'تاريخ الإنتاج', 'cp.mo': 'القسط الشهري', 'cp.from': 'من', 'cp.permo': '/ الشهر', 'cp.mop': 'على 12 شهر · تقدير قبل الرسوم',
   'cp.fit': 'مناسب لعربيتي', 'cp.fitask': 'أضف عربيتك ونقولك أنهي واحد مناسب لها.', 'cp.addcar': 'أضف سيارتي', 'cp.fityes': 'مناسب', 'cp.fitno': 'مش مناسب',
-  'cp.old': 'مع تسليم بطاريتك القديمة', 'cp.oldp': 'لما تسلّم بطاريتك القديمة', 'cp.noold': 'من غير تسليم القديمة',
+  'cp.old': 'مع بطاريتك القديمة', 'cp.oldp': 'تسليم البطارية القديمة', 'cp.noold': 'من غير تسليم القديمة', 'cp.oldin': 'متخصومة من السعر', 'cp.oldout': 'مقفولة',
   'cp.avail': 'التوفر', 'cp.at': 'متاح في', 'cp.pickb': 'اختار فرعك', 'cp.chg': 'غيّر الفرع', 'cp.out': 'خلص من الفرع ده',
 });
 let diff = false, cat: Cat = 'tires';
@@ -31,7 +31,9 @@ const kgTxt = (p: Product) => { const k = LOAD_KG[p.load!]; return `<span class=
 const kmhTxt = (p: Product) => { const k = SPEED_KMH[p.speed!]; return `<span class="cvv"><b>${k ? (isAr() ? `${tr('cp.upto', 'up to')} ${k} ${tr('cp.kmh', 'km/h')}` : `<span class="ltr">up to ${k} km/h</span>`) : '—'}</b><small>${tr('cp.speedi', 'Speed rating')} <span class="ltr">${p.speed}</span></small></span>`; };
 const batSz = (p: Product) => `<span class="cvv"><b class="ltr">${esc(p.code ?? '')}</b><small>${tr('cp.batszp', 'Same code as on your current battery')}</small></span>`;
 /** Client comment 28: monthly installment, same "from" figure as the product page (12 months). */
-const moTxt = (p: Product) => `<span class="cvv"><b>${tr('cp.from', 'From')} ${money(Math.ceil(sale(p) / 12))} ${tr('cp.permo', '/ month')}</b><small>${tr('cp.mop', 'Over 12 months · estimate before fees')}</small></span>`;
+/** Client comment 13: a battery's price follows the old-battery switch. */
+const priceOf = (p: Product) => (oldBat.get() ? withOld(p) : sale(p));
+const moTxt = (p: Product) => `<span class="cvv"><b>${tr('cp.from', 'From')} ${money(Math.ceil(priceOf(p) / 12))} ${tr('cp.permo', '/ month')}</b><small>${tr('cp.mop', 'Over 12 months · estimate before fees')}</small></span>`;
 const stockTxt = (s: 'in' | 'low' | 'out') => s === 'out' ? `<span class="cst out">${tr('cp.out', 'Out at this branch')}</span>` : `<span class="cst${s === 'low' ? ' low' : ''}">${s === 'low' ? tr('cp.low', 'Limited stock') : tr('cp.in', 'In stock')}</span>`;
 function fitRow(ps: Product[]): Row {
   const c = mycar.get();
@@ -51,9 +53,10 @@ function rows(c: Cat, ps: Product[]): Row[] {
   if (c === 'bat') r.push([tr('sp.ah', 'Capacity'), (p) => `<span class="ltr">${p.ah} Ah</span>`], [tr('sp.cca', 'Cold cranking'), (p) => `<span class="ltr">${p.cca} A</span>`], [tr('cp.batsz', 'Battery size'), batSz]);
   r.push([tr('sp.warranty', 'Warranty'), (p) => (p.warranty ? `${p.warranty} ${tr('sp.m', 'months')}` : '—')]);
   const mk = ([l, g]: [string, (p: Product) => string]): Row => { const v = ps.map(g); return { l, v, d: new Set(v).size > 1 }; };
-  /** Client comment 13: batteries show the price with and without the old battery. */
+  /** Client comment 13: one price that follows the old-battery switch, and the amount each battery takes off. */
   const bat = c === 'bat' && ps.some((p) => tradeOff(p) > 0);
-  const price = bat ? [mk([tr('cp.old', 'With your old battery'), (p) => `<span class="cvv"><b>${money(withOld(p))}</b><small>${tr('cp.oldp', 'When you hand in your old battery')}</small></span>`]), mk([tr('cp.noold', 'Without old battery'), (p) => money(sale(p))])] : [mk([tr('cp.price', 'Price'), (p) => money(sale(p))])];
+  const price = [mk([tr('cp.price', 'Price'), (p) => money(priceOf(p))])];
+  if (bat) { price[0].l = `<span>${tr('cp.price', 'Price')}<small class="lsub">${oldBat.get() ? tr('cp.old', 'With your old battery') : tr('cp.noold', 'Without old battery')}</small></span>`; price.push(mk([tr('cp.oldp', 'Old battery hand-in'), (p) => (tradeOff(p) ? `<span class="cvv"><b class="ok">−${money(tradeOff(p))}</b><small>${oldBat.get() ? tr('cp.oldin', 'Taken off the price') : tr('cp.oldout', 'Switched off')}</small></span>` : '—')])); }
   return [...price, mk([tr('cp.mo', 'Monthly installment'), moTxt]), fitRow(ps), stockRow(ps), ...r.map(mk)];
 }
 function render() {
@@ -64,10 +67,10 @@ function render() {
   if (!cats.includes(cat) && cats.length) cat = cats[0];
   const root = $('#cm')!;
   if (!all.length) { root.innerHTML = `<div class="empty"><svg class="ic"><use href="#i-grid"></use></svg><h1>${tr('cp.empty', 'Nothing to compare yet')}</h1><p>${tr('cp.emptyp', 'Tick Compare on any product and it shows up here.')}</p><div><a class="btn btn-brand" href="/shop/products/?c=tires">${tr('cp.shop', 'Shop tires')}</a></div></div>`; return; }
-  const ps = all.filter((p) => p.cat === cat); const cheapest = Math.min(...ps.map(sale));
+  const ps = all.filter((p) => p.cat === cat); const cheapest = Math.min(...ps.map(priceOf));
   const rs = rows(cat, ps).filter((r) => !diff || r.d || r.keep);
-  root.innerHTML = `<div class="cm-h"><h1 class="h2">${tr('cp.h', 'Compare products')}</h1><p>${tr('cp.p', 'Pick up to 4 and see the differences side by side.')}</p></div><div class="cm-bar">${cats.length > 1 ? `<div class="ptabs">${cats.map((c) => `<button class="ptab${cat === c ? ' on' : ''}" type="button" data-cat="${c}">${tr('cp.' + c, c === 'tires' ? 'Tires' : 'Batteries')}</button>`).join('')}</div>` : ''}<label class="sw"><span>${tr('cp.diff', 'Show differences only')}</span><input type="checkbox" id="diff"${diff ? ' checked' : ''}/><i></i></label><button class="clr" type="button" data-clear>${tr('cp.clear', 'Clear all')}</button></div>
-<div class="tbl" style="--n:${ps.length}"><div class="cols"><div class="lbl"></div>${ps.map((p) => `<div class="col"><button class="rm" type="button" data-rm="${p.id}" aria-label="${tr('cp.rm', 'Remove')}"><svg class="ic"><use href="#i-x"></use></svg></button><a class="im" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/>${ps.length > 1 && sale(p) === cheapest ? `<span class="bdg">${tr('cp.best', 'Lowest price')}</span>` : ''}</a><span class="lab">${esc(p.brand.toUpperCase())} ${originTxt(p.origin)}</span><a class="nm ltr" href="/shop/product/?id=${p.id}">${esc(p.name)}</a><span class="sp ${specDir(p)}">${esc(lineSpec(p))}</span><button class="btn btn-brand sm" type="button" data-add="${p.id}"><svg class="ic"><use href="#i-cart"></use></svg>${tr('cp.add', 'Add to cart')}</button></div>`).join('')}</div>
+  root.innerHTML = `<div class="cm-h"><h1 class="h2">${tr('cp.h', 'Compare products')}</h1><p>${tr('cp.p', 'Pick up to 4 and see the differences side by side.')}</p></div><div class="cm-bar">${cats.length > 1 ? `<div class="ptabs">${cats.map((c) => `<button class="ptab${cat === c ? ' on' : ''}" type="button" data-cat="${c}">${tr('cp.' + c, c === 'tires' ? 'Tires' : 'Batteries')}</button>`).join('')}</div>` : ''}${cat === 'bat' && ps.some((p) => tradeOff(p) > 0) ? `<label class="sw"><span>${tr('cp.old', 'With your old battery')}</span><input type="checkbox" data-oldbat${oldBat.get() ? ' checked' : ''}/><i></i></label>` : ''}<label class="sw"><span>${tr('cp.diff', 'Show differences only')}</span><input type="checkbox" id="diff"${diff ? ' checked' : ''}/><i></i></label><button class="clr" type="button" data-clear>${tr('cp.clear', 'Clear all')}</button></div>
+<div class="tbl" style="--n:${ps.length}"><div class="cols"><div class="lbl"></div>${ps.map((p) => `<div class="col"><button class="rm" type="button" data-rm="${p.id}" aria-label="${tr('cp.rm', 'Remove')}"><svg class="ic"><use href="#i-x"></use></svg></button><a class="im" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/>${ps.length > 1 && priceOf(p) === cheapest ? `<span class="bdg">${tr('cp.best', 'Lowest price')}</span>` : ''}</a><span class="lab">${esc(p.brand.toUpperCase())} ${originTxt(p.origin)}</span><a class="nm ltr" href="/shop/product/?id=${p.id}">${esc(p.name)}</a><span class="sp ${specDir(p)}">${esc(lineSpec(p))}</span><button class="btn btn-brand sm" type="button" data-add="${p.id}"><svg class="ic"><use href="#i-cart"></use></svg>${tr('cp.add', 'Add to cart')}</button></div>`).join('')}</div>
 ${rs.map((r) => `<div class="row${r.d ? ' d' : ''}"><div class="lbl">${r.l}</div>${r.span ?? r.v.map((x) => `<div class="cv">${x}</div>`).join('')}</div>`).join('')}</div>`;
   if (!reduce) gsap.from('.col, .row', { y: 18, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.03, clearProps: 'all' });
 }
@@ -79,7 +82,7 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-act=car]')) openCar();
 });
 document.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.id === 'diff') { diff = i.checked; render(); } });
-addEventListener('comparechange', render); addEventListener('carchange', render); addEventListener('branchchange', render); onLang(render);
+addEventListener('comparechange', render); addEventListener('oldbatchange', render); addEventListener('carchange', render); addEventListener('branchchange', render); onLang(render);
 void cart; void addToCart; void isAr; void $$;
 boot(); document.body.classList.add('is-compare');
 render();
