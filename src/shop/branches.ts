@@ -68,7 +68,7 @@ function render() {
 <label class="br-s">${ic('search')}<input id="bq" type="search" value="${q.replace(/"/g, '&quot;')}" placeholder="${tr('br.search', 'Search for a branch')}" autocomplete="off"/></label></div><div class="loc-l" id="bl">${listHTML()}</div></aside>
 <div class="loc-m"><div id="bmap"></div><button class="loc-alx" id="balx" type="button">${ic('pin')}${tr('br.alxp', '2 branches in Alexandria')}${ic('arr')}</button></div></div>
 <p class="br-note">${tr('br.note', 'Positions are approximate. Exact addresses are confirmed before launch.')}</p></div></section>`
-    + ctaBand({ img: '/img/mobile.webp', pos: '40% 50%', title: tr('br.mw.h', 'No branch nearby?<br>We come to you.'), lead: tr('br.mw.p', 'The Mobile Workshop fits tires and changes batteries and oil at your home or office.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('br.mw.b', 'Request a visit')}</a><a class="btn btn-out" href="/shop/mobile-workshop/">${tr('br.mw.c', 'Learn more')}</a>` });
+    + ctaBand({ img: '/img/x/mw-van.webp', pos: '50% 55%', title: tr('br.mw.h', 'No branch nearby?<br>We come to you.'), lead: tr('br.mw.p', 'The Mobile Workshop fits tires and changes batteries and oil at your home or office.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('br.mw.b', 'Request a visit')}</a><a class="btn btn-out" href="/shop/mobile-workshop/">${tr('br.mw.c', 'Learn more')}</a>` });
 }
 
 page(render, () => {

@@ -157,7 +157,8 @@ const cmp = () => {
 
 /* ---------- 6. Areas and fees ---------- */
 const chips = (g: 1 | 2) => `<div><span class="lab">${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}</span><div class="mwa-c">${areas.filter((a) => a.g === g).map((a) => `<button type="button" data-mwa="${a.k}" aria-pressed="${areaOf()?.k === a.k}">${ic('check')}<span>${isAr() ? a.ar : a.en}</span><small>${money(a.fee)}</small></button>`).join('')}</div></div>`;
-const where = () => `<section class="xs"><div class="wrap">${sectionHead(L('Where we go', 'بنروح فين'), L('Tap your area to see the visit fee. Not on the list? Call 19725 and ask.', 'دوس على منطقتك وشوف رسوم الزيارة. منطقتك مش موجودة؟ اتصل بـ 19725 واسأل.'))}<div class="mwa rv">${chips(1)}${chips(2)}</div></div></section>`;
+/** Every area and its fee, folded inside the area checker for whoever wants the whole list. */
+const allAreas = () => `<details class="mwall"><summary>${L('All areas and fees', 'كل المناطق والرسوم')}${ic('chev')}</summary><div class="mwa">${chips(1)}${chips(2)}<p class="mwh">${L('Not on the list? Call 19725 and ask.', 'منطقتك مش موجودة؟ اتصل بـ 19725 واسأل.')}</p></div></details>`;
 
 /* ---------- Hero area checker (comment 19) ---------- */
 const opts = (g: 1 | 2) => `<optgroup label="${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}">${areas.filter((a) => a.g === g).map((a) => `<option value="${a.k}"${areaOf()?.k === a.k ? ' selected' : ''}>${isAr() ? a.ar : a.en}</option>`).join('')}</optgroup>`;
@@ -167,7 +168,7 @@ const result = () => {
   const e = earliest();
   return `<p class="ok">${ic('check')}<span>${tr('mw.cov', 'We cover')} ${isAr() ? a.ar : a.en}</span></p><dl><div><dt>${tr('mw.fee', 'Visit fee')}</dt><dd>${money(a.fee)}</dd></div><div><dt>${tr('mw.van', 'Earliest time')}</dt><dd>${e.day === 'today' ? tr('mw.today', 'Today') : tr('mw.tom', 'Tomorrow')} · ${e.time}</dd></div></dl>`;
 };
-const checker = () => `<div class="mwck"><span class="lab">${tr('mw.ck', 'Check your area')}</span><select class="sel" data-areasel aria-label="${tr('mw.ck', 'Check your area')}"><option value=""${areaOf() ? '' : ' selected'}>${tr('mw.ckp', 'Choose your area')}</option>${opts(1)}${opts(2)}</select><div class="mwr" id="mwR">${result()}</div></div>`;
+const checker = () => `<div class="mwck"><span class="lab">${tr('mw.ck', 'Check your area')}</span><select class="sel" data-areasel aria-label="${tr('mw.ck', 'Check your area')}"><option value=""${areaOf() ? '' : ' selected'}>${tr('mw.ckp', 'Choose your area')}</option>${opts(1)}${opts(2)}</select><div class="mwr" id="mwR">${result()}</div>${allAreas()}</div>`;
 
 /** Keep every place that shows the area in step: hero checker, job panel, visit card, area chips. */
 addEventListener('areachange', () => {
@@ -218,7 +219,7 @@ const top = () => `<header class="mwhero"><div class="mwhero-bg"><img src="/img/
 <div class="wrap mwhero-dock rv">${checker()}</div>`;
 
 const render = () => top()
-  + explorer() + cmp() + van() + timeline() + prep() + where()
+  + explorer() + cmp() + van() + timeline() + prep()
   + faq(tr('mw.fq', 'Mobile Workshop questions'), tr('mw.fqp', 'Need something? Call us.'), [
     [tr('mw.q1', 'Which areas do you cover?'), tr('mw.a1', 'Greater Cairo and Alexandria. Pick your area at the top of the page to see if we cover it and the visit fee.')],
     [L('How long does it take?', 'بياخد قد إيه؟'), L('Most jobs take 20 to 45 minutes once the van is set up. Four tires take about 45 minutes.', 'أغلب الشغل بياخد من 20 لـ 45 دقيقة بعد ما نجهّز. أربع إطارات بياخدوا حوالي 45 دقيقة.')],

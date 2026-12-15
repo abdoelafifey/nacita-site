@@ -41,6 +41,13 @@
 .mwck .mwr dl{margin:0;flex:1;min-width:280px}
 .mwck .mwr dl div{background:var(--warm)}
 .mwck .mwr .mwh{max-width:36ch}
+.mwck .mwall{grid-column:1/-1;grid-row:3}
+.mwall summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;color:var(--brand-d);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.mwall summary::-webkit-details-marker{display:none}
+.mwall summary .ic{width:16px;height:16px;transition:transform .3s var(--ease)}
+.mwall[open] summary .ic{transform:rotate(180deg)}
+.mwall .mwa{margin-top:12px;padding-top:18px;border-top:1px solid var(--line);row-gap:18px}
+.mwall .mwa .mwh{grid-column:1/-1;margin:0;color:var(--t3);font-size:14.5px}
 .mwhero-dock+.xs{padding-top:clamp(64px,7vw,112px)}
 
 /* --- 1. Job explorer --- */
