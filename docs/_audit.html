@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>audit</title>
+<style>body{font:12px monospace;margin:8px}iframe{border:1px solid #ccc;height:900px;display:block}</style></head><body>
+<div id="st">starting</div><pre id="out"></pre><div id="fw"></div>
+<script>
+const B='/nacita-site/';
+const q=new URLSearchParams(location.search);
+const pages=(q.get('p')||',shop/,shop/products/,shop/product/,shop/cart/,shop/book/,shop/compare/,shop/wishlist/,shop/help/,shop/branches/,shop/services/,shop/service/,shop/inspection/,shop/mobile-workshop/,shop/contact/,shop/blog/,shop/news/,shop/post/,shop/brands/').split(',');
+const langs=(q.get('l')||'en,ar').split(',');const widths=(q.get('w')||'1440,390').split(',').map(Number);
+const mode=q.get('m')||'all';
+const out=document.getElementById('out'),st=document.getElementById('st');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function lh(cs){const v=parseFloat(cs.lineHeight);return isNaN(v)?parseFloat(cs.fontSize)*1.2:v}
+function audit(d,w){const r=[];const win=d.defaultView;
+ if(mode!=='sp'){d.querySelectorAll('h1,h2,h3,.xh-h,.hero-h,.h2,.q').forEach(e=>{const cs=win.getComputedStyle(e);const fs=parseFloat(cs.fontSize);if(fs<26)return;const b=e.getBoundingClientRect();if(b.height<2||cs.display==='none'||cs.visibility==='hidden')return;if(e.closest('header,footer,.drawer,[hidden],dialog'))return;const n=Math.round((b.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh(cs));
+  if(n>=3||e.tagName==='H1')r.push(`  H ${e.tagName.toLowerCase()}.${(e.className||'').toString().split(' ')[0]} fs=${Math.round(fs)} lines=${n} w=${Math.round(b.width)} "${e.textContent.trim().replace(/\s+/g,' ').slice(0,38)}"`)})}
+ if(mode!=='h'){let m=d.querySelector('#xp')||d.querySelector('main');if(m){while(m.children.length===1&&m.firstElementChild.children.length>1)m=m.firstElementChild;let prev=null;[...m.children].forEach(c=>{const cs=win.getComputedStyle(c);const b=c.getBoundingClientRect();if(b.height<30||cs.position==='fixed'||cs.position==='absolute')return;const bg=cs.backgroundColor;const s={c:c.tagName.toLowerCase()+'.'+[...c.classList].slice(0,2).join('.'),pt:Math.round(parseFloat(cs.paddingTop)),pb:Math.round(parseFloat(cs.paddingBottom)),mt:Math.round(parseFloat(cs.marginTop)),mb:Math.round(parseFloat(cs.marginBottom)),bg:bg==='rgba(0, 0, 0, 0)'?'-':bg.replace(/rgba?\(|\)| /g,''),h:Math.round(b.height),top:b.top};
+  const gap=prev?Math.round(s.top-prev.bot):0;r.push(`  S ${s.c} pt=${s.pt} pb=${s.pb} mt=${s.mt} mb=${s.mb} bg=${s.bg} h=${s.h}${prev?' gapPrev='+gap:''}`);prev={bot:b.bottom}})}}
+ return r.join('\n')}
+(async()=>{const fw=document.getElementById('fw');
+for(const w of widths)for(const l of langs)for(const p of pages){st.textContent=`${w} ${l} ${p}`;localStorage.setItem('nacita-lang',l);
+ const f=document.createElement('iframe');f.style.width=w+'px';fw.innerHTML='';fw.appendChild(f);
+ await new Promise(res=>{f.onload=res;f.src=B+p+'?a='+Date.now()});await sleep(+(q.get('t')||2200));
+ let txt='';try{txt=audit(f.contentDocument,w)}catch(e){txt='  ERR '+e}
+ out.textContent+=`== ${w} ${l} /${p}\n${txt}\n`}
+st.textContent='DONE';fw.innerHTML=''})();
+</script></body></html>
