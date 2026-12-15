@@ -37,6 +37,8 @@ reg({
   'pmw.eye': 'الورشة المتنقلة', 'pmw.t': 'الورشة بتيجيلك.', 'pmw.p.tires': 'فريقنا بيجيلك البيت أو الشغل، ويركّب الإطارات الجديدة ويرصّصها في مكانك.', 'pmw.p.bat': 'فريقنا بيجيلك البيت أو الشغل، ويفحص العربية ويركّب البطارية الجديدة في مكانك.', 'pmw.p.oil': 'فريقنا بيجيلك البيت أو الشغل، ويغيّر الزيت والفلتر في مكانك.',
   'pmw.s1': 'اطلب الزيارة', 'pmw.s1p': 'اختار الخدمة وقولنا العنوان.', 'pmw.s2': 'بنأكد الميعاد', 'pmw.s2p': 'بنكلمك ونحدد الوقت.', 'pmw.s3': 'الفريق يوصلك', 'pmw.s3p': 'بنخلص الشغل ونفحص قبل ما نمشي.', 'pmw.req': 'اطلب زيارة', 'mw.fl1': 'الخط الساخن', 'mw.fl2': 'اتأكد إن منطقتك مغطّاة', 'pmw.more': 'اعرف أكتر',
   'spx.dsvc': 'التوصيل والخدمة', 'spx.del': 'التوصيل', 'spx.delv': 'لعنوانك أو استلام من الفرع', 'spx.oilc': 'تغيير الزيت', 'spx.oilcv': 'في أي فرع أو في البيت',
+  'bb.rev': 'مراجعة شكل الشراء', 'bb.a': 'النسخة A', 'bb.b': 'النسخة B', 'bb.qh': 'محتاج كام إطار؟', 'bb.q1': 'إطار واحد', 'bb.q2': 'إطارين', 'bb.q4': '4 إطارات', 'bb.free': 'الرابع مجانًا', 'bb.other': 'عدد تاني', 'bb.qty': 'الكمية',
+  'bb.save': 'احفظ', 'bb.saved': 'محفوظ', 'bb.wa': 'عندك سؤال؟', 'bb.wa2': 'اسألنا على واتساب',
   'or.china': 'الصين', 'or.egypt': 'مصر', 'or.turkey': 'تركيا', 'or.italy': 'إيطاليا', 'or.france': 'فرنسا', 'or.japan': 'اليابان', 'or.germany': 'ألمانيا', 'or.korea': 'كوريا', 'or.uk': 'بريطانيا', 'or.taiwan': 'تايوان',
 });
 
@@ -78,6 +80,14 @@ const stat = (): { s: 'need' | 'in' | 'low' | 'out' } => { const b = branchIdx()
 /** Client comment 24: Buy now stays on without a branch, the branch is picked in the cart. */
 const canBuy = () => stat().s !== 'out';
 const canAdd = () => stat().s !== 'out';
+/** Client comment 26: a second buy box (version B) for the client to compare with the current one (A, unchanged). Opened with ?v=b, review switch with ?v=a|b. */
+const VK = 'nacita-pdp-v';
+const vq = new URLSearchParams(location.search).get('v');
+if (vq === 'a' || vq === 'b') { try { localStorage.setItem(VK, vq); } catch { /* ignore */ } }
+const vSaved = (): string | null => { try { return localStorage.getItem(VK); } catch { return null; } };
+let ver: 'a' | 'b' = vSaved() === 'b' ? 'b' : 'a';
+const isB = () => ver === 'b';
+let qOther = false;
 
 function facts() {
   const cells: [string, string, string][] = isOil ? [] : [['i-globe', tr('pd.origin', 'Origin'), originName()]];
@@ -208,13 +218,43 @@ function highlights() {
   return `<div class="hl-in wrap"><div class="hl-img"><img alt="" src="${ph}"/></div><div class="hl-tx"><h2>${isTire ? tr('hl.tires.h', 'Quiet, stable, made for daily driving in Egypt.') : tr('hl.bat.h', 'Starts first time, every time.')}</h2><div class="hl-st">${st.map(([n, u, l]) => { const [a, b] = l.split('|'); return `<div><b><span class="ltr">${n}</span> <small>${u}</small></b><span>${a}${b ? `<em>${b}</em>` : ''}</span></div>`; }).join('')}</div></div></div>`;
 }
 
+const revBar = () => vSaved() ? `<div class="vsw"><span>${tr('bb.rev', 'Buy box review')}</span><div class="ptype" role="tablist">${(['a', 'b'] as const).map((k) => `<button type="button" role="tab" aria-selected="${k === ver}" class="${k === ver ? 'on' : ''}" data-ver="${k}">${k === 'a' ? tr('bb.a', 'Version A') : tr('bb.b', 'Version B')}</button>`).join('')}</div></div>` : '';
+/** B: compare and save move up next to the brand as small, quiet buttons. */
+function toolsB() {
+  const inC = compare.get().includes(P.id), w = wish.has(P.id), n = compare.get().length;
+  const cmp = hasFit ? `<button type="button" class="tl${inC ? ' on' : ''}" data-cmpb aria-pressed="${inC}"><svg class="ic"><use href="#${inC ? 'i-check' : 'i-plus'}"></use></svg><span>${inC ? `${tr('cmpb.in', 'In compare')} (${n})` : tr('cmpb.add', 'Compare')}</span></button>` : '';
+  return `${cmp}<button type="button" class="tl heart2${w ? ' on' : ''}" data-wish aria-pressed="${w}"><svg class="ic"><use href="#i-heart"></use></svg><span>${w ? tr('bb.saved', 'Saved') : tr('bb.save', 'Save')}</span></button>`;
+}
+const stepper = () => `<div class="qty"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b id="qn">${qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button></div>`;
+/** B: tires pick 1, 2 or 4; the set of 4 replaces the separate "Add 4 tires" button. Other products keep the stepper. */
+function qpickB() {
+  if (!isTire) return `<div class="qrow"><span>${tr('bb.qty', 'Quantity')}</span>${stepper()}</div>`;
+  const other = qOther || ![1, 2, 4].includes(qty);
+  const t = (n: number, l: string, en: string) => { const pay = now * (n - Math.floor(n / 4)); const on = !other && qty === n; return `<button type="button" role="radio" aria-checked="${on}" class="qt${on ? ' on' : ''}" data-qset="${n}"><span>${tr(l, en)}</span><b>${money(pay)}</b>${n === 4 ? `<s>${money(now * 4).replace(/<[^>]+>/g, '')}</s><em>${tr('bb.free', '4th one free')}</em>` : ''}</button>`; };
+  return `<div class="qpick"><span class="qh">${tr('bb.qh', 'How many tires?')}</span><div class="qts" role="radiogroup">${t(1, 'bb.q1', '1 tire')}${t(2, 'bb.q2', '2 tires')}${t(4, 'bb.q4', '4 tires')}</div>${other ? `<div class="qrow"><span>${tr('bb.qty', 'Quantity')}</span>${stepper()}</div>` : `<button type="button" class="qoth" data-qother>${tr('bb.other', 'Other quantity')}</button>`}</div>`;
+}
+/** B: one row with one main action, WhatsApp as a quiet link. */
+function buyBoxB() {
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${P.brand} ${P.name} ${P.spec}`)}`;
+  return `<div class="bbrow"><button class="btn btn-out add" type="button" id="addBtn" data-mag${canAdd() ? '' : ' disabled'}><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('pd.add', 'Add to cart')}</span></button><button class="btn btn-brand" type="button" id="buyBtn"${canBuy() ? '' : ' disabled'}>${tr('pd.buy', 'Buy now')}</button></div>
+<p class="wal"><svg class="ic"><use href="#i-wa"></use></svg><span>${tr('bb.wa', 'Have a question?')} <a href="${wa}" target="_blank" rel="noopener">${tr('bb.wa2', 'Ask us on WhatsApp')}</a></span></p>`;
+}
 function render() {
   const catL = tr('pd.' + P.cat, catEn[P.cat]);
   $('#crumb')!.innerHTML = `<a href="/shop/">${tr('pd.home', 'Home')}</a><svg class="ic flip"><use href="#i-chevr"></use></svg><a href="/shop/products/?c=${P.cat}">${catL}</a><svg class="ic flip"><use href="#i-chevr"></use></svg><span aria-current="page" class="ltr">${esc(P.brand + ' ' + P.name)}</span>`;
   const tagEn = { best: 'BEST SELLER', rec: 'RECOMMENDED', prem: 'PREMIUM', new: 'NEW' } as const;
   const tag = P.tag ? `<span class="bdg ${P.tag === 'prem' ? 'prem' : P.tag === 'best' ? '' : 'out'}">${tr('tg.' + P.tag, tagEn[P.tag])}</span>` : '';
   const gal = `<div class="gal"><div class="gmain" id="gmain"><div class="bd">${tag}${P.deal ? '<span class="bdg deal ltr">-25%</span>' : ''}</div>${galleryViews.map((v, i) => `<img class="gi ${v}${i === img ? ' on' : ''}" alt="${esc(P.brand + ' ' + P.name)}" src="${P.img}"/>`).join('')}</div><div class="gth">${galleryViews.map((v, i) => `<button type="button" data-img="${i}" class="${i === img ? 'on' : ''}" aria-label="${i + 1}"><img class="${v}" alt="" src="${P.img}"/></button>`).join('')}</div></div>`;
-  const info = `<div class="info"><span class="lab">${esc(P.brand.toUpperCase())} <span>${P.cat === 'tires' ? (isAr() ? 'إطار' : 'TOURING TIRE').replace('TOURING TIRE', '').trim() : ''}</span></span><h1 class="ltr">${esc(P.name)}</h1><span class="spec ${specDir(P)}">${esc(lineSpec(P))}</span>
+  const lab = `<span class="lab">${esc(P.brand.toUpperCase())} <span>${P.cat === 'tires' ? (isAr() ? 'إطار' : 'TOURING TIRE').replace('TOURING TIRE', '').trim() : ''}</span></span>`;
+  const info = isB() ? `<div class="info bb">${revBar()}<div class="labrow">${lab}<div class="tools" id="tools">${toolsB()}</div></div><h1 class="ltr">${esc(P.name)}</h1><span class="spec ${specDir(P)}">${esc(lineSpec(P))}</span>
+${facts()}${fitBox()}
+<div class="price"><b>${money(unit())}</b>${P.deal ? `<s>${money(P.list).replace(/<[^>]+>/g, '')}</s><span class="sv">${tr('pd.save', 'Save')} ${money(P.list - now)}</span>` : ''}${canTrade ? `<span class="trl${old ? ' on' : ''}">${old ? `${tr('tr.with', 'Price with your old battery')} <b>(−${money(tradeOff(P))})</b>` : tr('tr.without', 'Price without old battery')}</span>` : ''}<small>${tr('pd.inc', 'inc. VAT')}${isTire ? ' · ' + tr('pd.pertire', 'per tire') : ''}${P.deal ? ' · ' + (isAr() ? 'السعر بعد خصم 25%' : 'price already includes the 25% discount') : ''}</small></div>${tradeBox()}
+<div id="qpick">${qpickB()}</div>
+<div class="tot" id="tot"${qty > 1 ? '' : ' hidden'}><span>${tr('pd.total', 'Total')} · ${qty}</span><b id="totN">${money(total())}</b></div>
+<div id="inst">${instBlock()}</div>${fitCard()}
+<div id="stock">${stockBlock()}</div>
+<div id="buy">${buyBoxB()}</div>
+<div class="fnote" id="fnote">${freeNote()}</div></div>` : `<div class="info">${revBar()}${lab}<h1 class="ltr">${esc(P.name)}</h1><span class="spec ${specDir(P)}">${esc(lineSpec(P))}</span>
 ${facts()}${fitBox()}
 <div class="price"><b>${money(unit())}</b>${P.deal ? `<s>${money(P.list).replace(/<[^>]+>/g, '')}</s><span class="sv">${tr('pd.save', 'Save')} ${money(P.list - now)}</span>` : ''}${canTrade ? `<span class="trl${old ? ' on' : ''}">${old ? `${tr('tr.with', 'Price with your old battery')} <b>(−${money(tradeOff(P))})</b>` : tr('tr.without', 'Price without old battery')}</span>` : ''}<small>${tr('pd.inc', 'inc. VAT')}${isTire ? ' · ' + tr('pd.pertire', 'per tire') : ''}${P.deal ? ' · ' + (isAr() ? 'السعر بعد خصم 25%' : 'price already includes the 25% discount') : ''}</small></div>${tradeBox()}
 <div class="tot" id="tot"${qty > 1 ? '' : ' hidden'}><span>${tr('pd.total', 'Total')} · ${qty}</span><b id="totN">${money(total())}</b></div>
@@ -279,11 +319,14 @@ document.addEventListener('click', (e) => {
   const q = t.closest<HTMLElement>('[data-q]'); if (q) { qty = Math.max(1, Math.min(12, qty + +q.dataset.q!)); softUpdate(); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }
   const bp = t.closest<HTMLElement>('[data-bpick]'); if (bp) { pickBranch(+bp.dataset.bpick!); return; }
+  const vb = t.closest<HTMLElement>('[data-ver]'); if (vb) { const v = vb.dataset.ver as 'a' | 'b'; if (v !== ver) { ver = v; try { localStorage.setItem(VK, v); } catch { /* ignore */ } render(); } return; }
+  const qs = t.closest<HTMLElement>('[data-qset]'); if (qs) { qty = +qs.dataset.qset!; qOther = false; softUpdate(); return; }
+  if (t.closest('[data-qother]')) { qOther = true; softUpdate(); return; }
   if (t.closest('[data-four]')) { cart.add(P.id, 4); added($('.gi.on')); return; }
   if (t.closest('#addBtn') || t.closest('[data-sadd]')) { if (!canAdd()) return; cart.add(P.id, qty, canTrade ? old : undefined); added($('.gi.on')); return; }
   if (t.closest('#buyBtn')) { if (!canBuy()) return; cart.add(P.id, qty, canTrade ? old : undefined); location.href = '/shop/cart/'; return; }
   if (t.closest('[data-cmpb]')) { if (!compare.toggle(P.id)) say(tr('cmp.max', 'You can compare up to 4 products')); return; }
-  const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(P.id); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
+  const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(P.id); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); if (isB()) $('#tools')!.innerHTML = toolsB(); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
   const pv = t.closest<HTMLElement>('[data-prov]'); if (pv) { prov = +pv.dataset.prov!; paintInst(); return; }
   const mn = t.closest<HTMLElement>('[data-mon]'); if (mn) { months = +mn.dataset.mon!; paintInst(); return; }
   const pt = t.closest<HTMLElement>('[data-ptype]'); if (pt) { const v = pt.dataset.ptype as 'app' | 'bank'; if (v !== ptype) { ptype = v; prov = 0; paintInst(); } return; }
@@ -298,7 +341,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInst(
 addEventListener('oldbatchange', (e) => { if (!canTrade || (e as CustomEvent<string>).detail !== P.id || old === oldBat.get(P.id)) return; old = oldBat.get(P.id); render(); });
 /** quantity change: update numbers without rebuilding the gallery (keeps zoom/scroll steady) */
 function softUpdate() {
-  $('#qn')!.textContent = String(qty);
+  if (isB()) $('#qpick')!.innerHTML = qpickB();
+  const qn = $('#qn'); if (qn) qn.textContent = String(qty);
   const tot = $('#tot') as HTMLElement; tot.hidden = qty < 2; tot.firstElementChild!.textContent = `${tr('pd.total', 'Total')} · ${qty}`;
   countTo($('#totN')!, total(), (v) => money(v));
   paintInst();
@@ -306,7 +350,7 @@ function softUpdate() {
   paintSticky();
 }
 addEventListener('carchange', render); addEventListener('branchchange', render); onLang(render);
-addEventListener('comparechange', () => { const b = $('#buy'); if (b) b.innerHTML = buyBox(); });
+addEventListener('comparechange', () => { if (isB()) { const tl = $('#tools'); if (tl) tl.innerHTML = toolsB(); return; } const b = $('#buy'); if (b) b.innerHTML = buyBox(); });
 void addToCart; void num;
 document.body.classList.add('is-pdp');
 boot();
