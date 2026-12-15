@@ -29,6 +29,7 @@ let done = false, acc: 'ask' | 'ok' | 'no' = 'ask';
 let orderNo = '';
 type Form = { date: string; slot: string };
 const f: Form = { date: '', slot: '' };
+const firstDay = () => isoDay(days()[0]);
 let errs: Record<string, string> = {};
 const fit = () => fitting.get().mode;
 /** Mobile Workshop visit fee for the picked area (demo fees until NACITA sends the real ones). */
@@ -51,14 +52,15 @@ function summary(t = cart.totals()) {
 <p class="demo"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.demo', 'Prototype: in the live store this button opens the Shopify checkout.')}</p></aside>`;
 }
 function fitCard() {
+  if (!f.date) f.date = firstDay();
   const m = fit(); const c = mycar.get(); const ds = days();
   const o = (k: string, ic: string, t: string, s: string) => `<label class="fo${m === k ? ' on' : ''}"><input type="radio" name="fit" value="${k}"${m === k ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="ft"><b>${t}</b><small>${s}</small></span><i></i></label>`;
   const when = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]));
   const det = m === 'branch'
     ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="fl">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>${when}`
     : m === 'home'
-      ? `${areaSelect(errs.harea)}${when}<p class="hint"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.addrnote', 'You will add your full address at checkout.')}</p>`
-      : `<p class="hint"><svg class="ic"><use href="#i-truck"></use></svg>${tr('ck.delnote', 'You will add the delivery address at checkout, where the shipping fee is shown before you pay.')}</p>`;
+      ? `${areaSelect(errs.harea)}${when}<p class="cknote"><svg class="ic"><use href="#i-info"></use></svg>${tr('ck.addrnote', 'You will add your full address at checkout.')}</p>`
+      : `<p class="cknote"><svg class="ic"><use href="#i-truck"></use></svg>${tr('ck.delnote', 'You will add the delivery address at checkout, where the shipping fee is shown before you pay.')}</p>`;
   const car = `<div class="carrow"><svg class="ic"><use href="#i-car"></use></svg><span><small>${tr('ck.car', 'Your car')}</small><b>${c ? esc(carName(c, isAr())) : tr('ck.carp', 'So we can check it fits')}</b></span><button type="button" data-act="chcar">${c ? tr('ck.chcar', 'Change') : tr('ck.addcar', 'Add your car')}</button></div>`;
   return `<div class="card fitc"><div class="fh"><h3>${tr('ck.fitq', 'Where do you want it fitted?')}</h3><p>${tr('ck.fitp', 'Pick where and when here, then go to checkout.')}</p></div><div class="fopts">${o('branch', 'i-pin', tr('ck.f.branch', 'At a NACITA branch'), tr('ck.f.branchp', 'Free inspection with fitting'))}${o('home', 'i-van', tr('ck.f.home', 'At home'), tr('ck.f.homep', 'The Mobile Workshop comes to you'))}${o('none', 'i-truck', tr('ck.f.none', 'Delivery only'), tr('ck.f.nonep', 'No fitting'))}</div>
 <div class="fdet">${det}</div>${car}</div>`;
@@ -68,7 +70,7 @@ function recs() {
   const inCart = new Set(cart.get().map((i) => i.id));
   const cats = new Set(cart.totals().lines.map((l) => l.p.cat));
   const pool = products.filter((p) => !inCart.has(p.id) && p.img);
-  const score = (p: Product) => (cats.has(p.cat) ? 0 : 5) + (fits(p) === true ? 3 : 0) + (p.deal ? 1 : 0) + (p.tag === 'best' ? 1 : 0);
+  const score = (p: Product) => (cats.has(p.cat) ? 0 : 5) + (fits(p) === true ? 3 : 0) + (p.deal ? 1 : 0) + (p.tag === 'best' ? 1 : 0) - (p.img.endsWith('.svg') ? 6 : 0);
   const out: Product[] = []; const used = new Set<string>();
   for (const p of [...pool].sort((a, b) => score(b) - score(a))) { if (out.length >= 4) break; if (used.has(p.cat) && out.length < 3) continue; out.push(p); used.add(p.cat); }
   for (const p of pool) { if (out.length >= 4) break; if (!out.includes(p)) out.push(p); }
@@ -114,7 +116,7 @@ function validate() {
   errs = {}; const m = fit();
   if (m === 'branch' && !branchName()) errs.branch = tr('ck.err.branch', 'Choose a branch first');
   if (m === 'home' && !areaOf()) errs.harea = tr('ck.err.area', 'Choose your area');
-  if (m !== 'none' && !f.date) f.date = isoDay(days()[0]);
+  if (m !== 'none' && !f.date) f.date = firstDay();
   if (m !== 'none' && !f.slot) errs.slot = tr('ck.err.slot', 'Choose a time');
   return !Object.keys(errs).length;
 }

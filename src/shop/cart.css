@@ -61,7 +61,7 @@
 .fitc .fh{display:flex;flex-direction:column;gap:4px}.fitc .fh p{color:var(--t2);font-size:15px}
 .fdet{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:2px}.fdet:empty{display:none}.fdet>.lab{margin-top:0}
 .fdet .fd{flex:none}.afee{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2)}.afee .ic{font-size:16px}
-.hint{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--t2);line-height:1.5}.hint .ic{font-size:17px;flex:none;margin-top:2px}
+.cknote{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--t2);line-height:1.5}.cknote .ic{font-size:17px;flex:none;margin-top:2px}
 .sum .co{width:100%;height:56px;gap:10px;font-size:16px}.sum .co .ic{font-size:18px}
 .conote{font-size:13px;color:var(--t2);text-align:center;line-height:1.5;margin-top:-6px}
 .sum .demo{align-items:flex-start;line-height:1.5;border-top:1px dashed var(--line);padding-top:12px}.sum .demo .ic{margin-top:1px;flex:none}
