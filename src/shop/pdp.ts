@@ -88,6 +88,9 @@ const vSaved = (): string | null => { try { return localStorage.getItem(VK); } c
 let ver: 'a' | 'b' = vSaved() === 'b' ? 'b' : 'a';
 const isB = () => ver === 'b';
 let qOther = false;
+/** B: the picked tile already shows the total and the free tire, so the total row and the note show only for other quantities. */
+const tileQty = () => isB() && isTire && !qOther && [1, 2, 4].includes(qty);
+const showTot = () => qty > 1 && !tileQty();
 
 function facts() {
   const cells: [string, string, string][] = isOil ? [] : [['i-globe', tr('pd.origin', 'Origin'), originName()]];
@@ -145,7 +148,7 @@ function stockBlock() {
   const e = earliest();
   return `<div class="brline"><svg class="ic"><use href="#i-pin"></use></svg><span>${tr('br.your', 'Your branch')}: <b>${bn}</b> · <span class="stk${st === 'low' ? ' low' : ''}">${st === 'low' ? tr('pd.stock.low', 'Limited stock') : tr('pd.stock.in', 'In stock')}</span> · ${tr('br.earl', 'earliest')} ${e.day === 'today' ? tr('br.today', 'today') : tr('br.tom', 'tomorrow')} <span class="ltr">${e.time}</span></span><button type="button" class="pick" data-pick-branch>${tr('br.chg', 'Change')}</button></div>`;
 }
-const freeNote = () => (!isTire ? '' : qty % 4 === 3 ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('pd.free3', 'Add one more tire and the 4th is free')}</span>` : qty >= 4 ? `<span class="nudge ok"><svg class="ic"><use href="#i-check"></use></svg>${Math.floor(qty / 4)} × ${tr('pd.free4', 'tire free')}</span>` : '');
+const freeNote = () => (!isTire || tileQty() ? '' : qty % 4 === 3 ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('pd.free3', 'Add one more tire and the 4th is free')}</span>` : qty >= 4 ? `<span class="nudge ok"><svg class="ic"><use href="#i-check"></use></svg>${Math.floor(qty / 4)} × ${tr('pd.free4', 'tire free')}</span>` : '');
 function buyBox() {
   const inC = compare.get().includes(P.id), w = wish.has(P.id), n = compare.get().length;
   const cmp = hasFit ? `<button type="button" class="btn btn-out cmpb${inC ? ' on' : ''}" data-cmpb aria-pressed="${inC}"><svg class="ic"><use href="#${inC ? 'i-check' : 'i-plus'}"></use></svg><span>${inC ? `${tr('cmpb.in', 'In compare')} (${n})` : tr('cmpb.add', 'Compare')}</span></button>` : '';
@@ -250,7 +253,7 @@ function render() {
 ${facts()}${fitBox()}
 <div class="price"><b>${money(unit())}</b>${P.deal ? `<s>${money(P.list).replace(/<[^>]+>/g, '')}</s><span class="sv">${tr('pd.save', 'Save')} ${money(P.list - now)}</span>` : ''}${canTrade ? `<span class="trl${old ? ' on' : ''}">${old ? `${tr('tr.with', 'Price with your old battery')} <b>(−${money(tradeOff(P))})</b>` : tr('tr.without', 'Price without old battery')}</span>` : ''}<small>${tr('pd.inc', 'inc. VAT')}${isTire ? ' · ' + tr('pd.pertire', 'per tire') : ''}${P.deal ? ' · ' + (isAr() ? 'السعر بعد خصم 25%' : 'price already includes the 25% discount') : ''}</small></div>${tradeBox()}
 <div id="qpick">${qpickB()}</div>
-<div class="tot" id="tot"${qty > 1 ? '' : ' hidden'}><span>${tr('pd.total', 'Total')} · ${qty}</span><b id="totN">${money(total())}</b></div>
+<div class="tot" id="tot"${showTot() ? '' : ' hidden'}><span>${tr('pd.total', 'Total')} · ${qty}</span><b id="totN">${money(total())}</b></div>
 <div id="inst">${instBlock()}</div>${fitCard()}
 <div id="stock">${stockBlock()}</div>
 <div id="buy">${buyBoxB()}</div>
@@ -343,7 +346,7 @@ addEventListener('oldbatchange', (e) => { if (!canTrade || (e as CustomEvent<str
 function softUpdate() {
   if (isB()) $('#qpick')!.innerHTML = qpickB();
   const qn = $('#qn'); if (qn) qn.textContent = String(qty);
-  const tot = $('#tot') as HTMLElement; tot.hidden = qty < 2; tot.firstElementChild!.textContent = `${tr('pd.total', 'Total')} · ${qty}`;
+  const tot = $('#tot') as HTMLElement; tot.hidden = !showTot(); tot.firstElementChild!.textContent = `${tr('pd.total', 'Total')} · ${qty}`;
   countTo($('#totN')!, total(), (v) => money(v));
   paintInst();
   $('#fnote')!.innerHTML = freeNote();
