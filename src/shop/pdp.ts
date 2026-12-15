@@ -15,7 +15,7 @@ reg({
   'ft.t.tires': 'تركيب مجاني في أي فرع من فروع ناسيتا', 'ft.p.tires': 'الترصيص والبلف والنيتروجين مشمولين. بتختار التركيب في الفرع أو في البيت أو توصيل بس من السلة.',
   'ft.t.bat': 'فحص وتركيب مجاني في أي فرع', 'ft.p.bat': 'بنفحص البطارية ونركّبها في الفرع. بتختار التركيب في الفرع أو في البيت أو توصيل بس من السلة.',
   'br.need': 'اختار فرعك عشان تشوف التوفر', 'br.pick': 'اختر الفرع', 'br.your': 'فرعك', 'br.chg': 'غيّر', 'br.earl': 'أقرب موعد', 'br.today': 'اليوم', 'br.tom': 'بكرة',
-  'br.out': 'خلص من فرعك', 'pd.rel': 'ممكن يعجبك كمان', 'br.outp': 'المنتج متاح في الفروع دي. اختار فرع تاني بدل ما تمشي.', 'br.use': 'اختار الفرع ده',
+  'br.out': 'خلص من فرعك', 'pd.rel': 'ممكن يعجبك كمان', 'pd.relall': 'تسوّق الكل', 'br.outp': 'المنتج متاح في الفروع دي. اختار فرع تاني بدل ما تمشي.', 'br.use': 'اختار الفرع ده',
   'cmpb.add': 'قارن', 'cmpb.in': 'في المقارنة', 'wish': 'أضف للمفضلة', 'wish.on': 'اتضاف للمفضلة', 'wish.off': 'اتشال من المفضلة', 'wa.tire': 'اسأل عن الإطار ده على واتساب', 'wa.prod': 'اسأل عن المنتج ده على واتساب',
   'sn.ov': 'نظرة عامة', 'sn.sp': 'المواصفات', 'sn.ao': 'الإضافات', 'sn.faq': 'أسئلة شائعة',
   'hl.tires.h': 'هادي وثابت ومعمول لمشاوير القاهرة اليومية.', 'hl.bat.h': 'بتدوّر العربية من أول مرة، كل مرة.', 'hl.t': 'ليه الإطار ده', 'hl.b': 'ليه البطارية دي',
@@ -233,7 +233,7 @@ ${offer()}<div id="inst">${instBlock()}</div>${fitCard()}
   $('#faq')!.innerHTML = `<div class="faq-in"><div><h2 class="h3">${tr('fq.h', 'Good to know before you buy')}</h2><p>${tr('fq.p', 'Still unsure? Call 19725 or chat with us, we reply in minutes.')}</p></div><div class="faq-l">${faqItems().map(([q, a], i) => `<details class="acc"${i === 0 ? ' open' : ''}><summary>${q}<svg class="ic"><use href="#i-chev"></use></svg></summary><div class="accb">${a}</div></details>`).join('')}</div></div>`;
   const f = fits(P);
   const others = products.filter((x) => x.cat === P.cat && x.id !== P.id).sort((a, b) => Number(fits(b) === true) - Number(fits(a) === true) || a.list - b.list).slice(0, 4);
-  $('#rel')!.innerHTML = `<div class="rel-h"><h2 class="h3">${f === null ? tr('pd.rel', 'You might also like') : tr('pd.rel', 'You might also like')}</h2><a class="tlink" href="/shop/products/?c=${P.cat}"><span>${tr('mc.shop', 'Shop all')}</span><svg class="ic flip"><use href="#i-arr"></use></svg></a></div><div class="rel-g">${others.map((x) => cardHTML(x)).join('')}</div>`;
+  $('#rel')!.innerHTML = `<div class="rel-h"><h2 class="h3">${f === null ? tr('pd.rel', 'You might also like') : tr('pd.rel', 'You might also like')}</h2><a class="tlink" href="/shop/products/?c=${P.cat}"><span>${tr('pd.relall', 'Shop all')}</span><svg class="ic flip"><use href="#i-arr"></use></svg></a></div><div class="rel-g">${others.map((x) => cardHTML(x)).join('')}</div>`;
   $$('#rel .rv').forEach((e) => e.classList.add('in'));
   paintSticky(); spy();
   setTitle(`${P.brand} ${P.name} — NACITA AutoCare Shop`, `${P.brand} ${P.name} — متجر ناسيتا أوتو كير`);

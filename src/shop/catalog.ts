@@ -36,8 +36,8 @@ export const products: Product[] = [
   { id: 'oil-gtx', cat: 'oil', brand: 'Castrol', origin: 'uk', name: 'GTX 20W-50', spec: '4 L · Mineral', img: E + 'cat-oil.webp', list: 920, deal: false, warranty: 0, stock: 'in', vol: '4 L', grade: '20W-50', rating: 4.4, reviews: 310 },
   { id: 'oil-gtx-5', cat: 'oil', brand: 'Castrol', origin: 'uk', name: 'GTX 20W-50', spec: '5 L · Mineral', img: E + 'cat-oil.webp', list: 1120, deal: false, warranty: 0, stock: 'in', vol: '5 L', grade: '20W-50', rating: 4.4, reviews: 141 },
   { id: 'care-shampoo', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Car shampoo', spec: '1 L · pH neutral', img: E + 'p-shampoo-cut.webp', list: 180, deal: false, warranty: 0, stock: 'in', rating: 4.3, reviews: 34 },
-  { id: 'care-microfiber', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Microfiber kit', spec: '5 cloths', img: E + 'cat-care.webp', list: 220, deal: false, warranty: 0, stock: 'in', rating: 4.5, reviews: 28 },
-  { id: 'care-shine', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Tire shine', spec: '500 ml spray', img: E + 'cat-care.webp', list: 150, deal: false, warranty: 0, stock: 'in', rating: 4.2, reviews: 19 },
+  { id: 'care-microfiber', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Microfiber kit', spec: '5 cloths', img: E + 'p-microfiber-cut.webp', list: 220, deal: false, warranty: 0, stock: 'in', rating: 4.5, reviews: 28 },
+  { id: 'care-shine', cat: 'care', brand: 'NACITA', origin: 'egypt', name: 'Tire shine', spec: '500 ml spray', img: E + 'p-shine-cut.webp', list: 150, deal: false, warranty: 0, stock: 'in', rating: 4.2, reviews: 19 },
   // Accessories: demo items with a placeholder picture until NACITA sends the real range and photos.
   { id: 'acc-mats', cat: 'acc', brand: 'NACITA', origin: 'egypt', name: 'Floor mats', spec: 'Set of 4 · rubber', img: E + 'acc.svg', list: 650, deal: false, warranty: 0, stock: 'in', rating: 4.4, reviews: 22 },
   { id: 'acc-inflator', cat: 'acc', brand: 'NACITA', origin: 'china', name: 'Tire inflator', spec: '12 V · digital gauge', img: E + 'acc.svg', list: 1450, deal: false, warranty: 12, stock: 'in', rating: 4.5, reviews: 31 },
