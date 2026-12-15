@@ -84,3 +84,4 @@
 @media (max-width:1100px){.crec-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.crec{margin-top:40px}.crec-h{margin-bottom:18px}.crec-h .h3{font-size:26px}.crec-g{gap:12px}.crec-g .pc{border-radius:16px}.accb .aa .btn{width:100%}.accb .aa{justify-content:center}.accf{flex-direction:column;align-items:stretch}.accf .fd,.accf .fd:has(.otp){min-width:0;flex:none}.accf .btn{width:100%;margin-top:0}.accf .otp{max-width:none}}
 .bsel .fl{font-size:13px;font-weight:600;color:var(--t2)}
+[dir=rtl] .accf .ltr::placeholder{text-align:right}
