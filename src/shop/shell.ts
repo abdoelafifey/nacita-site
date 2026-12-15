@@ -248,7 +248,7 @@ ${rc.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.recent', 'Recent searc
   function paintTyped(q: string) {
     const sz = sizeOf(q); const list = findProducts(q); const shown = list.slice(0, 5);
     const head = sz ? row(sizeUrl(sz), 'i-tire', `${tr('sp.insize', 'Tires in size')} <span class="ltr">${sz}</span>`, nProd(list.length), ' sp-hit') : '';
-    const items = shown.map((p) => `<a class="sp-p" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/><span class="sp-t"><small>${esc(p.brand.toUpperCase())}</small><b class="ltr">${esc(lineName(p))}</b><small class="ltr">${esc(lineSpec(p))}</small></span><span class="sp-z">${money(sale(p))}</span></a>`).join('');
+    const items = shown.map((p) => `<a class="sp-p" href="/shop/product/?id=${p.id}"><img alt="" src="${p.img}"/><span class="sp-t"><small>${esc(p.brand.toUpperCase())}</small><b class="ltr">${esc(lineName(p))}</b><small class="${specDir(p)}">${esc(lineSpec(p))}</small></span><span class="sp-z">${money(sale(p))}</span></a>`).join('');
     const none = !list.length ? `<div class="sp-none"><b>${tr('sp.none', 'No products match')} <span class="ltr">${esc(q)}</span></b><p>${tr('sp.tryhint', 'Try a tire size like 205/55 R16, a brand, or find what fits your car.')}</p><div class="sp-l">${row('/shop/?tab=tires&find=car#console', 'i-car', tr('sp.bycar', 'Tires by car'), tr('mf.carp', 'Make, model and year'))}</div></div>` : '';
     const all = list.length ? `<a class="sp-all" href="${sz ? sizeUrl(sz) : qUrl(q)}" data-q="${esc(q)}">${tr('sp.all', 'See all results for')} <span class="ltr">${esc(q)}</span><svg class="ic flip"><use href="#i-arr"></use></svg></a>` : '';
     pan.innerHTML = `<div class="sp-w">${head ? `<div class="sp-l">${head}</div>` : ''}${shown.length ? `<div class="sp-g"><p class="sp-h">${tr('sp.prodh', 'Products')}</p><div class="sp-ps">${items}</div></div>` : ''}${none}${all}</div>`;
@@ -426,7 +426,16 @@ export const branchName = () => (selB === null ? null : isAr() ? flat[selB].a : 
 const svcAr: Record<string, [string, string]> = { 'svc-alignment': ['ضبط زوايا العجل', 'للعربية · في الفرع'], 'svc-balancing': ['ترصيص العجل', 'للعربية · في الفرع'], 'svc-alignment-free': ['ضبط زوايا العجل (مجاني مع 4 إطارات)', 'مشمول في الباقة'] };
 /** Product name/spec for cart lines: services carry Arabic copy, tires and batteries keep their international names. */
 export const lineName = (p: Product) => (isAr() && svcAr[p.id] ? svcAr[p.id][0] : p.name);
-export const lineSpec = (p: Product) => (isAr() && svcAr[p.id] ? svcAr[p.id][1] : p.spec);
+/** Arabic for product specs. Tire sizes and battery codes stay as printed on the product. */
+const specAr: Record<string, string> = {
+  '1 L · Synthetic blend': '1 لتر · نصف صناعي', '4 L · Synthetic blend': '4 لتر · نصف صناعي', '4 L · Full synthetic': '4 لتر · صناعي بالكامل',
+  '4 L · Mineral': '4 لتر · معدني', '5 L · Mineral': '5 لتر · معدني', '1 L · pH neutral': '1 لتر · لطيف على الدهان',
+  '5 cloths': '5 فوط', '500 ml spray': '500 مل · بخّاخ', '12 V · digital gauge': '12 فولت · عدّاد ديجيتال',
+  'Set of 4 · rubber': 'طقم 4 قطع · كاوتش', 'Triangle, cables, first aid': 'مثلث تحذير، كابلات وشنطة إسعافات', 'Vent mount': 'بيتركب على فتحة التكييف',
+};
+export const lineSpec = (p: Product) => (isAr() ? (svcAr[p.id]?.[1] ?? specAr[p.spec] ?? p.spec) : p.spec);
+/** 'ltr' for specs shown as printed (sizes, codes), nothing when the spec is in Arabic. */
+export const specDir = (p: Product) => (lineSpec(p) === p.spec ? 'ltr' : '');
 export const priceOrFree = (n: number) => (n === 0 ? tr('free', 'Free') : money(n));
 let selA: string | null = null;
 try { const v = localStorage.getItem('nacita-area'); if (v && areas.some((a) => a.k === v)) selA = v; } catch { /* ignore */ }
@@ -529,7 +538,7 @@ export function cardHTML(p: Product) {
   const now = sale(p);
   const facts = (p.warranty ? `<span class="fact"><svg class="ic"><use href="#i-shield"></use></svg><span>${warrTxt(p.warranty)}</span></span>` : '') + (p.made !== undefined ? `<span class="fact prd"><svg class="ic"><use href="#i-cal"></use></svg><span>${tr('p.prod', 'Production:')} ${prodTxt(p)}</span></span>` : '');
   return `<article class="pc rv" data-id="${p.id}" data-k="${p.cat}"><div class="pm"><img alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" src="${p.img}"/><div class="bd">${tag}${off}</div><button class="wsh${wish.has(p.id) ? ' on' : ''}" type="button" data-wishid="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="${tr('wish', 'Save to wishlist')}"><svg class="ic"><use href="#i-heart"></use></svg></button>${cmp}</div>
-<div class="pi"><span class="lab">${esc(p.brand.toUpperCase())}${p.cat === 'oil' ? '' : ` <span>${originTxt(p.origin)}</span>`}</span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ltr">${esc(p.spec)}</span>${p.sku ? `<span class="sku">${tr('p.sku', 'SKU')} <span class="ltr">${p.sku}</span></span>` : ''}${fit}${facts ? `<span class="pfx">${facts}</span>` : ''}
+<div class="pi"><span class="lab">${esc(p.brand.toUpperCase())}${p.cat === 'oil' ? '' : ` <span>${originTxt(p.origin)}</span>`}</span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ${specDir(p)}">${esc(lineSpec(p))}</span>${p.sku ? `<span class="sku">${tr('p.sku', 'SKU')} <span class="ltr">${p.sku}</span></span>` : ''}${fit}${facts ? `<span class="pfx">${facts}</span>` : ''}
 <div class="pr"><b>${money(now)}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}</div>${p.deal ? `<span class="sv">${tr('p.save', 'Save')} ${money(p.list - now)} · ${tr('p.vat', 'inc. VAT')}</span>` : `<span class="sv">${tr('p.vat', 'inc. VAT')}</span>`}<span class="stk${p.stock === 'low' ? ' low' : ''}">${p.stock === 'low' ? tr('p.low', 'Limited stock') : tr('p.in', 'In stock')}</span></div>
 <div class="pa"><button class="btn btn-out buy" data-buy="${p.id}" type="button">${tr('p.buy', 'Buy now')}</button><button class="btn btn-out add" data-add="${p.id}" type="button"><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('p.add', 'Add')}</span></button></div></article>`;
 }
@@ -573,7 +582,7 @@ export function paintCartUI() {
     $('.mc-f', mcd)!.hidden = true; $('#mcShip')!.innerHTML = ''; return;
   }
   $('.mc-f', mcd)!.hidden = false;
-  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ltr">${esc(lineSpec(l.p))}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
+  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ${specDir(l.p)}">${esc(lineSpec(l.p))}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
   const sub = $('#mcSub')!; countTo(sub, t.total, (v) => money(v));
   // 4th tire free nudge
   const tires = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);

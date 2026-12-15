@@ -1,5 +1,5 @@
 import './pdp.css';
-import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt } from './shell';
+import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt, lineSpec, specDir } from './shell';
 import { byId, products, sale, SPEED_KMH as SPEED, LOAD_KG as LOAD, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce, scrollToEl } from './motion';
@@ -202,7 +202,7 @@ function render() {
   const tagEn = { best: 'BEST SELLER', rec: 'RECOMMENDED', prem: 'PREMIUM', new: 'NEW' } as const;
   const tag = P.tag ? `<span class="bdg ${P.tag === 'prem' ? 'prem' : P.tag === 'best' ? '' : 'out'}">${tr('tg.' + P.tag, tagEn[P.tag])}</span>` : '';
   const gal = `<div class="gal"><div class="gmain" id="gmain"><div class="bd">${tag}${P.deal ? '<span class="bdg deal ltr">-25%</span>' : ''}</div>${galleryViews.map((v, i) => `<img class="gi ${v}${i === img ? ' on' : ''}" alt="${esc(P.brand + ' ' + P.name)}" src="${P.img}"/>`).join('')}</div><div class="gth">${galleryViews.map((v, i) => `<button type="button" data-img="${i}" class="${i === img ? 'on' : ''}" aria-label="${i + 1}"><img class="${v}" alt="" src="${P.img}"/></button>`).join('')}</div></div>`;
-  const info = `<div class="info"><span class="lab">${esc(P.brand.toUpperCase())} <span>${P.cat === 'tires' ? (isAr() ? 'إطار' : 'TOURING TIRE').replace('TOURING TIRE', '').trim() : ''}</span></span><h1 class="ltr">${esc(P.name)}</h1><span class="spec ltr">${esc(P.spec)}</span>
+  const info = `<div class="info"><span class="lab">${esc(P.brand.toUpperCase())} <span>${P.cat === 'tires' ? (isAr() ? 'إطار' : 'TOURING TIRE').replace('TOURING TIRE', '').trim() : ''}</span></span><h1 class="ltr">${esc(P.name)}</h1><span class="spec ${specDir(P)}">${esc(lineSpec(P))}</span>
 ${facts()}${fitBox()}
 <div class="price"><b>${money(now)}</b>${P.deal ? `<s>${money(P.list).replace(/<[^>]+>/g, '')}</s><span class="sv">${tr('pd.save', 'Save')} ${money(P.list - now)}</span>` : ''}<small>${tr('pd.inc', 'inc. VAT')}${isTire ? ' · ' + tr('pd.pertire', 'per tire') : ''}${P.deal ? ' · ' + (isAr() ? 'السعر بعد خصم 25%' : 'price already includes the 25% discount') : ''}</small></div>
 <div class="tot" id="tot"${qty > 1 ? '' : ' hidden'}><span>${tr('pd.total', 'Total')} · ${qty}</span><b id="totN">${money(total())}</b></div>
