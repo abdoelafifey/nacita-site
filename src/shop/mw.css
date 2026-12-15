@@ -9,8 +9,8 @@
 .mwhero-crumb{padding-block:22px 0}
 .mwhero .crumb{color:rgba(255,255,255,.78);padding:0}.mwhero .crumb .ic{color:rgba(255,255,255,.55)}.mwhero .crumb [aria-current]{color:#fff}
 .mwhero-in{margin-top:auto;width:100%;padding-block:40px 104px;display:flex;flex-direction:column;gap:30px}
-.mwhero h1{font-weight:600;font-size:clamp(48px,7.2vw,112px);line-height:.94;letter-spacing:-.045em;text-wrap:balance;max-width:11ch}
-[dir=rtl] .mwhero h1{letter-spacing:0;line-height:1.14;max-width:12ch}
+.mwhero h1{font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+[dir=rtl] .mwhero h1{letter-spacing:0;line-height:1.2}
 .mwhero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.3);padding-top:26px}
 .mwhero-side{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .mwhero-side p{font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:rgba(255,255,255,.9);max-width:44ch}
@@ -48,7 +48,7 @@
 .mwall[open] summary .ic{transform:rotate(180deg)}
 .mwall .mwa{margin-top:12px;padding-top:18px;border-top:1px solid var(--line);row-gap:18px}
 .mwall .mwa .mwh{grid-column:1/-1;margin:0;color:var(--t3);font-size:14.5px}
-.mwhero-dock+.xs{padding-top:clamp(64px,7vw,112px)}
+.mwhero-dock+.xs{padding-top:var(--sec-band)}
 
 /* --- 1. Job explorer --- */
 .mwx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-bottom:clamp(20px,2.4vw,32px)}

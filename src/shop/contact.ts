@@ -30,7 +30,7 @@ const topics = () => [1, 2, 3, 4].map((i) => tr('ct.t' + i, ['', 'Product questi
 
 const top = () => `<header class="mwhero cthero"><div class="mwhero-bg"><img src="/img/x/ct-hero.webp" alt="${tr('ct.alt', 'A NACITA customer care advisor talking with a customer at the branch counter')}" fetchpriority="high"/></div>
 <div class="wrap mwhero-crumb">${crumb([[tr('x.home', 'Home'), '/shop/'], [tr('ct.crumb', 'Contact')]])}</div>
-<div class="wrap mwhero-in"><h1 class="rv">${tr('ct.h', 'We are one call<br>away.')}</h1>
+<div class="wrap mwhero-in"><h1 class="rv">${tr('ct.h', 'We are one<br>call away.')}</h1>
 <div class="mwhero-row rv"><div class="mwhero-side"><p>${tr('ct.p', 'A question about a tire, an order or a booking? Call us, message us on WhatsApp or write to us, and our team gets back to you the same working day.')}</p>
 <div class="mwhero-cta"><a class="btn btn-brand" href="tel:19725">${ic('phone')}${tr('ct.call', 'Call 19725')}</a><a class="btn mwhero-wa" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa')}${tr('ct.wa', 'WhatsApp us')}</a></div></div>
 <ul class="mwhero-facts">${([['19725', tr('ct.f1', 'hotline')], ['16', tr('ct.f2', 'branches')], [tr('ct.f3v', 'Same day'), tr('ct.f3', 'reply on working days')]] as const).map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul></div></div></header>`;
