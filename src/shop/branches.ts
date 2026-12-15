@@ -106,7 +106,7 @@ page(render, () => {
     const b = (e.target as Element).closest<HTMLElement>('[data-show]'); if (!b) return;
     const i = Number(b.dataset.show);
     if ((city !== 0 && flat[i].g !== city) || q) { city = 0; q = ''; ($('#bq') as HTMLInputElement).value = ''; $$('#bc button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.c === '0')); refresh(); fit(); }
-    $('#find')!.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => select(i), 600);
+    $('#find .loc-m')!.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => select(i), 600);
   });
   $('#bl')!.addEventListener('click', (e) => { const r = (e.target as Element).closest<HTMLElement>('.lr'); if (r) select(Number(r.dataset.i)); });
   $('#bl')!.addEventListener('mouseover', (e) => { const r = (e.target as Element).closest<HTMLElement>('.lr'); if (r && active !== Number(r.dataset.i)) { active = Number(r.dataset.i); paintPins(); } });

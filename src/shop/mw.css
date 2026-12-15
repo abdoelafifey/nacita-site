@@ -265,6 +265,7 @@
 #find{scroll-margin-top:96px}
 @media (max-width:900px){
   .brhero .mwhero-bg img{object-position:72% 58%}
+  .brhero::before{background:linear-gradient(180deg,rgba(8,28,20,.62) 0%,rgba(8,28,20,.2) 22%,rgba(8,28,20,.5) 42%,rgba(8,28,20,.86) 62%,rgba(8,28,20,.95) 100%)}
   .brdock,[dir=rtl] .brdock{flex-wrap:wrap;padding:16px;border-radius:22px}
   .brdock-ic{width:44px;height:44px;border-radius:14px}
   .brdock-a{width:100%}.brdock-a .btn{flex:1 1 150px}
