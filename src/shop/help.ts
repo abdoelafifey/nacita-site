@@ -29,8 +29,10 @@ const enT: Record<string, string[]> = {
   terms: ['Prices include VAT and are confirmed at payment.', 'Offers run for a limited time and can change without notice.', 'Fitting happens after a vehicle check and can be postponed for safety reasons.'],
   privacy: ['We collect only what we need to confirm your order and appointment.', 'We do not share your data except what is needed to complete the order.', 'You can ask us to correct or delete your data at any time.'],
 };
-// transform-proof scroll: reveal animations shift getBoundingClientRect, offsetTop ignores them
-function goSec(el: HTMLElement) { let y = 0; for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop; scrollToEl(y - 150, 0); }
+// scroll so the section title sits under the sticky header; the clicked tab stays marked until the reader scrolls by hand
+let lockId = '';
+function mark(id: string) { $$('#hnav a').forEach((l) => l.classList.toggle('on', l.dataset.s === id)); }
+function goSec(el: HTMLElement) { lockId = el.id; mark(el.id); const y = el.getBoundingClientRect().top + scrollY - 150; scrollToEl(Math.max(0, y), 0); }
 let pick = 0, track: 'idle' | 'bad' | 'ok' = 'idle';
 function render() {
   $('#crumb')!.innerHTML = `<a href="/shop/">${tr('hl.home', 'Home')}</a><svg class="ic flip"><use href="#i-chevr"></use></svg><span aria-current="page">${tr('hl.crumb', 'Help')}</span>`;
@@ -43,20 +45,30 @@ function render() {
   const steps = ['hl.st1', 'hl.st2', 'hl.st3', 'hl.st4'], se = ['Order received', 'Appointment confirmed', 'Ready for fitting', 'Fitted'];
   const tr2 = `<section id="track" class="hs-sec"><h2 class="h3">${tr('hl.track', 'Track your order')}</h2><p class="lead2">${tr('hl.track.p', 'Enter your order number and the mobile number you used.')}</p><form class="tf" id="tf"><label class="fd${track === 'bad' ? ' bad' : ''}"><span>${tr('hl.order', 'Order number')}</span><input name="o" placeholder="NA-123456" dir="ltr" autocomplete="off"/></label><label class="fd${track === 'bad' ? ' bad' : ''}"><span>${tr('hl.phone', 'Mobile number')}</span><input name="p" placeholder="01XXXXXXXXX" dir="ltr" inputmode="tel" autocomplete="tel"/></label><button class="btn btn-dark" type="submit">${tr('hl.check', 'Track')}</button></form>${track === 'bad' ? `<em class="er">${tr('hl.err', 'Check the order number (like NA-123456) and the mobile number.')}</em>` : ''}${track === 'ok' ? `<ol class="tl">${steps.map((k, i) => `<li class="${i < 2 ? 'dn' : i === 2 ? 'on' : ''}"><i>${i < 2 ? '<svg class="ic"><use href="#i-check"></use></svg>' : i + 1}</i><span>${tr(k, se[i])}</span></li>`).join('')}</ol><p class="note3">${tr('hl.demo', 'Illustrative status for the demo.')}</p>` : ''}</section>`;
   const list = (id: string, k: string, e: string, key: string) => `<section id="${id}" class="hs-sec"><h2 class="h3">${tr(k, e)}</h2><ul class="pl">${enT[key].map((t, i) => `<li>${tr(`hl.${key === 'returns' ? 'ret' : key === 'privacy' ? 'priv' : key}.${i + 1}`, t)}</li>`).join('')}</ul><p class="note3">${tr('hl.draft', 'Draft text for the prototype. Final wording comes from NACITA.')}</p></section>`;
-  const contact = `<section id="contact" class="hs-sec"><h2 class="h3">${tr('hl.contact', 'Contact us')}</h2><div class="cg"><a class="cc" href="tel:19725"><svg class="ic"><use href="#i-phone"></use></svg><span><small>${tr('hl.c.call', 'Call')}</small><b class="ltr">19725</b></span></a><a class="cc" href="#"><svg class="ic"><use href="#i-wa"></use></svg><span><small>${tr('hl.c.wa', 'WhatsApp')}</small><b>19725</b></span></a><a class="cc" href="mailto:info@nacitaautocare.com"><svg class="ic"><use href="#i-mail"></use></svg><span><small>${tr('hl.c.mail', 'Email')}</small><b class="ltr">info@nacitaautocare.com</b></span></a></div></section>`;
+  const contact = `<section id="contact" class="hs-sec"><h2 class="h3">${tr('hl.contact', 'Contact us')}</h2><div class="cg"><a class="cc" href="tel:19725"><svg class="ic"><use href="#i-phone"></use></svg><span><small>${tr('hl.c.call', 'Call')}</small><b class="ltr">19725</b></span></a><a class="cc" href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"></use></svg><span><small>${tr('hl.c.wa', 'WhatsApp')}</small><b>19725</b></span></a><a class="cc" href="mailto:info@nacitaautocare.com"><svg class="ic"><use href="#i-mail"></use></svg><span><small>${tr('hl.c.mail', 'Email')}</small><b class="ltr cc-em">info@nacitaautocare.com</b></span></a></div></section>`;
   $('#hbody')!.innerHTML = size + tr2 + list('ship', 'hl.ship', 'Shipping & delivery', 'ship') + list('returns', 'hl.ret', 'Returns & warranty', 'returns') + list('terms', 'hl.terms', 'Terms', 'terms') + list('privacy', 'hl.priv', 'Privacy', 'privacy') + contact;
   spy();
 }
+let spyOn = false;
 function spy() {
-  const links = $$('#hnav a');
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.dataset.s === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
-  $$('.hs-sec').forEach((s) => io.observe(s));
+  mark(lockId || 'size');
+  if (spyOn) return; spyOn = true;
+  const pick = () => {
+    if (lockId) return;
+    const list = $$<HTMLElement>('.hs-sec'); if (!list.length) return;
+    let cur = list[0].id;
+    list.forEach((s) => { if (s.getBoundingClientRect().top <= 220) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = list[list.length - 1].id;
+    mark(cur);
+  };
+  addEventListener('scroll', pick, { passive: true });
+  ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, () => { lockId = ''; }, { passive: true }));
 }
 document.addEventListener('click', (e) => {
   const t = e.target as Element;
   const p = t.closest<HTMLElement>('[data-part]'); if (p) { pick = +p.dataset.part!; $$('[data-part]').forEach((x, i) => x.classList.toggle('on', i === pick)); const b = $('.pexp')!; b.innerHTML = `<b>${tr(parts[pick][1], parts[pick][2])}</b><p>${tr(parts[pick][1] + '.p', en[parts[pick][1] + '.p'])}</p>`; if (!reduce) gsap.from(b.children, { y: 10, opacity: 0, duration: 0.5, ease: 'expo.out', stagger: 0.05 }); return; }
   if (t.closest('[data-act=chcar]')) openCar();
-  const a = t.closest<HTMLAnchorElement>('#hnav a'); if (a) { e.preventDefault(); goSec($("#" + a.dataset.s!)!); history.replaceState(null, '', '#' + a.dataset.s); }
+  const a = t.closest<HTMLAnchorElement>('#hnav a'); if (a) { e.preventDefault(); e.stopImmediatePropagation(); goSec($("#" + a.dataset.s!)!); history.replaceState(null, '', '#' + a.dataset.s); }
 });
 document.addEventListener('submit', (e) => {
   const f = e.target as HTMLFormElement; if (f.id !== 'tf') return; e.preventDefault();
