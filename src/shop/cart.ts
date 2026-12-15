@@ -18,11 +18,11 @@ reg({
   'ck.rec': 'ممكن يعجبك كمان', 'ck.recall': 'تسوّق الكل',
   'ck.ok': 'تم استلام طلبك', 'ck.okp': 'هنكلّمك عشان نأكد الميعاد. رقم طلبك:', 'ck.okp2': 'هنبعتلك رسالة لما طلبك يخرج. رقم طلبك:', 'ck.track': 'تتبّع الطلب', 'ck.sumry': 'تفاصيل الطلب', 'ck.when2': 'الموعد', 'ck.area': 'المنطقة',
   'ck.visit': 'رسوم الزيارة', 'ck.areap': 'اختار منطقتك وهتظهر رسوم الزيارة',
-  'ck.acc.h': 'احفظ عربيتك وبياناتك للمرة الجاية', 'ck.acc.p': 'من غير باسورد. هنبعتلك كود على إيميلك تأكد بيه إنه إيميلك، وبنفس الطريقة بتدخل كل مرة.',
+  'ck.acc.h': 'احفظ عربيتك وبياناتك للمرة الجاية', 'ck.acc.p': 'من غير باسورد. هنبعتلك كود على إيميلك تأكد بيه، وبنفس الطريقة هتدخل كل مرة.',
   'ck.acc.em': 'الإيميل', 'ck.acc.send': 'ابعتلي الكود', 'ck.acc.emerr': 'اكتب إيميل صحيح',
   'ck.acc.ch': 'اكتب الكود اللي وصلك', 'ck.acc.cp': 'بعتنا كود من 6 أرقام على', 'ck.acc.code': 'الكود', 'ck.acc.conf': 'أكّد وافتح حسابي',
-  'ck.acc.cerr': 'الكود 6 أرقام', 'ck.acc.chg': 'غيّر الإيميل', 'ck.acc.rs': 'ابعت الكود تاني', 'ck.acc.rsin': 'تقدر تطلب كود تاني بعد', 'ck.acc.sec': 'ث',
-  'ck.acc.sent': 'بعتنالك كود جديد', 'ck.acc.spam': 'مش لاقيه؟ بص في الـ Spam.', 'ck.acc.demo': 'نسخة تجريبية: أي 6 أرقام هتشتغل.',
+  'ck.acc.cerr': 'الكود 6 أرقام', 'ck.acc.chg': 'غيّر الإيميل', 'ck.acc.rs': 'ابعت الكود تاني', 'ck.acc.rsin': 'تقدر تطلب كود تاني بعد', 'ck.acc.sec': 'ثانية',
+  'ck.acc.sent': 'بعتنالك كود جديد', 'ck.acc.spam': 'مش لاقيه؟ بص في الرسايل المزعجة (Spam).', 'ck.acc.demo': 'نسخة تجريبية: أي 6 أرقام هتشتغل.',
   'ck.acc.b1': 'عربيتك محفوظة، فتشوف على طول إيه اللي يركب عليها', 'ck.acc.b2': 'عروض على قد عربيتك واحتياجاتها', 'ck.acc.b3': 'طلباتك ومواعيدك في مكان واحد',
   'ck.acc.go': 'اعمل حسابي', 'ck.acc.no': 'مش دلوقتي', 'ck.acc.ok': 'حسابك جاهز', 'ck.acc.okp': 'طلبك وعربيتك محفوظين في حسابك.', 'ck.acc.okp2': 'طلبك محفوظ في حسابك. ضيف عربيتك في أي وقت عشان تشوف اللي يركب عليها.', 'ck.acc.soon': 'تقدر تعمل حسابك بعدين من صفحة طلبك.',
 });
@@ -96,7 +96,7 @@ function accBlock() {
   if (acc === 'no') return `<p class="accno">${tr('ck.acc.soon', 'You can create your account later from your order page.')}</p>`;
   if (acc === 'code') return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.ch', 'Enter the code we sent you')}</h3><p>${tr('ck.acc.cp', 'We sent a 6-digit code to')} <b class="ltr">${esc(accEmail)}</b></p></div></div>
 <form class="accf" data-accform="code" novalidate><label class="fd${accErr ? ' bad' : ''}"><span>${tr('ck.acc.code', 'Code')}</span><input class="otp ltr" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-describedby="accdemo"/>${accErr ? `<em>${accErr}</em>` : ''}</label><button class="btn btn-brand" type="submit">${tr('ck.acc.conf', 'Confirm and open my account')}</button></form>
-<p class="accmeta">${accWait > 0 ? `<span>${tr('ck.acc.rsin', 'You can ask for a new code in')} <b data-accwait>${accWait}</b> ${tr('ck.acc.sec', 's')}</span>` : `<button class="tlink" type="button" data-accdo="resend">${tr('ck.acc.rs', 'Send the code again')}</button>`}<button class="tlink" type="button" data-accdo="change">${tr('ck.acc.chg', 'Change email')}</button></p>
+<p class="accmeta">${accWait > 0 ? `<span>${tr('ck.acc.rsin', 'You can ask for a new code in')} <b data-accwait>${accWait}</b> ${tr('ck.acc.sec', 'seconds')}</span>` : `<button class="tlink" type="button" data-accdo="resend">${tr('ck.acc.rs', 'Send the code again')}</button>`}<button class="tlink" type="button" data-accdo="change">${tr('ck.acc.chg', 'Change email')}</button></p>
 <p class="cknote" id="accdemo">${tr('ck.acc.spam', "Can't find it? Check your spam folder.")} ${tr('ck.acc.demo', 'Prototype: any 6 digits work.')}</p></div>`;
   return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.h', 'Save your car and details for next time')}</h3><p>${tr('ck.acc.p', "No password. We email you a code to confirm it's you, and you sign in the same way every time.")}</p></div></div>
 <ul>${c ? `<li><svg class="ic"><use href="#i-car"></use></svg><span>${tr('ck.acc.b1', 'Your car is saved, so you see what fits right away')}<b class="ltr">${esc(carName(c, isAr()))}</b></span></li>` : `<li><svg class="ic"><use href="#i-car"></use></svg><span>${tr('ck.acc.b1', 'Your car is saved, so you see what fits right away')}</span></li>`}<li><svg class="ic"><use href="#i-tag"></use></svg><span>${tr('ck.acc.b2', 'Offers picked for your car')}</span></li><li><svg class="ic"><use href="#i-cal"></use></svg><span>${tr('ck.acc.b3', 'Your orders and bookings in one place')}</span></li></ul>
