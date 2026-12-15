@@ -4,7 +4,7 @@ import { branches } from '../branches';
 import { areas, branchInfo } from './areas';
 import { footerAr } from '../footer-ar';
 import { makes, years, widths, ratios, rims, findModel, carName, tireOf, fitSizes, modelSizes, type Car } from './cars';
-import { byId, sale, products, type Product } from './catalog';
+import { byId, sale, products, tradeOff, withOld, type Product } from './catalog';
 import { initMotion, lockScroll, reveal, fly, countTo, gsap } from './motion';
 
 export { reveal, countTo, gsap, lockScroll };
@@ -30,7 +30,7 @@ export const ar: Record<string, string> = {
   'mc.t': 'سلتك', 'mc.note': 'مكان التركيب وميعاده بتختارهم في السلة. رسوم التوصيل بتظهر قبل ما تدفع.', 'mc.go': 'اذهب للسلة', 'ct.sub': 'الإجمالي الفرعي',
   'mycar.eye': 'سيارتي', 'mycar.t': 'ضيف سيارتك', 'mycar.p': 'هنعرض لك الإطارات والبطاريات والزيت المناسبة لسيارتك بس. وبتتحفظ على جهازك.', 'mycar.save': 'احفظ السيارة',
   // product cards (shared)
-  'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
+  'tg.best': 'الأكثر مبيعًا', 'tg.rec': 'موصى به', 'tg.prem': 'بريميوم', 'tg.new': 'جديد', 'p.cmp': 'قارن', 'p.save': 'وفّر', 'p.vat': 'شامل الضريبة', 'p.old': 'مع تسليم بطاريتك القديمة', 'p.noold': 'من غير تسليم القديمة', 'mc.old': 'مع تسليم البطارية القديمة', 'p.in': 'متاح', 'p.low': 'كمية محدودة', 'p.buy': 'اشترِ الآن', 'p.add': 'أضف', 'p.fits': 'مناسب لـ',
   'o.china': '· الصين', 'o.egypt': '· مصر', 'o.turkey': '· تركيا', 'o.italy': '· إيطاليا', 'o.france': '· فرنسا', 'o.japan': '· اليابان', 'o.germany': '· ألمانيا', 'o.korea': '· كوريا', 'o.uk': '· بريطانيا', 'o.taiwan': '· تايوان',
   'w.3y': 'ضمان 3 سنين', 'w.2y': 'ضمان سنتين', 'w.1y': 'ضمان سنة', 'w.18m': 'ضمان 18 شهر', 'p.prod': 'الإنتاج:', 'p.sku': 'كود المنتج',
 };
@@ -84,22 +84,33 @@ export const plainMoney = (n: number) => `EGP ${n.toLocaleString('en-US', { mini
 const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } };
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 
-export type Line = { id: string; qty: number };
+export type Line = { id: string; qty: number; old?: boolean };
+/** Client comment 13: the shopper's last choice on handing in an old battery. Default: yes. */
+export const oldBat = { get: () => read<boolean>('nacita-oldbat', true), set: (v: boolean) => write('nacita-oldbat', v) };
+const lineOld = (p: Product, l: Line) => tradeOff(p) > 0 && (l.old ?? true);
 export const cart = {
   get: (): Line[] => read<Line[]>('nacita-cart', []).filter((l) => byId(l.id)),
   set(l: Line[]) { write('nacita-cart', l); dispatchEvent(new Event('cartchange')); },
-  add(id: string, qty = 1) { const l = cart.get(); const x = l.find((i) => i.id === id); if (x) x.qty = Math.min(12, x.qty + qty); else l.push({ id, qty }); cart.set(l); },
+  /** `old`: battery trade-in choice. Left out, a battery takes the shopper's last choice. */
+  add(id: string, qty = 1, old?: boolean) {
+    const p = byId(id); const can = !!p && tradeOff(p) > 0; const o = old ?? oldBat.get();
+    const l = cart.get(); const x = l.find((i) => i.id === id);
+    if (x) { x.qty = Math.min(12, x.qty + qty); if (can && old !== undefined) x.old = old; } else l.push(can ? { id, qty, old: o } : { id, qty });
+    cart.set(l);
+  },
   setQty(id: string, qty: number) { cart.set(cart.get().map((i) => (i.id === id ? { ...i, qty: Math.max(1, Math.min(12, qty)) } : i))); },
+  setOld(id: string, old: boolean) { oldBat.set(old); cart.set(cart.get().map((i) => (i.id === id ? { ...i, old } : i))); },
   remove(id: string) { cart.set(cart.get().filter((i) => i.id !== id)); },
   clear() { cart.set([]); },
   count: () => cart.get().reduce((a, b) => a + b.qty, 0),
   totals() {
     const lines = cart.get().map((l) => {
-      const p = byId(l.id)!; const unit = sale(p); const freeUnits = p.cat === 'tires' ? Math.floor(l.qty / 4) : 0;
-      return { p, qty: l.qty, unit, list: p.list, freeUnits, line: unit * (l.qty - freeUnits), was: p.list * l.qty };
+      const p = byId(l.id)!; const old = lineOld(p, l); const off = old ? tradeOff(p) : 0;
+      const unit = sale(p) - off; const freeUnits = p.cat === 'tires' ? Math.floor(l.qty / 4) : 0;
+      return { p, qty: l.qty, unit, list: p.list, freeUnits, line: unit * (l.qty - freeUnits), was: p.list * l.qty, old, off, trade: off * l.qty };
     });
-    const was = lines.reduce((a, b) => a + b.was, 0), total = lines.reduce((a, b) => a + b.line, 0);
-    return { lines, was, total, saved: was - total };
+    const was = lines.reduce((a, b) => a + b.was, 0), total = lines.reduce((a, b) => a + b.line, 0), trade = lines.reduce((a, b) => a + b.trade, 0);
+    return { lines, was, total, trade, saved: was - total - trade };
   },
 };
 export const wish = {
@@ -529,6 +540,11 @@ export function fits(p: Product): boolean | null {
   return null;
 }
 export const stars = (n: number) => `<span class="stars" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg class="ic${i + 1 <= Math.round(n) ? ' on' : ''}"><use href="#i-star"></use></svg>`).join('')}</span>`;
+/** Client comment 13: batteries show two labelled prices, with and without handing in the old battery. */
+function tradePrices(p: Product) {
+  const strike = p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : '';
+  return `<div class="trp"><span class="tl"><svg class="ic"><use href="#i-swap"></use></svg>${tr('p.old', 'With your old battery')}</span><div class="pr"><b>${money(withOld(p))}</b>${strike}</div><span class="t2"><span>${tr('p.noold', 'Without old battery')}</span><b>${money(sale(p))}</b></span></div><span class="sv">${tr('p.vat', 'inc. VAT')}</span>`;
+}
 export function cardHTML(p: Product) {
   const tag = p.tag ? `<span class="bdg ${tagCls[p.tag]}">${tr(tagKey[p.tag][0], tagKey[p.tag][1])}</span>` : '';
   const off = p.deal ? `<span class="bdg deal ltr">-25%</span>` : "";
@@ -539,7 +555,7 @@ export function cardHTML(p: Product) {
   const facts = (p.warranty ? `<span class="fact"><svg class="ic"><use href="#i-shield"></use></svg><span>${warrTxt(p.warranty)}</span></span>` : '') + (p.made !== undefined ? `<span class="fact prd"><svg class="ic"><use href="#i-cal"></use></svg><span>${tr('p.prod', 'Production:')} ${prodTxt(p)}</span></span>` : '');
   return `<article class="pc rv" data-id="${p.id}" data-k="${p.cat}"><div class="pm"><img alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" src="${p.img}"/><div class="bd">${tag}${off}</div><button class="wsh${wish.has(p.id) ? ' on' : ''}" type="button" data-wishid="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="${tr('wish', 'Save to wishlist')}"><svg class="ic"><use href="#i-heart"></use></svg></button>${cmp}</div>
 <div class="pi"><span class="lab">${esc(p.brand.toUpperCase())}${p.cat === 'oil' ? '' : ` <span>${originTxt(p.origin)}</span>`}</span><h3 class="ltr"><a href="/shop/product/?id=${p.id}">${esc(p.name)}</a></h3><span class="sp ${specDir(p)}">${esc(lineSpec(p))}</span>${p.sku ? `<span class="sku">${tr('p.sku', 'SKU')} <span class="ltr">${p.sku}</span></span>` : ''}${fit}${facts ? `<span class="pfx">${facts}</span>` : ''}
-<div class="pr"><b>${money(now)}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}</div>${p.deal ? `<span class="sv">${tr('p.save', 'Save')} ${money(p.list - now)} · ${tr('p.vat', 'inc. VAT')}</span>` : `<span class="sv">${tr('p.vat', 'inc. VAT')}</span>`}<span class="stk${p.stock === 'low' ? ' low' : ''}">${p.stock === 'low' ? tr('p.low', 'Limited stock') : tr('p.in', 'In stock')}</span></div>
+${tradeOff(p) ? tradePrices(p) : `<div class="pr"><b>${money(now)}</b>${p.deal ? `<s>${money(p.list).replace(/<[^>]+>/g, '')}</s>` : ''}</div>${p.deal ? `<span class="sv">${tr('p.save', 'Save')} ${money(p.list - now)} · ${tr('p.vat', 'inc. VAT')}</span>` : `<span class="sv">${tr('p.vat', 'inc. VAT')}</span>`}`}<span class="stk${p.stock === 'low' ? ' low' : ''}">${p.stock === 'low' ? tr('p.low', 'Limited stock') : tr('p.in', 'In stock')}</span></div>
 <div class="pa"><button class="btn btn-out buy" data-buy="${p.id}" type="button">${tr('p.buy', 'Buy now')}</button><button class="btn btn-out add" data-add="${p.id}" type="button"><svg class="ic"><use href="#i-cart"></use></svg><span>${tr('p.add', 'Add')}</span></button></div></article>`;
 }
 
@@ -582,7 +598,7 @@ export function paintCartUI() {
     $('.mc-f', mcd)!.hidden = true; $('#mcShip')!.innerHTML = ''; return;
   }
   $('.mc-f', mcd)!.hidden = false;
-  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ${specDir(l.p)}">${esc(lineSpec(l.p))}</span><div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
+  list.innerHTML = t.lines.map((l) => `<div class="mc-i" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ${specDir(l.p)}">${esc(lineSpec(l.p))}</span>${l.old ? `<span class="oldt"><svg class="ic"><use href="#i-swap"></use></svg>${tr('mc.old', 'With your old battery')}</span>` : ''}<div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('mc.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('p.free', 'free tire')}</span>` : ''}</div></div>`).join('');
   const sub = $('#mcSub')!; countTo(sub, t.total, (v) => money(v));
   // 4th tire free nudge
   const tires = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);

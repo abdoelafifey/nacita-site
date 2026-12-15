@@ -9,6 +9,8 @@ export type Product = {
   ah?: number; cca?: number; code?: string; vol?: string; grade?: string; rating: number; reviews: number;
   /** Demo: months since production (tires and batteries). The live store reads the DOT / production code. */
   made?: number;
+  /** Client comment 13: off the price when you hand in your old battery. Demo amounts until NACITA confirms them. */
+  trade?: number;
   sku?: string;
 };
 const E = '/img/f/';
@@ -24,10 +26,10 @@ export const products: Product[] = [
   { id: 'kumho-es31', cat: 'tires', brand: 'Kumho', origin: 'korea', name: 'Ecsta HS52', spec: '205/55 R16 · V', img: E + 'p-sailun-elite-cut.webp', list: 4280, deal: true, warranty: 24, stock: 'in', type: 'passenger', size: '205/55 R16', w: '205', r: '55', rim: 'R16', load: '91', speed: 'V', season: 'summer', rating: 4.4, reviews: 46, made: 5 },
   { id: 'nexen-nblue', cat: 'tires', brand: 'Nexen', origin: 'korea', name: "N'blue HD Plus", spec: '195/65 R15 · H', img: E + 'p-sailun-eco-cut.webp', list: 3640, deal: true, warranty: 24, stock: 'in', type: 'passenger', size: '195/65 R15', w: '195', r: '65', rim: 'R15', load: '91', speed: 'H', season: 'all', rating: 4.3, reviews: 38, made: 15 },
   { id: 'sailun-terramax', cat: 'tires', brand: 'Sailun', origin: 'china', name: 'Terramax CVR', spec: '265/65 R17 · H', img: E + 'p-sailun-elite-cut.webp', list: 6370, deal: true, warranty: 24, stock: 'low', type: 'suv', size: '265/65 R17', w: '265', r: '65', rim: 'R17', load: '112', speed: 'H', season: 'all', rating: 4.4, reviews: 41, made: 10 },
-  { id: 'bat-durana-plus', cat: 'bat', brand: 'Durana', origin: 'egypt', name: 'TD70L Plus', spec: '62 Ah · 480 CCA', img: E + 'p-durana-cut.webp', list: 2745, deal: true, warranty: 12, stock: 'low', tag: 'best', ah: 62, cca: 480, code: 'TD70L', rating: 4.5, reviews: 154, made: 2 },
-  { id: 'bat-hugel-ultra', cat: 'bat', brand: 'Hugel', origin: 'turkey', name: 'TD70L Ultra', spec: '62 Ah · L2 062 054 013', img: E + 'p-hugel-cut.webp', list: 4253, deal: true, warranty: 18, stock: 'low', tag: 'prem', ah: 62, cca: 540, code: 'L2 062 054 013', rating: 4.7, reviews: 89, made: 7 },
-  { id: 'bat-ns60', cat: 'bat', brand: 'Durana', origin: 'egypt', name: 'NS60 Classic', spec: '45 Ah · 380 CCA', img: E + 'p-durana-cut.webp', list: 1980, deal: true, warranty: 12, stock: 'in', ah: 45, cca: 380, code: 'NS60', rating: 4.3, reviews: 77, made: 15 },
-  { id: 'bat-hugel-75', cat: 'bat', brand: 'Hugel', origin: 'turkey', name: 'Power 75', spec: '75 Ah · 640 CCA', img: E + 'p-hugel-cut.webp', list: 4980, deal: true, warranty: 18, stock: 'in', ah: 75, cca: 640, code: 'L3 075 066 015', rating: 4.6, reviews: 52, made: 4 },
+  { id: 'bat-durana-plus', cat: 'bat', brand: 'Durana', origin: 'egypt', name: 'TD70L Plus', spec: '62 Ah · 480 CCA', img: E + 'p-durana-cut.webp', list: 2745, deal: true, warranty: 12, stock: 'low', tag: 'best', ah: 62, cca: 480, code: 'TD70L', rating: 4.5, reviews: 154, made: 2, trade: 300 },
+  { id: 'bat-hugel-ultra', cat: 'bat', brand: 'Hugel', origin: 'turkey', name: 'TD70L Ultra', spec: '62 Ah · L2 062 054 013', img: E + 'p-hugel-cut.webp', list: 4253, deal: true, warranty: 18, stock: 'low', tag: 'prem', ah: 62, cca: 540, code: 'L2 062 054 013', rating: 4.7, reviews: 89, made: 7, trade: 400 },
+  { id: 'bat-ns60', cat: 'bat', brand: 'Durana', origin: 'egypt', name: 'NS60 Classic', spec: '45 Ah · 380 CCA', img: E + 'p-durana-cut.webp', list: 1980, deal: true, warranty: 12, stock: 'in', ah: 45, cca: 380, code: 'NS60', rating: 4.3, reviews: 77, made: 15, trade: 200 },
+  { id: 'bat-hugel-75', cat: 'bat', brand: 'Hugel', origin: 'turkey', name: 'Power 75', spec: '75 Ah · 640 CCA', img: E + 'p-hugel-cut.webp', list: 4980, deal: true, warranty: 18, stock: 'in', ah: 75, cca: 640, code: 'L3 075 066 015', rating: 4.6, reviews: 52, made: 4, trade: 450 },
   { id: 'oil-magnatec', cat: 'oil', brand: 'Castrol', origin: 'uk', name: 'Magnatec 5W-30', spec: '4 L · Synthetic blend', img: E + 'cat-oil.webp', list: 1350, deal: false, warranty: 0, stock: 'in', tag: 'best', vol: '4 L', grade: '5W-30', rating: 4.6, reviews: 240 },
   { id: 'oil-edge', cat: 'oil', brand: 'Castrol', origin: 'uk', name: 'Edge 5W-40', spec: '4 L · Full synthetic', img: E + 'cat-oil.webp', list: 2150, deal: false, warranty: 0, stock: 'in', tag: 'prem', vol: '4 L', grade: '5W-40', rating: 4.8, reviews: 175 },
   { id: 'oil-magnatec-1', cat: 'oil', brand: 'Castrol', origin: 'uk', name: 'Magnatec 5W-30', spec: '1 L · Synthetic blend', img: E + 'cat-oil.webp', list: 390, deal: false, warranty: 0, stock: 'in', vol: '1 L', grade: '5W-30', rating: 4.6, reviews: 92 },
@@ -59,4 +61,7 @@ export const NEW_MONTHS = 12;
 export const isNewProd = (p: Product) => p.made !== undefined && p.made < NEW_MONTHS;
 export const byId = (id: string) => products.find((p) => p.id === id) ?? services.find((p) => p.id === id);
 export const sale = (p: Product) => (p.deal ? Math.round(p.list * 0.75 * 100) / 100 : p.list);
+/** Client comment 13: battery price when the old battery is handed in. */
+export const tradeOff = (p: Product) => (p.cat === 'bat' ? p.trade ?? 0 : 0);
+export const withOld = (p: Product) => sale(p) - tradeOff(p);
 export const homeIds = ['sailun-eco', 'sailun-elite', 'bat-durana-plus', 'bat-hugel-ultra'];

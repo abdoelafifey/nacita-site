@@ -1,7 +1,7 @@
 import './cart.css';
 import './compare.css';
 import { $, $$, boot, reg, tr, isAr, esc, gsap, onLang, setTitle, money, compare, cart, originTxt, addToCart, mycar, openCar, fits, prodTxt, branchIdx, branchLabel, stockAt, lineSpec, specDir } from './shell';
-import { byId, sale, SPEED_KMH, LOAD_KG, type Cat, type Product } from './catalog';
+import { byId, sale, withOld, tradeOff, SPEED_KMH, LOAD_KG, type Cat, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce } from './motion';
 
@@ -16,6 +16,7 @@ reg({
   'cp.batsz': 'مقاس البطارية', 'cp.batszp': 'نفس الكود المكتوب على بطاريتك الحالية',
   'cp.prod': 'تاريخ الإنتاج', 'cp.mo': 'القسط الشهري', 'cp.from': 'من', 'cp.permo': '/ الشهر', 'cp.mop': 'على 12 شهر · تقدير قبل الرسوم',
   'cp.fit': 'مناسب لعربيتي', 'cp.fitask': 'أضف عربيتك ونقولك أنهي واحد مناسب لها.', 'cp.addcar': 'أضف سيارتي', 'cp.fityes': 'مناسب', 'cp.fitno': 'مش مناسب',
+  'cp.old': 'مع تسليم بطاريتك القديمة', 'cp.oldp': 'لما تسلّم بطاريتك القديمة', 'cp.noold': 'من غير تسليم القديمة',
   'cp.avail': 'التوفر', 'cp.at': 'متاح في', 'cp.pickb': 'اختار فرعك', 'cp.chg': 'غيّر الفرع', 'cp.out': 'خلص من الفرع ده',
 });
 let diff = false, cat: Cat = 'tires';
@@ -50,7 +51,10 @@ function rows(c: Cat, ps: Product[]): Row[] {
   if (c === 'bat') r.push([tr('sp.ah', 'Capacity'), (p) => `<span class="ltr">${p.ah} Ah</span>`], [tr('sp.cca', 'Cold cranking'), (p) => `<span class="ltr">${p.cca} A</span>`], [tr('cp.batsz', 'Battery size'), batSz]);
   r.push([tr('sp.warranty', 'Warranty'), (p) => (p.warranty ? `${p.warranty} ${tr('sp.m', 'months')}` : '—')]);
   const mk = ([l, g]: [string, (p: Product) => string]): Row => { const v = ps.map(g); return { l, v, d: new Set(v).size > 1 }; };
-  return [mk([tr('cp.price', 'Price'), (p) => money(sale(p))]), mk([tr('cp.mo', 'Monthly installment'), moTxt]), fitRow(ps), stockRow(ps), ...r.map(mk)];
+  /** Client comment 13: batteries show the price with and without the old battery. */
+  const bat = c === 'bat' && ps.some((p) => tradeOff(p) > 0);
+  const price = bat ? [mk([tr('cp.old', 'With your old battery'), (p) => `<span class="cvv"><b>${money(withOld(p))}</b><small>${tr('cp.oldp', 'When you hand in your old battery')}</small></span>`]), mk([tr('cp.noold', 'Without old battery'), (p) => money(sale(p))])] : [mk([tr('cp.price', 'Price'), (p) => money(sale(p))])];
+  return [...price, mk([tr('cp.mo', 'Monthly installment'), moTxt]), fitRow(ps), stockRow(ps), ...r.map(mk)];
 }
 function render() {
   $('#crumb')!.innerHTML = `<a href="/shop/">${tr('cp.home', 'Home')}</a><svg class="ic flip"><use href="#i-chevr"></use></svg><span aria-current="page">${tr('cp.crumb', 'Compare')}</span>`;

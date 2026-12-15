@@ -85,3 +85,12 @@
 @media (max-width:640px){.crec{margin-top:40px}.crec-h{margin-bottom:18px}.crec-h .h3{font-size:26px}.crec-g{gap:12px}.crec-g .pc{border-radius:16px}.accb .aa .btn{width:100%}.accb .aa{justify-content:center}.accf{flex-direction:column;align-items:stretch}.accf .fd,.accf .fd:has(.otp){min-width:0;flex:none}.accf .btn{width:100%;margin-top:0}.accf .otp{max-width:none}}
 .bsel .fl{font-size:13px;font-weight:600;color:var(--t2)}
 [dir=rtl] .accf .ltr::placeholder{text-align:right}
+
+/* client comment 13: old battery trade-in on a cart line */
+.oldb{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;line-height:1.35;cursor:pointer;align-self:flex-start}
+.oldb input{display:none}.oldb i{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--t3);display:grid;place-items:center;color:#fff;flex:none;transition:background .2s,box-shadow .2s}
+.oldb i .ic{font-size:12px;stroke-width:3;opacity:0}.oldb input:checked+i{background:var(--brand);box-shadow:none;color:var(--deep)}.oldb input:checked+i .ic{opacity:1}
+.oldb b{font-weight:600;color:var(--brand-d);white-space:nowrap}.oldb small{color:var(--t3);font-size:12px}
+.sr .nm .ot{display:inline-flex;align-items:center;gap:4px;color:var(--brand-d);font-weight:600;font-size:12px}.sr .nm .ot .ic{font-size:12px;stroke-width:2.2}
+.cknote.warn{background:#FFF7E6;border-radius:12px;padding:10px 12px;color:var(--ink)}
+.dl .cknote{margin:8px 0 2px;font-size:13.5px}

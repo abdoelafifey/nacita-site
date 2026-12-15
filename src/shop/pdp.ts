@@ -1,6 +1,6 @@
 import './pdp.css';
-import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt, lineSpec, specDir } from './shell';
-import { byId, products, sale, SPEED_KMH as SPEED, LOAD_KG as LOAD, type Product } from './catalog';
+import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt, lineSpec, specDir, oldBat } from './shell';
+import { byId, products, sale, tradeOff, withOld, SPEED_KMH as SPEED, LOAD_KG as LOAD, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce, scrollToEl } from './motion';
 
@@ -28,7 +28,9 @@ reg({
   'fq.h': 'حاجات مفيد تعرفها قبل ما تشتري', 'fq.p': 'لسه محتار؟ كلّمنا على 19725 أو ابعتلنا، وبنرد في دقايق.',
   'fq.size.q': 'أقرا مقاس الإطار إزاي؟', 'fq.fit.q': 'هيناسب عربيتي؟', 'fq.fit.a': 'أضف سيارتك ونتأكد لك. لو المقاس غلط هنقولك بوضوح ونوريك اللي يناسبها.', 'fq.warr.q': 'الضمان بيغطي إيه؟', 'fq.fitting.q': 'التركيب بيتم إزاي؟', 'fq.fitting.a': 'التركيب في الفروع مجاني. بتختار الفرع أو البيت أو توصيل بس من السلة، ورسوم أي زيارة بتظهر لك قبل ما تأكد الطلب.', 'fq.ret.q': 'ينفع أرجّعه؟', 'fq.ret.a': 'ينفع قبل التركيب لو المنتج بحالته وتغليفه الأصلي. التفاصيل في صفحة المساعدة.',
   'fq.bat.q': 'أختار البطارية الصح إزاي؟', 'fq.ship.q': 'التوصيل بياخد قد إيه؟', 'fq.ship.a': 'بنوصّل لعنوانك أو بنجهّز طلبك في الفرع اللي تختاره. المدة ورسوم التوصيل بتظهر لك قبل ما تكمّل.',
-  'fq.help': 'صفحة المساعدة',
+  'fq.help': 'صفحة المساعدة', 'fq.old.q': 'تسليم البطارية القديمة بيمشي إزاي؟',
+  'tr.q': 'عندك بطارية قديمة هتسلّمها؟', 'tr.yes': 'أيوه، هسلّم القديمة', 'tr.off': 'بتنزّل', 'tr.off2': 'من سعر البطارية دي', 'tr.no': 'لأ، البطارية الجديدة بس', 'tr.nop': 'السعر من غير تسليم القديمة',
+  'tr.how': 'بنستلم بطاريتك القديمة وقت تركيب الجديدة: في الفرع، أو الورشة المتنقلة بتاخدها من عندك.', 'tr.incl': 'السعر بعد خصم 25% وتسليم القديمة',
   'in.apps': 'تطبيقات التقسيط', 'in.banks': 'تقسيط بنكي', 'in.appsp': 'قسّط شهري من التطبيق.', 'in.banksp': 'قسّط على الكريديت كارد من البنك بتاعك.', 'in.bank': 'البنك', 'in.app': 'التطبيق',
   'bk.nbe': 'البنك الأهلي المصري', 'bk.misr': 'بنك مصر', 'bk.cib': 'البنك التجاري الدولي CIB', 'bk.bdc': 'بنك القاهرة', 'bk.fab': 'بنك أبوظبي الأول', 'bk.mashreq': 'بنك المشرق', 'bk.enbd': 'بنك الإمارات دبي الوطني', 'bk.nbk': 'بنك الكويت الوطني',
   'of.mo': 'أو قسّط الـ4 إطارات من', 'of.with': 'مع', 'of.plans': 'شوف خطط التقسيط', 'in.set': '4 إطارات',
@@ -59,7 +61,11 @@ const provBtns = () => (ptype === 'app' ? apps : banks).map((_, i) => `<button t
 const ptypeSeg = () => `<div class="ptype" role="tablist" aria-label="${tr('in.t', 'Installments')}">${([['app', 'in.apps', 'Installment apps'], ['bank', 'in.banks', 'Bank installments']] as const).map(([k, a, b]) => `<button type="button" role="tab" aria-selected="${k === ptype}" class="${k === ptype ? 'on' : ''}" data-ptype="${k}">${tr(a, b)}</button>`).join('')}</div>`;
 const ptypeNote = () => ptype === 'app' ? tr('in.appsp', 'Monthly plans through the app.') : tr('in.banksp', 'Split it on your bank credit card.');
 const kg = P.load ? LOAD[P.load] : undefined, kmh = P.speed ? SPEED[P.speed] : undefined;
-const total = () => now * (qty - (isTire ? Math.floor(qty / 4) : 0));
+/** Client comment 13: batteries can be bought with or without handing in the old one. */
+const canTrade = tradeOff(P) > 0;
+let old = oldBat.get();
+const unit = () => (canTrade && old ? withOld(P) : now);
+const total = () => unit() * (qty - (isTire ? Math.floor(qty / 4) : 0));
 const mo = (m: number, t = total()) => Math.ceil(t / m);
 const num = (n: number) => String(n);
 /** Production month from the catalogue, the same date the product card shows. */
@@ -99,12 +105,21 @@ function offerMo() {
   return `<div class="omo"><svg class="ic"><use href="#i-card"></use></svg><span>${tr('of.mo', 'Or pay for the set from')} <b>${money(mo(months, now * 3))}</b> ${tr('in.mo', '/ month')} <small>· ${months} ${tr('in.mon', 'mo')} ${tr('of.with', 'with')} ${esc(provName(prov))}</small></span><button type="button" data-instd="set">${tr('of.plans', 'See plans')}<svg class="ic flip"><use href="#i-arr"></use></svg></button></div>`;
 }
 function instBlock() {
-  if (now < 1000 || isOil) return '';
+  if (unit() < 1000 || isOil) return '';
   const t = total();
   return `<div class="inst"><div class="ih"><span class="ii"><svg class="ic"><use href="#i-card"></use></svg></span><div><b>${tr('in.from', 'From')} <span id="instMo">${money(mo(months, t))}</span> ${tr('in.mo', '/ month')}</b><small>${tr('in.prov', 'Pick a provider, then your months')}</small></div><button type="button" class="more" data-instd="qty">${tr('in.more', 'More options')}<svg class="ic flip"><use href="#i-arr"></use></svg></button></div>
 ${ptypeSeg()}<div class="provs" role="radiogroup">${provBtns()}</div>
 <small class="est">${tr('in.months', 'Months with')} ${esc(provName(prov))} · ${tr('in.est', 'estimate before fees')}</small>
 <div class="mons">${[6, 12, 24].map((m) => `<button type="button" class="${m === months ? 'on' : ''}" data-mon="${m}"><span>${m} ${tr('in.mon', 'mo')}</span><b>${money(mo(m, t))}</b></button>`).join('')}</div></div>`;
+}
+/** Client comment 13: "I have an old battery to hand in" changes the price; the choice goes to the cart. */
+function tradeBox() {
+  if (!canTrade) return '';
+  const o = (v: boolean, ic: string, t: string, sub: string, price: number) => `<label class="fo tro${old === v ? ' on' : ''}"><input type="radio" name="old" value="${v ? 1 : 0}"${old === v ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="ft"><b>${t}</b><small>${sub}</small></span><span class="fp">${money(price)}</span><i></i></label>`;
+  return `<div class="fopts trade" role="radiogroup" aria-label="${tr('tr.q', 'Do you have an old battery to hand in?')}"><h4>${tr('tr.q', 'Do you have an old battery to hand in?')}</h4>
+${o(true, 'i-swap', tr('tr.yes', 'Yes, I will hand in my old one'), `${tr('tr.off', 'Takes')} ${money(tradeOff(P))} ${tr('tr.off2', 'off this battery')}`, withOld(P))}
+${o(false, 'i-bat', tr('tr.no', 'No, just the new battery'), tr('tr.nop', 'Price without trade-in'), now)}
+<p class="trn"><svg class="ic"><use href="#i-info"></use></svg><span>${tr('tr.how', 'We take your old battery when we fit the new one: at the branch, or the Mobile Workshop takes it at your place.')}</span></p></div>`;
 }
 function fitCard() {
   if (!hasFit) return '';
@@ -163,7 +178,7 @@ function mwCard() {
 }
 function faqItems(): [string, string][] {
   const m = P.warranty;
-  const sz = isTire ? [[tr('fq.size.q', 'How do I read my tire size?'), isAr() ? `المقاس ${P.size} معناه: العرض ${P.w} مم، وارتفاع الجنب ${P.r}% من العرض، والجنط ${P.rim}. هتلاقيه مكتوب على جنب إطارك الحالي. <a class="tl2" href="/shop/help/#size">${tr('fq.help', 'Help page')}</a>` : `${P.size} means ${P.w} mm wide, a sidewall height of ${P.r}% of the width, and a ${P.rim} rim. You can find it printed on your current tire. <a class="tl2" href="/shop/help/#size">Tire size guide</a>`]] : P.cat === 'bat' ? [[tr('fq.bat.q', 'How do I choose the right battery?'), isAr() ? `طابق الكود (${esc(P.code ?? '')}) والسعة (${P.ah} أمبير) مع بطاريتك الحالية، أو أضف سيارتك ونتأكد لك.` : `Match the code (${esc(P.code ?? '')}) and capacity (${P.ah} Ah) of your current battery, or add your car and we check it for you.`]] : [];
+  const sz = isTire ? [[tr('fq.size.q', 'How do I read my tire size?'), isAr() ? `المقاس ${P.size} معناه: العرض ${P.w} مم، وارتفاع الجنب ${P.r}% من العرض، والجنط ${P.rim}. هتلاقيه مكتوب على جنب إطارك الحالي. <a class="tl2" href="/shop/help/#size">${tr('fq.help', 'Help page')}</a>` : `${P.size} means ${P.w} mm wide, a sidewall height of ${P.r}% of the width, and a ${P.rim} rim. You can find it printed on your current tire. <a class="tl2" href="/shop/help/#size">Tire size guide</a>`]] : P.cat === 'bat' ? [[tr('fq.bat.q', 'How do I choose the right battery?'), isAr() ? `طابق الكود (${esc(P.code ?? '')}) والسعة (${P.ah} أمبير) مع بطاريتك الحالية، أو أضف سيارتك ونتأكد لك.` : `Match the code (${esc(P.code ?? '')}) and capacity (${P.ah} Ah) of your current battery, or add your car and we check it for you.`], ...(canTrade ? [[tr('fq.old.q', 'How does the old battery trade-in work?'), isAr() ? `اختار «أيوه، هسلّم القديمة» والسعر بينزل ${money(tradeOff(P))}. بنستلم بطاريتك القديمة وقت تركيب الجديدة، في الفرع أو الورشة المتنقلة بتاخدها من عندك.` : `Pick "Yes, I will hand in my old one" and the price drops by ${money(tradeOff(P))}. We take your old battery when we fit the new one, at the branch or by the Mobile Workshop at your place.`]] : [])] : [];
   const fit: [string, string][] = hasFit ? [[tr('fq.fit.q', 'Will it fit my car?'), tr('fq.fit.a', 'Add your car and we check it for you. If the size is wrong we say so clearly and show what fits.')]] : [];
   const war: [string, string][] = m ? [[tr('fq.warr.q', 'What does the warranty cover?'), isAr() ? `عيوب التصنيع، طول المدة المكتوبة في الصفحة (${m} شهر).` : `Manufacturing defects, for the period shown on this page (${m} months).`]] : [];
   const fi: [string, string][] = hasFit ? [[tr('fq.fitting.q', 'How does fitting work?'), tr('fq.fitting.a', 'Fitting at a branch is free. You choose branch, home or delivery only in your cart, and any visit fee is shown before you confirm.')]] : [[tr('fq.ship.q', 'How long does delivery take?'), tr('fq.ship.a', 'We deliver to your address or prepare your order at the branch you choose. Timing and fees are shown before you continue.')]];
@@ -204,7 +219,7 @@ function render() {
   const gal = `<div class="gal"><div class="gmain" id="gmain"><div class="bd">${tag}${P.deal ? '<span class="bdg deal ltr">-25%</span>' : ''}</div>${galleryViews.map((v, i) => `<img class="gi ${v}${i === img ? ' on' : ''}" alt="${esc(P.brand + ' ' + P.name)}" src="${P.img}"/>`).join('')}</div><div class="gth">${galleryViews.map((v, i) => `<button type="button" data-img="${i}" class="${i === img ? 'on' : ''}" aria-label="${i + 1}"><img class="${v}" alt="" src="${P.img}"/></button>`).join('')}</div></div>`;
   const info = `<div class="info"><span class="lab">${esc(P.brand.toUpperCase())} <span>${P.cat === 'tires' ? (isAr() ? 'إطار' : 'TOURING TIRE').replace('TOURING TIRE', '').trim() : ''}</span></span><h1 class="ltr">${esc(P.name)}</h1><span class="spec ${specDir(P)}">${esc(lineSpec(P))}</span>
 ${facts()}${fitBox()}
-<div class="price"><b>${money(now)}</b>${P.deal ? `<s>${money(P.list).replace(/<[^>]+>/g, '')}</s><span class="sv">${tr('pd.save', 'Save')} ${money(P.list - now)}</span>` : ''}<small>${tr('pd.inc', 'inc. VAT')}${isTire ? ' · ' + tr('pd.pertire', 'per tire') : ''}${P.deal ? ' · ' + (isAr() ? 'السعر بعد خصم 25%' : 'price already includes the 25% discount') : ''}</small></div>
+<div class="price"><b>${money(unit())}</b>${P.deal ? `<s>${money(P.list).replace(/<[^>]+>/g, '')}</s><span class="sv">${tr('pd.save', 'Save')} ${money(P.list - unit())}</span>` : ''}<small>${tr('pd.inc', 'inc. VAT')}${isTire ? ' · ' + tr('pd.pertire', 'per tire') : ''}${P.deal ? ' · ' + (canTrade && old ? tr('tr.incl', 'after the 25% discount and your old battery') : isAr() ? 'السعر بعد خصم 25%' : 'price already includes the 25% discount') : ''}</small></div>${tradeBox()}
 <div class="tot" id="tot"${qty > 1 ? '' : ' hidden'}><span>${tr('pd.total', 'Total')} · ${qty}</span><b id="totN">${money(total())}</b></div>
 ${offer()}<div id="inst">${instBlock()}</div>${fitCard()}
 <div id="stock">${stockBlock()}</div>
@@ -214,7 +229,7 @@ ${offer()}<div id="inst">${instBlock()}</div>${fitCard()}
   root.innerHTML = `<div class="pd-grid">${gal}${info}</div>`;
   scrollTo(0, scroll);
   const tabs: [string, string, string][] = [['top', 'sn.ov', 'Overview'], ['specs', 'sn.sp', 'Specifications'], ...(isTire ? [['addons', 'sn.ao', 'Add-ons'] as [string, string, string]] : []), ['faq', 'sn.faq', 'FAQ']];
-  $('#subnav')!.innerHTML = `<div class="wrap sn-in"><nav aria-label="Sections">${tabs.map(([k, a, b], i) => `<a href="#${k}" data-sn="${k}" class="${i === 0 ? 'on' : ''}">${tr(a, b)}</a>`).join('')}</nav><div class="sn-buy"><span><b>${money(now)}</b><small>${tr('pd.inc', 'inc. VAT')}</small></span><button type="button" class="ico-add" data-sadd aria-label="${tr('pd.add', 'Add to cart')}" ${canAdd() ? '' : 'disabled'}><svg class="ic"><use href="#i-cart"></use></svg></button></div></div>`;
+  $('#subnav')!.innerHTML = `<div class="wrap sn-in"><nav aria-label="Sections">${tabs.map(([k, a, b], i) => `<a href="#${k}" data-sn="${k}" class="${i === 0 ? 'on' : ''}">${tr(a, b)}</a>`).join('')}</nav><div class="sn-buy"><span><b>${money(unit())}</b><small>${tr('pd.inc', 'inc. VAT')}</small></span><button type="button" class="ico-add" data-sadd aria-label="${tr('pd.add', 'Add to cart')}" ${canAdd() ? '' : 'disabled'}><svg class="ic"><use href="#i-cart"></use></svg></button></div></div>`;
   $('#hl')!.innerHTML = highlights(); ($('#hl') as HTMLElement).hidden = !hasFit;
   $('#specs')!.innerHTML = `<h2 class="h3">${tr('spx.h', 'The details, at a glance')}</h2><div class="spx-g">${specGroups().map(([t, rows]) => `<div class="spx-c"><h3>${t}</h3>${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`).join('')}</div>${mwCard()}`;
   $('#addons')!.innerHTML = addonsHTML(); ($('#addons') as HTMLElement).hidden = !isTire;
@@ -268,8 +283,8 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-act=chcar]')) { openCar(); return; }
   const bp = t.closest<HTMLElement>('[data-bpick]'); if (bp) { pickBranch(+bp.dataset.bpick!); return; }
   if (t.closest('[data-four]')) { cart.add(P.id, 4); added($('.gi.on')); return; }
-  if (t.closest('#addBtn') || t.closest('[data-sadd]')) { if (!canAdd()) return; cart.add(P.id, qty); added($('.gi.on')); return; }
-  if (t.closest('#buyBtn')) { if (!canBuy()) return; cart.add(P.id, qty); location.href = '/shop/cart/'; return; }
+  if (t.closest('#addBtn') || t.closest('[data-sadd]')) { if (!canAdd()) return; cart.add(P.id, qty, canTrade ? old : undefined); added($('.gi.on')); return; }
+  if (t.closest('#buyBtn')) { if (!canBuy()) return; cart.add(P.id, qty, canTrade ? old : undefined); location.href = '/shop/cart/'; return; }
   if (t.closest('[data-cmpb]')) { if (!compare.toggle(P.id)) say(tr('cmp.max', 'You can compare up to 4 products')); return; }
   const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(P.id); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
   const pv = t.closest<HTMLElement>('[data-prov]'); if (pv) { prov = +pv.dataset.prov!; paintInst(); return; }
@@ -283,6 +298,7 @@ document.addEventListener('click', (e) => {
   const sn = t.closest<HTMLAnchorElement>('[data-sn]'); if (sn) { e.preventDefault(); const k = sn.dataset.sn!; scrollToEl(k === 'top' ? 0 : $('#' + k)!, -90); return; }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInst(); });
+document.addEventListener('change', (e) => { const r = e.target as HTMLInputElement; if (r.name !== 'old') return; old = r.value === '1'; oldBat.set(old); render(); });
 /** quantity change: update numbers without rebuilding the gallery (keeps zoom/scroll steady) */
 function softUpdate() {
   $('#qn')!.textContent = String(qty);
