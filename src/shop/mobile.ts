@@ -14,7 +14,7 @@ reg({
   'mw.crumb': 'الورشة المتنقلة', 'mw.bo': 'احجز أونلاين', 'mw.wa': 'أرسل موقعك على واتساب', 'mw.call': 'اتصل 19725', 'mw.ck': 'شوف منطقتك', 'mw.ckp': 'اختار منطقتك', 'mw.ckh': 'اختار منطقتك وهتعرف رسوم الزيارة وأقرب ميعاد.', 'mw.cov': 'بنوصل', 'mw.fee': 'رسوم الزيارة', 'mw.van': 'أقرب ميعاد', 'mw.today': 'النهارده', 'mw.tom': 'بكرة', 'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'mw.h': 'الورشة<br>بتيجيلك.', 'mw.p': 'تركيب إطارات وتغيير بطارية وزيت في بيتك أو شغلك، من غير ما تضيّع يومك.', 'mw.b': 'اطلب زيارة',
   'mw.fq': 'أسئلة عن الورشة المتنقلة', 'mw.fqp': 'لو محتاج حاجة اتصل بنا.',
   'mw.q1': 'بتغطوا أنهي مناطق؟', 'mw.a1': 'القاهرة الكبرى والإسكندرية. اختار منطقتك من أول الصفحة وهتعرف لو بنوصلها ورسوم الزيارة كام.', 'mw.q2': 'السعر بيختلف؟', 'mw.a2': 'بنقولك السعر قبل ما نبدأ.',
-  'mw.cta': 'جاهز تطلب زيارة؟', 'mw.ctap': 'اختار الخدمة والعنوان وإحنا هنأكد معاك.',
+  'mw.cta': 'جاهز تطلب زيارة؟', 'mw.ctap': 'اختار الخدمة والعنوان وفترة فاضية، والزيارة بتتأكد على طول.',
 });
 const L = (en: string, ar: string) => (isAr() ? ar : en);
 
@@ -98,7 +98,7 @@ function setPin(n: number) {
 /* ---------- 3. The visit, step by step (scroll-driven) ---------- */
 const steps: [string, string, string, string, string, string][] = [
   ['Book in a minute', 'احجز في دقيقة', 'Pick the job, your area and a time online, on WhatsApp or on 19725.', 'اختار الشغل ومنطقتك والميعاد أونلاين أو على واتساب أو على 19725.', 'Booked', 'تم الحجز'],
-  ['We call to confirm', 'بنكلمك نأكد', 'We confirm the time, your car and the parts, so the van comes ready.', 'بنأكد الميعاد وعربيتك والقطع، عشان العربية تيجي جاهزة.', 'Confirmed', 'تم التأكيد'],
+  ['Confirmed right away', 'التأكيد على طول', 'Time and price reach you by SMS and WhatsApp, and the van comes ready.', 'الميعاد والسعر بيوصلوك برسالة وعلى واتساب، والعربية بتيجي جاهزة.', 'Confirmed', 'تم التأكيد'],
   ['On the way', 'في الطريق', 'You get a WhatsApp message when the technician sets off, with their name.', 'بتوصلك رسالة واتساب لما الفني يتحرك، فيها اسمه.', 'On the way', 'في الطريق'],
   ['Safe set-up', 'تجهيز آمن', 'Cones out, your car lifted on level ground, and the free check starts.', 'بنحط الأقماع، نرفع العربية على أرض مستوية، ونبدأ الفحص المجاني.', 'Setting up', 'بنجهّز'],
   ['The job', 'الشغل', 'Most jobs take 20 to 45 minutes. You carry on with your day.', 'أغلب الشغل بياخد من 20 لـ 45 دقيقة، وانت تكمّل يومك عادي.', 'Working on your car', 'شغالين على عربيتك'],
@@ -229,5 +229,5 @@ const render = () => top()
     [L('How do I pay?', 'بدفع إزاي؟'), L('Online when you book, or by card when the job is done.', 'أونلاين وانت بتحجز، أو بالكارت بعد ما نخلص.')],
     [tr('mw.q2', 'Does the price change?'), tr('mw.a2', 'We tell you the price before we start.')],
   ]).replace('class="xs"', 'class="xs tint"')
-  + ctaBand({ img: '/img/x/mw-van.webp', pos: '50% 50%', title: tr('mw.cta', 'Ready to request a visit?'), lead: tr('mw.ctap', 'Pick the service and address and we will confirm.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('mw.b', 'Request a visit')}</a>` });
+  + ctaBand({ img: '/img/x/mw-van.webp', pos: '50% 50%', title: tr('mw.cta', 'Ready to request a visit?'), lead: tr('mw.ctap', 'Pick the service, the address and a free window, and your visit is confirmed right away.'), ctas: `<a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('mw.b', 'Request a visit')}</a>` });
 page(render, after);

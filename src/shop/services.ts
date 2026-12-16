@@ -11,10 +11,10 @@ reg({
   'sv.in.h': 'فحص مجاني<br>مع كل خدمة.', 'sv.in.p': 'فني يفحص الإطارات والفرامل والبطارية والسوائل ويقولك الحالة بصراحة، من غير أي التزام.', 'sv.in.b': 'اعرف عن الفحص',
   'sv.in1': 'عمق الدرجة وتآكل الإطار', 'sv.in2': 'الفرامل والبطارية', 'sv.in3': 'السوائل والإضاءة', 'sv.in4': 'تقرير واضح تقرر بعده إنت',
   'sv.how': 'الحجز في ٣ خطوات', 'sv.howp': 'مفيش تعقيد ولا انتظار طويل.',
-  'sv.h1': 'اختار الخدمة', 'sv.h1p': 'والفرع والوقت اللي يناسبك.', 'sv.h2': 'بنأكد بالتليفون', 'sv.h2p': 'فريقنا بيكلمك في نفس اليوم.', 'sv.h3': 'تيجي ونخلّص', 'sv.h3p': 'بنخلّص الشغل ونفحص قبل ما تمشي.',
+  'sv.h1': 'اختار الخدمة', 'sv.h1p': 'والفرع والوقت اللي يناسبك.', 'sv.h2': 'التأكيد على طول', 'sv.h2p': 'بيوصلك برسالة وعلى واتساب.', 'sv.h3': 'تيجي ونخلّص', 'sv.h3p': 'بنخلّص الشغل ونفحص قبل ما تمشي.',
   'sv.mw.h': 'الخدمة عند بابك.', 'sv.mw.p': 'الورشة المتنقلة بتوصلك وتخلّص الشغل في بيتك أو شغلك.', 'sv.mw.b': 'الورشة المتنقلة',
   'sv.fq': 'أسئلة عن الخدمات', 'sv.fqp': 'لو سؤالك مش هنا، اتصل بنا على 19725.',
-  'sv.q1': 'محتاج أحجز قبلها؟', 'sv.a1': 'الحجز بيوفّر وقتك، لكن تقدر تيجي أي فرع. بنأكد الميعاد بالتليفون.',
+  'sv.q1': 'محتاج أحجز قبلها؟', 'sv.a1': 'الحجز بيوفّر وقتك، لكن تقدر تيجي أي فرع. لو حجزت، الميعاد بيتأكد على طول.',
   'sv.q2': 'الأسعار شاملة الضريبة؟', 'sv.a2': 'أيوه، الأسعار المعروضة شاملة الضريبة.',
   'sv.q3': 'بتخدموا كل أنواع العربيات؟', 'sv.a3': 'ملّاكي وSUV وفان. اتصل لو عندك عربية خاصة.',
 });
@@ -34,8 +34,8 @@ const render = () => hero({
   + `<section class="xs ink"><div class="wrap xsp"><div class="xsp-t rv"><h2 class="h3 xbig">${tr('sv.in.h', 'A free inspection<br>with every service.')}</h2><p>${tr('sv.in.p', 'A technician checks tires, brakes, battery and fluids and tells you the state straight, no obligation.')}</p>
 <ul class="xlist">${[1, 2, 3, 4].map((n) => `<li>${ic('check')}${tr('sv.in' + n, ['', 'Tread depth and tire wear', 'Brakes and battery', 'Fluids and lights', 'A clear report, you decide'][n])}</li>`).join('')}</ul><div class="xact"><a class="btn btn-brand" href="/shop/inspection/">${tr('sv.in.b', 'About the inspection')}</a></div></div>
 <div class="xsp-m rv"><img src="/img/x/s-tread.webp" alt="" loading="lazy" style="object-position:30% 50%"/></div></div></section>`
-  + `<section class="xs"><div class="wrap">${sectionHead(tr('sv.how', 'Booking in 3 steps'), tr('sv.howp', 'No complications and no long waits.'))}<div class="xst" style="--c:3">${[1, 2, 3].map((n) => `<div class="rv"><span class="no">0${n}</span><h3>${tr('sv.h' + n, ['', 'Pick a service', 'We confirm by phone', 'Come in and done'][n])}</h3><p>${tr('sv.h' + n + 'p', ['', 'And the branch and time that suit you.', 'Our team calls the same day.', 'We finish the job and check before you leave.'][n])}</p></div>`).join('')}</div></div></section>`
-  + faq(tr('sv.fq', 'Questions about services'), tr('sv.fqp', 'If yours is not here, call 19725.'), [[tr('sv.q1', 'Do I need to book first?'), tr('sv.a1', 'Booking saves time, but you can walk into any branch. We confirm the slot by phone.')], [tr('sv.q2', 'Are prices tax-inclusive?'), tr('sv.a2', 'Yes, prices shown include tax.')], [tr('sv.q3', 'Do you serve every kind of car?'), tr('sv.a3', 'Sedans, SUVs and vans. Call us for anything special.')]])
+  + `<section class="xs"><div class="wrap">${sectionHead(tr('sv.how', 'Booking in 3 steps'), tr('sv.howp', 'No complications and no long waits.'))}<div class="xst" style="--c:3">${[1, 2, 3].map((n) => `<div class="rv"><span class="no">0${n}</span><h3>${tr('sv.h' + n, ['', 'Pick a service', 'Confirmed right away', 'Come in and done'][n])}</h3><p>${tr('sv.h' + n + 'p', ['', 'And the branch and time that suit you.', 'It reaches you by SMS and WhatsApp.', 'We finish the job and check before you leave.'][n])}</p></div>`).join('')}</div></div></section>`
+  + faq(tr('sv.fq', 'Questions about services'), tr('sv.fqp', 'If yours is not here, call 19725.'), [[tr('sv.q1', 'Do I need to book first?'), tr('sv.a1', 'Booking saves time, but you can walk into any branch. When you book, your time is confirmed right away.')], [tr('sv.q2', 'Are prices tax-inclusive?'), tr('sv.a2', 'Yes, prices shown include tax.')], [tr('sv.q3', 'Do you serve every kind of car?'), tr('sv.a3', 'Sedans, SUVs and vans. Call us for anything special.')]])
   + ctaBand({ img: '/img/x/mw-hero.webp', pos: '50% 60%', title: tr('sv.mw.h', 'Service at your door.'), lead: tr('sv.mw.p', 'The Mobile Workshop comes to your home or office and finishes the job there.'), ctas: `<a class="btn btn-brand" href="/shop/mobile-workshop/">${tr('sv.mw.b', 'Mobile Workshop')}</a>` });
 page(render, () => {
   const rows = $$('#svl .xr') as HTMLElement[], imgs = $$('.sv-pv img') as HTMLElement[];

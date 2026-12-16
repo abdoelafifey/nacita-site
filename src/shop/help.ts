@@ -13,7 +13,7 @@ reg({
   'hl.track.p': 'اكتب رقم الطلب والموبايل اللي سجّلت بيه.', 'hl.order': 'رقم الطلب', 'hl.phone': 'رقم الموبايل', 'hl.check': 'تتبّع', 'hl.err': 'اتأكد من رقم الطلب (زي NA-123456) ورقم الموبايل.',
   'hl.st1': 'تم استلام الطلب', 'hl.st2': 'تم تأكيد الموعد', 'hl.st3': 'جاهز للتركيب', 'hl.st4': 'تم التركيب', 'hl.demo': 'مثال توضيحي لحالة الطلب.',
   'hl.draft': 'نص مبدئي للنموذج التجريبي. الصياغة النهائية بتيجي من ناسيتا.',
-  'hl.ship.1': 'بنوصّل لعنوانك أو بنجهّز الطلب في الفرع اللي تختاره.', 'hl.ship.2': 'رسوم التوصيل والتركيب بتظهر قبل ما تأكد الطلب.', 'hl.ship.3': 'الورشة المتنقلة بتحدد معاك الموعد بالتليفون.',
+  'hl.ship.1': 'بنوصّل لعنوانك أو بنجهّز الطلب في الفرع اللي تختاره.', 'hl.ship.2': 'رسوم التوصيل والتركيب بتظهر قبل ما تأكد الطلب.', 'hl.ship.3': 'في الورشة المتنقلة بتختار فترة الوصول بنفسك وإنت بتطلب.',
   'hl.ret.1': 'الضمان بيغطي عيوب التصنيع حسب المدة المكتوبة على كل منتج.', 'hl.ret.2': 'تقدر ترجّع المنتج قبل التركيب بشروط الحالة والتغليف الأصلي.', 'hl.ret.3': 'لأي استفسار، كلّمنا على 19725 ونتصرف.',
   'hl.terms.1': 'الأسعار شاملة ضريبة القيمة المضافة وبتتأكد وقت الدفع.', 'hl.terms.2': 'العروض ليها مدة، وممكن تتغير من غير إشعار مسبق.', 'hl.terms.3': 'التركيب بيتم بعد فحص المركبة، وممكن يتأجل لو في مشكلة سلامة.',
   'hl.priv.1': 'بنجمع بياناتك الضرورية بس عشان نأكد الطلب والموعد.', 'hl.priv.2': 'مبنشاركش بياناتك مع أي طرف خارجي إلا اللي محتاجه لتنفيذ الطلب.', 'hl.priv.3': 'تقدر تطلب تعديل بياناتك أو مسحها في أي وقت.',
@@ -24,7 +24,7 @@ const parts: [string, string, string, string][] = [['205', 'hl.w', 'Width in mm'
 const en: Record<string, string> = { 'hl.w.p': parts[0][3], 'hl.r.p': parts[1][3], 'hl.t.p': parts[2][3], 'hl.d.p': parts[3][3], 'hl.l.p': parts[4][3], 'hl.s.p': parts[5][3] };
 const secs: [string, string, string][] = [['size', 'hl.size', 'Tire size'], ['track', 'hl.track', 'Track order'], ['ship', 'hl.ship', 'Shipping & delivery'], ['returns', 'hl.ret', 'Returns & warranty'], ['terms', 'hl.terms', 'Terms'], ['privacy', 'hl.priv', 'Privacy'], ['contact', 'hl.contact', 'Contact']];
 const enT: Record<string, string[]> = {
-  ship: ['We deliver to your address or prepare the order at the branch you choose.', 'Delivery and fitting fees are shown before you confirm the order.', 'The Mobile Workshop agrees the time with you by phone.'],
+  ship: ['We deliver to your address or prepare the order at the branch you choose.', 'Delivery and fitting fees are shown before you confirm the order.', 'With the Mobile Workshop, you pick the arrival window yourself when you order.'],
   returns: ['Warranty covers manufacturing defects for the period shown on each product.', 'You can return a product before fitting, in its original condition and packaging.', 'For any question, call 19725 and we will sort it out.'],
   terms: ['Prices include VAT and are confirmed at payment.', 'Offers run for a limited time and can change without notice.', 'Fitting happens after a vehicle check and can be postponed for safety reasons.'],
   privacy: ['We collect only what we need to confirm your order and appointment.', 'We do not share your data except what is needed to complete the order.', 'You can ask us to correct or delete your data at any time.'],
