@@ -645,3 +645,6 @@ body.is-compare .tray{display:none}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 [dir=rtl] .search input[dir=auto]{text-align:right}
 .sp-all .ltr,.sp-none>b .ltr{font-weight:700}
+
+/* header search can shrink inside the mobile row (was 7px wider than the screen in Arabic) */
+.search{min-width:0}.search input{min-width:0;width:100%}
