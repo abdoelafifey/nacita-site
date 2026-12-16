@@ -1,5 +1,5 @@
 import './cart.css';
-import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, specDir, priceOrFree, areaOf, areaSelect, cardHTML, fits } from './shell';
+import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, orders, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, specDir, priceOrFree, areaOf, areaSelect, cardHTML, fits } from './shell';
 import { products, tradeOff, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce } from './motion';
@@ -167,7 +167,7 @@ document.addEventListener('click', (e) => {
   const ad = t.closest<HTMLElement>('[data-accdo]'); if (ad) { accErr = ''; if (ad.dataset.accdo === 'change') { acc = 'ask'; clearInterval(accTimer); render(); $<HTMLInputElement>('[data-accform] input')?.focus(); } else { accTick(); render(); say(tr('ck.acc.sent', 'We sent you a new code')); $<HTMLInputElement>('.otp')?.focus(); } return; }
   if (t.closest('[data-checkout]')) {
     if (!validate()) { render(); $('.fitc .bad')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    snap = cart.totals(); snapFee = visitFee(); snapMode = fit(); orderNo = 'NA-' + Math.floor(100000 + Math.random() * 900000); done = true; acc = 'ask'; accErr = ''; clearInterval(accTimer); cart.clear(); render(true); scrollTo({ top: 0 });
+    snap = cart.totals(); snapFee = visitFee(); snapMode = fit(); orderNo = 'NA-' + Math.floor(100000 + Math.random() * 900000); orders.add({ no: orderNo, at: new Date().toISOString(), mode: snapMode, total: snap.total + snapFee, car: mycar.get(), lines: snap.lines.map((l) => ({ id: l.p.id, qty: l.qty })) }); done = true; acc = 'ask'; accErr = ''; clearInterval(accTimer); cart.clear(); render(true); scrollTo({ top: 0 });
   }
 });
 document.addEventListener('change', (e) => {

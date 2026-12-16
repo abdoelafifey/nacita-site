@@ -15,7 +15,7 @@ export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 
 /* ---------------- i18n ---------------- */
 export const ar: Record<string, string> = {
-  'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شاهد الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
+  'n.acct': 'حسابي', 'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شاهد الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',
   'n.grp': 'مجموعة ناسيتا', 'sw.group': 'مجموعة ناسيتا', 'n.shop': 'المتجر', 'n.tires': 'الإطارات', 'n.svc': 'الخدمات', 'n.mw': 'الورشة المتنقلة', 'n.br': 'الفروع', 'n.off': 'العروض', 'n.book': 'احجز خدمة',
   'm.promo': 'عروض الإطارات', 'm.promop': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا عند الدفع.', 'm.seeoffers': 'شاهد العروض', 'm.brand': 'حسب الماركة', 'm.type': 'حسب النوع',
@@ -136,6 +136,13 @@ export const compare = {
   clear() { write('nacita-compare', []); dispatchEvent(new Event('comparechange')); },
 };
 /** Garage: up to MAX_CARS saved cars, one active. `mycar` keeps the old single-car API pointing at the active one. */
+export type Order = { no: string; at: string; mode: 'branch' | 'home' | 'none'; total: number; car?: Car | null; lines: { id: string; qty: number }[] };
+/** Orders placed on this device. The live store reads these from the customer's account. */
+export const orders = {
+  get: () => read<Order[]>('nacita-orders', []),
+  add(o: Order) { write('nacita-orders', [o, ...orders.get().filter((x) => x.no !== o.no)].slice(0, 20)); },
+  set(l: Order[]) { write('nacita-orders', l); },
+};
 export const MAX_CARS = 5;
 type Garage = { cars: Car[]; i: number };
 const same = (a: Car, b: Car) => a.make === b.make && a.model === b.model && a.year === b.year;
