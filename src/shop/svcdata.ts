@@ -62,7 +62,7 @@ export const svcs: Svc[] = [
     signs: { en: [['Slow starts or a warning light', 'We test the battery on the spot.'], ['The A/C is not cold', 'We check the system and recharge it.'], ['Noise when braking', 'We inspect the pads and discs.']], ar: [['تشغيل تقيل أو لمبة تحذير', 'بنفحص البطارية في المكان.'], ['التكييف مش بيبرّد', 'بنفحص السيستم ونشحنه.'], ['صوت مع الفرامل', 'بنفحص الفحمات والديسكات.']] },
     steps: { en: [['Tell us the problem', 'Book online or call 19725.'], ['We check first', 'Free inspection, then a clear price.'], ['Fix and test', 'We do the work and test before you go.']], ar: [['قولنا المشكلة', 'احجز أونلاين أو اتصل 19725.'], ['بنفحص الأول', 'فحص مجاني وبعدين سعر واضح.'], ['إصلاح واختبار', 'بنخلّص الشغل ونجرّب قبل ما تمشي.']] },
     faq: { en: [['Do I need to book for a battery?', 'You can book, or come in. We test it first and tell you if it needs replacing.'], ['Can the Mobile Workshop do this?', 'Yes. Battery swaps and oil changes can be done at your home or office.']], ar: [['لازم أحجز عشان البطارية؟', 'تقدر تحجز أو تيجي على طول. بنفحصها الأول ونقولك لو محتاجة تغيير.'], ['الورشة المتنقلة بتعمل ده؟', 'أيوه. تغيير البطارية والزيت ممكن يتم في بيتك أو شغلك.']] },
-    priceNote: { en: 'A/C recharging from · vehicle inspection included', ar: 'شحن التكييف يبدأ من · الفحص مشمول' },
+    priceNote: { en: 'Battery test is free. A/C recharging starts from EGP 500', ar: 'فحص البطارية مجاني، وشحن التكييف يبدأ من ٥٠٠ جنيه' },
   },
 ];
 export const byId = (id: string) => svcs.find((s) => s.id === id) ?? svcs[0];

@@ -5,6 +5,7 @@ import { carName } from './cars';
 import { branches } from '../branches';
 import { branchInfo } from './areas';
 import { reduce } from './motion';
+import { bookSvcs, timesOf, slotFree, freeTimesOf, dayFullOf, soonestOf, days, past, type BSvc, type Where } from './bookdata';
 
 /*
  * Book a service (client comment 35): the customer picks a real free time and gets the booking confirmed on the spot,
@@ -38,46 +39,25 @@ reg({
   'bk.okp2': 'بعتنالك التفاصيل برسالة وعلى واتساب. مش محتاج تستنى مكالمة.', 'bk.ready': 'جاهزين نستقبلك', 'bk.carno': 'لسه مضفتش عربيتك', 'bk.win1': 'ميعاد الوصول', 'bk.at': 'الميعاد', 'bk.place': 'المكان',
 });
 
-type Svc = { id: string; ic: string; en: string; sd: string; price: number; min: number };
-/** Placeholder prices (EGP) and durations (minutes) until NACITA sends the real ones. */
-const svcs: Svc[] = [
-  { id: 'fitting', ic: 'i-tire', en: 'Tire fitting', sd: 'Fitting for 4 tires. Free if you buy them from us', price: 200, min: 45 },
-  { id: 'balancing', ic: 'i-tire', en: 'Wheel balancing', sd: 'Precise balancing for a steady ride', price: 250, min: 30 },
-  { id: 'alignment', ic: 'i-car', en: 'Wheel alignment', sd: 'Set the angles so tires last longer', price: 150, min: 45 },
-  { id: 'repair', ic: 'i-wrench', en: 'Tire repair', sd: 'Patch and repair punctures', price: 100, min: 30 },
-  { id: 'nitrogen', ic: 'i-drop', en: 'Nitrogen inflation', sd: 'Nitrogen for steadier pressure', price: 300, min: 20 },
-  { id: 'battery', ic: 'i-bat', en: 'Battery service', sd: 'Charge check and battery fitting', price: 0, min: 20 },
-  { id: 'inspection', ic: 'i-shield', en: 'Vehicle inspection', sd: 'A full check at no charge', price: 0, min: 30 },
-];
+type Svc = BSvc;
+const svcs = bookSvcs;
 const q = new URLSearchParams(location.search);
 const pre = q.get('s');
-let sel = new Set<string>(pre && svcs.some((s) => s.id === pre) ? [pre] : []);
-let where: 'branch' | 'home' = pre === 'mobile' ? 'home' : 'branch';
+/* ?s= can list several services (from "Add to visit" on a service page), comma separated */
+let sel = new Set<string>((pre ?? '').split(',').filter((id) => svcs.some((s) => s.id === id)));
+let where: Where = pre === 'mobile' || q.get('w') === 'home' ? 'home' : 'branch';
 type F = { name: string; phone: string; addr: string; note: string; date: string; slot: string };
-const f: F = { name: '', phone: '', addr: '', note: '', date: '', slot: '' };
+/** A service page can hand over the earliest free time it showed (?d=YYYY-MM-DD&t=slot); pickDay() drops it if it is no longer free. */
+const f: F = { name: '', phone: '', addr: '', note: '', date: q.get('d') ?? '', slot: q.get('t') ?? '' };
 try { const s = JSON.parse(localStorage.getItem('nacita-checkout') ?? '{}'); f.name = s.name ?? ''; f.phone = s.phone ?? ''; f.addr = s.addr ?? ''; } catch { /* ignore */ }
 let errs: Record<string, string> = {}, done = false, ref = '';
 
 /* ---------- when: real free times (demo availability) ---------- */
 const loc = () => (isAr() ? 'ar-EG-u-nu-latn' : 'en-GB');
-/** Branch: exact start times. Mobile Workshop: 2-hour arrival windows. [key, start hour, EN, AR] */
-const brTimes: [string, number, string, string][] = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].flatMap((h) => [0, 30].map((m) => {
-  const h12 = h > 12 ? h - 12 : h; const t = `${h12}:${m ? '30' : '00'}`;
-  return [`${String(h).padStart(2, '0')}${m ? '30' : '00'}`, h + m / 60, `${t} ${h < 12 ? 'AM' : 'PM'}`, `${t} ${h < 12 ? 'ص' : 'م'}`] as [string, number, string, string];
-}));
-const mwTimes: [string, number, string, string][] = [['09', 9, '9–11 AM', 'من 9 لـ 11 ص'], ['11', 11, '11 AM–1 PM', 'من 11 ص لـ 1 م'], ['13', 13, '1–3 PM', 'من 1 لـ 3 م'], ['15', 15, '3–5 PM', 'من 3 لـ 5 م'], ['17', 17, '5–7 PM', 'من 5 لـ 7 م']];
-const times = () => (where === 'home' ? mwTimes : brTimes);
-const placeKey = () => (where === 'home' ? 'a' + (areaOf()?.k ?? '') : 'b' + (branchIdx() ?? ''));
-const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-const days = () => Array.from({ length: 10 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
-/** A slot is free unless it has passed (or starts within the hour) or the demo marks it taken. */
-const past = (day: string, h: number) => day === isoDay(new Date()) && h <= new Date().getHours() + new Date().getMinutes() / 60 + 1;
-function free(day: string, k: string, h: number) {
-  if (past(day, h)) return false;
-  return hash(placeKey() + day + k) % (where === 'home' ? 3 : 4) !== 0;
-}
-const freeTimes = (day: string) => times().filter(([k, h]) => free(day, k, h));
-const dayFull = (day: string) => !freeTimes(day).length || (hash(placeKey() + day) % 9 === 4 && day !== isoDay(new Date()));
+const times = () => timesOf(where);
+const free = (day: string, k: string, h: number) => slotFree(where, day, k, h);
+const freeTimes = (day: string) => freeTimesOf(where, day);
+const dayFull = (day: string) => dayFullOf(where, day);
 function pickDay() {
   const ds = days().map(isoDay);
   if (!f.date || !ds.includes(f.date) || dayFull(f.date)) f.date = ds.find((d) => !dayFull(d)) ?? ds[0];
@@ -132,10 +112,7 @@ function whereHTML() {
 }
 
 /** The earliest free time from now, so most people book in one tap. */
-function soonest(): [string, string] | null {
-  for (const d of days().map(isoDay)) { if (dayFull(d)) continue; const t = freeTimes(d)[0]; if (t) return [d, t[0]]; }
-  return null;
-}
+const soonest = () => soonestOf(where);
 function whenHTML() {
   const today = isoDay(new Date()), tom = isoDay(new Date(Date.now() + 864e5));
   const top = (k: string, d: Date) => k === today ? tr('bk.today', 'Today') : k === tom ? tr('bk.tom', 'Tomorrow') : d.toLocaleDateString(loc(), { weekday: 'short' });
