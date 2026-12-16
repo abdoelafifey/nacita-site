@@ -3,6 +3,7 @@ import L from 'leaflet';
 import { page, crumb, ctaBand, ic, reg, tr, $, $$ } from './x';
 import './mw.css';
 import { branches } from '../branches';
+import { branchGeo } from './areas';
 import { branchIdx, pickBranch, isAr, paintBranchUI } from './shell';
 
 reg({
@@ -19,13 +20,7 @@ reg({
 });
 
 const flat = [...branches.cairo.map(([e, a]) => ({ e, a, g: 1 })), ...branches.alex.map(([e, a]) => ({ e, a, g: 2 }))];
-// approximate [lat, lng], illustrative until real addresses are confirmed
-const geo: Record<string, [number, number]> = {
-  Zayed: [30.02, 30.97], 'Smart Village': [30.07, 31.02], 'El Mohandseen': [30.06, 31.2], Maadi: [29.96, 31.26], Shubra: [30.1, 31.24],
-  Sheraton: [30.11, 31.37], 'Abo Bakr': [30.12, 31.3], 'El Faroukeya': [30.04, 31.34], Katameya: [29.99, 31.4], Obour: [30.21, 31.46],
-  'Al Rehab': [30.06, 31.49], 'El Tagamoaa': [30.02, 31.46], Madinaty: [30.1, 31.64], Heliopolis: [30.08, 31.33],
-  Smouha: [31.21, 29.94], 'San Stefano': [31.245, 29.97],
-};
+const geo = branchGeo;
 const pos = (i: number) => geo[flat[i].e];
 const nm = (i: number) => (isAr() ? flat[i].a : flat[i].e);
 

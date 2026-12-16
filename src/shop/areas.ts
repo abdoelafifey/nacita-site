@@ -51,3 +51,31 @@ export const areas: Area[] = [
   { k: 'miami', en: 'Miami', ar: 'ميامي', g: 2, fee: 200 },
   { k: 'agami', en: 'Agami', ar: 'العجمي', g: 2, fee: 250 },
 ];
+
+/** Approximate [lat, lng] per branch, keyed by English name. Illustrative until NACITA confirms the real addresses. */
+export const branchGeo: Record<string, [number, number]> = {
+  Zayed: [30.02, 30.97], 'Smart Village': [30.07, 31.02], 'El Mohandseen': [30.06, 31.2], Maadi: [29.96, 31.26], Shubra: [30.1, 31.24],
+  Sheraton: [30.11, 31.37], 'Abo Bakr': [30.12, 31.3], 'El Faroukeya': [30.04, 31.34], Katameya: [29.99, 31.4], Obour: [30.21, 31.46],
+  'Al Rehab': [30.06, 31.49], 'El Tagamoaa': [30.02, 31.46], Madinaty: [30.1, 31.64], Heliopolis: [30.08, 31.33],
+  Smouha: [31.21, 29.94], 'San Stefano': [31.245, 29.97],
+};
+
+/** Opening hours as numbers so the picker can say "open until 10 PM". Same demo values as the text above. o/c = hour, off = closed weekdays (0 = Sunday), from = later start on a weekday. */
+type Sched = { o: number; c: number; off?: number[]; from?: Record<number, number> };
+const SCHED = new Map<[string, string], Sched>([[H1, { o: 9, c: 22 }], [H2, { o: 9, c: 22, from: { 5: 14 } }], [H3, { o: 9, c: 18, off: [5, 6] }]]);
+const cairoNow = () => {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+  const g = (t: string) => p.find((x) => x.type === t)!.value;
+  return { dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), h: (+g('hour') % 24) + +g('minute') / 60 };
+};
+/** Is the branch open now (Cairo time)? If open: the closing hour. If closed: the next opening, as days from today and the hour. */
+export function branchOpen(en: string): { open: true; until: number } | { open: false; days: number; at: number } | null {
+  const s = branchInfo[en] && SCHED.get(branchInfo[en].hours); if (!s) return null;
+  const { dow, h } = cairoNow();
+  const start = (d: number) => (s.off?.includes(d) ? null : s.from?.[d] ?? s.o);
+  const t = start(dow);
+  if (t !== null && h >= t && h < s.c) return { open: true, until: s.c };
+  if (t !== null && h < t) return { open: false, days: 0, at: t };
+  for (let k = 1; k <= 7; k++) { const n = start((dow + k) % 7); if (n !== null) return { open: false, days: k, at: n }; }
+  return null;
+}

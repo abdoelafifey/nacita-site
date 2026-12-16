@@ -139,14 +139,14 @@ function fitCard() {
 function stockBlock() {
   if (!hasFit) return `<div class="brline"><span class="stk${P.stock === 'low' ? ' low' : ''}">${P.stock === 'low' ? tr('pd.stock.low', 'Limited stock') : tr('pd.stock.in', 'In stock')}</span></div>`;
   const b = branchIdx(); const st = stat().s;
-  if (st === 'need') return `<div class="brline need"><svg class="ic"><use href="#i-pin"></use></svg><span>${tr('br.need', 'Choose your branch to see stock')}</span><button type="button" class="pick" data-pick-branch>${tr('br.pick', 'Choose branch')}</button></div>`;
+  if (st === 'need') return `<div class="brline need"><svg class="ic"><use href="#i-pin"></use></svg><span>${tr('br.need', 'Choose your branch to see stock')}</span><button type="button" class="pick" data-pick-branch data-stock-for="${P.id}">${tr('br.pick', 'Choose branch')}</button></div>`;
   const bn = esc(branchLabel(b!));
   if (st === 'out') {
     const alt = otherBranches(P, b!, 3);
     return `<div class="outcard"><div class="oh"><svg class="ic"><use href="#i-info"></use></svg><div><b>${tr('br.out', 'Out of stock at your branch')} · ${bn}</b><span>${tr('br.outp', 'It is in stock at these branches. Pick one instead of leaving.')}</span></div></div><div class="alts">${alt.map((i) => `<button type="button" data-bpick="${i}"><span><b>${esc(branchLabel(i))}</b><small>${stockAt(P, i) === 'low' ? tr('pd.stock.low', 'Limited stock') : tr('pd.stock.in', 'In stock')}</small></span><i>${tr('br.use', 'Use this branch')}</i></button>`).join('')}</div></div>`;
   }
   const e = earliest();
-  return `<div class="brline"><svg class="ic"><use href="#i-pin"></use></svg><span>${tr('br.your', 'Your branch')}: <b>${bn}</b> · <span class="stk${st === 'low' ? ' low' : ''}">${st === 'low' ? tr('pd.stock.low', 'Limited stock') : tr('pd.stock.in', 'In stock')}</span> · ${tr('br.earl', 'earliest')} ${e.day === 'today' ? tr('br.today', 'today') : tr('br.tom', 'tomorrow')} <span class="ltr">${e.time}</span></span><button type="button" class="pick" data-pick-branch>${tr('br.chg', 'Change')}</button></div>`;
+  return `<div class="brline"><svg class="ic"><use href="#i-pin"></use></svg><span>${tr('br.your', 'Your branch')}: <b>${bn}</b> · <span class="stk${st === 'low' ? ' low' : ''}">${st === 'low' ? tr('pd.stock.low', 'Limited stock') : tr('pd.stock.in', 'In stock')}</span> · ${tr('br.earl', 'earliest')} ${e.day === 'today' ? tr('br.today', 'today') : tr('br.tom', 'tomorrow')} <span class="ltr">${e.time}</span></span><button type="button" class="pick" data-pick-branch data-stock-for="${P.id}">${tr('br.chg', 'Change')}</button></div>`;
 }
 const freeNote = () => (!isTire || tileQty() ? '' : qty % 4 === 3 ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('pd.free3', 'Add one more tire and the 4th is free')}</span>` : qty >= 4 ? `<span class="nudge ok"><svg class="ic"><use href="#i-check"></use></svg>${Math.floor(qty / 4)} × ${tr('pd.free4', 'tire free')}</span>` : '');
 function buyBox() {

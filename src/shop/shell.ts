@@ -1,7 +1,7 @@
 import './shop.css';
 import './shell.css';
 import { branches } from '../branches';
-import { areas, branchInfo } from './areas';
+import { areas, branchInfo, branchGeo, branchOpen } from './areas';
 import { footerAr } from '../footer-ar';
 import { makes, years, widths, ratios, rims, findModel, carName, tireOf, fitSizes, modelSizes, type Car } from './cars';
 import { byId, sale, products, tradeOff, withOld, type Product } from './catalog';
@@ -24,7 +24,7 @@ export const ar: Record<string, string> = {
   's1': 'تركيب إطارات', 's2': 'ترصيص الكفرات', 's3': 'ضبط الزوايا', 's4': 'إصلاح الإطارات', 's5': 'نفخ بالنيتروجين', 's6': 'خدمة البطاريات', 's10': 'فحص السيارة',
   'ty2': 'SUV و4×4', 'ty4': 'رن فلات', 'ty5': 'سيمي سليك',
   'f.make': 'الماركة', 'f.model': 'الموديل', 'f.year': 'السنة', 'f.width': 'العرض', 'f.ratio': 'النسبة', 'f.rim': 'القطر', 'f.fitat': 'مكان التركيب', 'f.branch': 'اختر الفرع', 'f.home': 'في المنزل',
-  'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختر فرعك', 'bn.t': 'اختر الفرع الذي ستركّب فيه',
+  'bn.cg': 'القاهرة والجيزة', 'bn.alx': 'الإسكندرية', 'bn.eye': 'اختر فرعك', 'bn.t': 'اختار فرعك',
   'ar.eye': 'الورشة المتنقلة', 'ar.t': 'نجيلك فين؟', 'ar.note': 'منطقتك مش موجودة؟ كلّمنا على 19725.', 'ar.fee': 'رسوم الزيارة', 'ar.area': 'المنطقة', 'ar.pick': 'اختار منطقتك', 'bn.p': 'التركيب والمخزون بيختلفوا من فرع لفرع',
   'tr.tires': 'قارن الإطارات', 'tr.bat': 'قارن البطاريات', 'tr.prod': 'قارن المنتجات', 'tr.clearall': 'مسح الكل', 'tr.go': 'قارن', 'tb.home': 'الرئيسية', 'tb.book': 'احجز', 'tb.cart': 'السلة',
   'mc.t': 'سلتك', 'mc.note': 'مكان التركيب وميعاده بتختارهم في السلة. رسوم التوصيل بتظهر قبل ما تدفع.', 'mc.go': 'اذهب للسلة', 'ct.sub': 'الإجمالي الفرعي',
@@ -492,49 +492,181 @@ export function earliest(): { day: 'today' | 'tomorrow'; time: string } {
   if (d.getDate() !== new Date().getDate()) day = 'tomorrow';
   return { day, time: d.toLocaleTimeString(isAr() ? 'ar-EG-u-nu-latn' : 'en-US', { hour: 'numeric', minute: '2-digit' }) };
 }
+reg({
+  'bn.s': 'هنعرض لك المتاح والمواعيد حسب الفرع.', 'bn.q': 'ابحث باسم الفرع أو المنطقة', 'bn.near': 'أقرب فرع ليا', 'bn.near.on': 'قريب مني', 'bn.finding': 'بنحدد مكانك…', 'bn.fo': 'مفتوح الآن', 'bn.sk.in': 'متوفر النهارده', 'bn.sk.low': 'كمية محدودة', 'bn.sk.out': 'مش متوفر هنا', 'bn.list': 'قايمة', 'bn.map': 'خريطة', 'bn.openu': 'مفتوح لحد', 'bn.closed': 'مقفول', 'bn.opens': 'بيفتح', 'bn.tom': 'بكرة', 'bn.km': 'كم', 'bn.yours': 'فرعك', 'bn.nearest': 'الأقرب ليك', 'bn.none': 'مفيش فرع بالاسم ده. جرّب اسم تاني.', 'bn.clear': 'امسح البحث والفلاتر', 'bn.choose': 'اختار الفرع ده', 'bn.loc': 'مرتّبين حسب قربهم منك. المسافات تقريبية.', 'bn.bad': 'مقدرناش نحدد مكانك. ابحث باسم منطقتك.',
+});
 let bdlg: HTMLElement, bOnPick: (() => void) | null = null, bMode: 'branch' | 'area' = 'branch';
 const ck = '<i class="ck"><svg class="ic"><use href="#i-check"></use></svg></i>';
 const grp = (g: 1 | 2) => `<span class="lab">${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}</span>`;
+
+/* ---- branch picker: search, nearest, open now, stock, list + map ---- */
+type LMap = import('leaflet').Map;
+let bq = '', bFo = false, bFs = false, bView: 'list' | 'map' = 'list', bLoc: { lat: number; lng: number } | null = null, bGeo: '' | 'busy' | 'bad' = '', bProd: Product | null = null, bSel = -1, bBuilt = '';
+let bMap: LMap | null = null, bLf: typeof import('leaflet') | null = null, bPins: import('leaflet').Marker[] = [], bUser: import('leaflet').CircleMarker | null = null;
+const wideB = () => matchMedia('(min-width:900px)').matches;
+const norm = (x: string) => x.toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
+const infoOf = (i: number) => branchInfo[flat[i].e];
+const hay = flat.map((b, i) => norm([b.e, b.a, infoOf(i)?.addr[0], infoOf(i)?.addr[1]].join(' ')));
+const hr = (h: number) => `${h % 12 || 12} ${isAr() ? (h < 12 ? 'ص' : 'م') : (h < 12 ? 'AM' : 'PM')}`;
+const distKm = (i: number) => {
+  const [la, ln] = branchGeo[flat[i].e], r = Math.PI / 180, dLa = (la - bLoc!.lat) * r, dLn = (ln - bLoc!.lng) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(bLoc!.lat * r) * Math.cos(la * r) * Math.sin(dLn / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+const fmtKm = (k: number) => `${k < 1 ? '< 1' : k < 10 ? k.toFixed(1) : Math.round(k)} ${tr('bn.km', 'km')}`;
+function bStatus(en: string) {
+  const o = branchOpen(en); if (!o) return '';
+  if ('until' in o) return `<span class="st open"><i></i>${tr('bn.openu', 'Open until')} ${hr(o.until)}</span>`;
+  const day = o.days === 0 ? '' : o.days === 1 ? tr('bn.tom', 'tomorrow') + ' ' : new Date(Date.now() + o.days * 864e5).toLocaleDateString(isAr() ? 'ar-EG' : 'en-US', { weekday: 'long', timeZone: 'Africa/Cairo' }) + ' ';
+  return `<span class="st"><i></i>${tr('bn.closed', 'Closed')} · ${tr('bn.opens', 'opens')} ${day}${hr(o.at)}</span>`;
+}
+function bStockChip(i: number) {
+  if (!bProd) return '';
+  const k = stockAt(bProd, i);
+  return `<span class="sk ${k}"><i></i>${k === 'in' ? tr('bn.sk.in', 'In stock today') : k === 'low' ? tr('bn.sk.low', 'Limited stock') : tr('bn.sk.out', 'Not in stock here')}</span>`;
+}
+function bVisible(): number[] {
+  const q = norm(bq);
+  let ids = flat.map((_, i) => i).filter((i) => !q || hay[i].includes(q));
+  if (bFo) ids = ids.filter((i) => branchOpen(flat[i].e)?.open);
+  if (bFs && bProd) ids = ids.filter((i) => stockAt(bProd!, i) !== 'out');
+  if (bLoc) ids.sort((x, y) => distKm(x) - distKm(y));
+  return ids;
+}
+function bRow(i: number, flag = '') {
+  const b = flat[i], inf = infoOf(i), on = selB === i;
+  return `<button type="button" class="bro${on ? ' on' : ''}${bSel === i ? ' pv' : ''}" aria-pressed="${on}" data-bi="${i}"><span class="bt"><span class="l1"><b>${isAr() ? b.a : b.e}</b>${flag}${bLoc ? `<em class="km">${distKm(i) < 1 ? '' : '~'}${fmtKm(distKm(i))}</em>` : ''}</span>${inf ? `<small class="ad">${isAr() ? inf.addr[1] : inf.addr[0]}</small>` : ''}<span class="l3">${bStatus(b.e)}${bStockChip(i)}</span></span>${ck}</button>`;
+}
+function bListHTML() {
+  const ids = bVisible();
+  if (!ids.length) return `<div class="bnone"><p>${tr('bn.none', 'No branch matches that.')}</p><button type="button" class="blk" data-bclear>${tr('bn.clear', 'Clear search and filters')}</button></div>`;
+  if (bLoc) return `<div class="bro-g">${ids.map((i, k) => bRow(i, k === 0 ? `<span class="nb">${tr('bn.nearest', 'Nearest to you')}</span>` : '')).join('')}</div>`;
+  let h = '';
+  if (selB !== null && ids.includes(selB)) h += `<span class="lab">${tr('bn.yours', 'Your branch')}</span><div class="bro-g">${bRow(selB)}</div>`;
+  for (const g of [1, 2] as const) { const r = ids.filter((i) => i !== selB && flat[i].g === g); if (r.length) h += grp(g) + `<div class="bro-g">${r.map((i) => bRow(i)).join('')}</div>`; }
+  return h;
+}
+function bBuild() {
+  bDestroyMap();
+  bBuilt = isAr() ? 'ar' : 'en';
+  $('#bdL', bdlg)!.innerHTML = `<div class="bpk" data-view="${bView}"><div class="bt1"><label class="psr"><svg class="ic"><use href="#i-search"></use></svg><input id="bsq" type="search" value="${esc(bq)}" placeholder="${tr('bn.q', 'Search by branch or area')}" autocomplete="off" enterkeyhint="search"/></label><button type="button" class="bnear" id="bnear" data-bnear aria-label="${tr('bn.near', 'Nearest to me')}"><svg class="ic"><use href="#i-locate"></use></svg><span></span></button></div>
+<div class="bt2"><div class="pfs"><button type="button" class="pfl" data-f="open"><span>${tr('bn.fo', 'Open now')}</span></button>${bProd ? `<button type="button" class="pfl" data-f="stock"><span>${tr('bn.sk.in', 'In stock today')}</span></button>` : ''}</div><div class="bvw" role="group"><button type="button" data-v="list"><svg class="ic"><use href="#i-list"></use></svg>${tr('bn.list', 'List')}</button><button type="button" data-v="map"><svg class="ic"><use href="#i-map"></use></svg>${tr('bn.map', 'Map')}</button></div></div>
+<p class="bmsg" id="bmsg" hidden></p><div class="bbody"><div class="bsl" id="bsL"></div><div class="bmp"><div id="bmapd"></div><div class="bcard" id="bcard" hidden></div></div></div></div>`;
+  bRefresh();
+  if (wideB() || bView === 'map') bMapInit();
+}
+function bRefresh() {
+  const L = $('#bsL', bdlg); if (!L) return;
+  L.innerHTML = bListHTML();
+  $$('.pfl', bdlg).forEach((f) => { const on = f.dataset.f === 'open' ? bFo : bFs; f.classList.toggle('on', on); f.setAttribute('aria-pressed', String(on)); });
+  $$('.bvw button', bdlg).forEach((v) => { const on = v.dataset.v === bView; v.classList.toggle('on', on); v.setAttribute('aria-pressed', String(on)); });
+  $('.bpk', bdlg)!.dataset.view = bView;
+  const nb = $('#bnear', bdlg)!; nb.classList.toggle('on', !!bLoc); nb.setAttribute('aria-pressed', String(!!bLoc));
+  $('span', nb)!.textContent = bGeo === 'busy' ? tr('bn.finding', 'Finding you…') : bLoc ? tr('bn.near.on', 'Near me') : tr('bn.near', 'Nearest to me');
+  const m = $('#bmsg', bdlg)!, t = bGeo === 'bad' ? tr('bn.bad', 'We could not find your location. Try searching for your area.') : bLoc ? tr('bn.loc', 'Sorted by distance from you. Distances are approximate.') : '';
+  m.hidden = !t; m.textContent = t; m.classList.toggle('bad', bGeo === 'bad');
+  bMapSync();
+}
+function bLocate() {
+  if (bLoc) { bLoc = null; bGeo = ''; bRefresh(); return; }
+  if (!navigator.geolocation) { bGeo = 'bad'; bRefresh(); return; }
+  bGeo = 'busy'; bRefresh();
+  navigator.geolocation.getCurrentPosition(
+    (p) => { bLoc = { lat: p.coords.latitude, lng: p.coords.longitude }; bGeo = ''; bSel = -1; bRefresh(); $('#bsL', bdlg)?.scrollTo(0, 0); },
+    () => { bGeo = 'bad'; bRefresh(); },
+    { timeout: 8000, maximumAge: 300000 },
+  );
+}
+const bPin = (i: number) => bLf!.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="bpin${selB === i ? ' mine' : ''}${bSel === i ? ' on' : ''}"></div>` });
+async function bMapInit() {
+  if (bMap) { bMap.invalidateSize(); bMapSync(); return; }
+  if (!$('#bmapd', bdlg)) return;
+  if (!bLf) { const [m] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]); bLf = ((m as unknown as { default?: typeof import('leaflet') }).default ?? m) as typeof import('leaflet'); }
+  const el = $('#bmapd', bdlg); if (bMap || !el || bdlg.hidden) return;
+  const L = bLf;
+  bMap = L.map(el, { zoomControl: false, attributionControl: false, scrollWheelZoom: true }).setView([30.05, 31.3], 10);
+  L.control.zoom({ position: 'topright' }).addTo(bMap);
+  L.control.attribution({ position: 'bottomleft', prefix: false }).addAttribution('© OpenStreetMap contributors').addTo(bMap);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(bMap);
+  bPins = flat.map((b, i) => L.marker(branchGeo[b.e], { icon: bPin(i), keyboard: false }).on('click', () => bPreview(i)));
+  bMapSync(true);
+}
+function bMapSync(fit = true) {
+  if (!bMap || !bLf) return;
+  const L = bLf, ids = bVisible(), vis = new Set(ids);
+  bPins.forEach((m, i) => { m.setIcon(bPin(i)); if (vis.has(i)) { if (!bMap!.hasLayer(m)) m.addTo(bMap!); } else m.remove(); });
+  if (bUser) { bUser.remove(); bUser = null; }
+  if (bLoc) bUser = L.circleMarker([bLoc.lat, bLoc.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#114D97', fillOpacity: 1 }).addTo(bMap);
+  if (bSel >= 0 && !vis.has(bSel)) { bSel = -1; const c = $('#bcard', bdlg); if (c) c.hidden = true; }
+  if (!fit) return;
+  let pts = ids.map((i) => branchGeo[flat[i].e]);
+  if (bLoc) pts = [[bLoc.lat, bLoc.lng], ...ids.slice(0, 3).map((i) => branchGeo[flat[i].e] as [number, number])];
+  else if (!norm(bq) && !bFo && !bFs) pts = ids.filter((i) => flat[i].g === 1).map((i) => branchGeo[flat[i].e]);
+  if (pts.length) { bMap.invalidateSize(); bMap.fitBounds(L.latLngBounds(pts as [number, number][]).pad(0.2), { maxZoom: 13, animate: false }); }
+}
+function bPreview(i: number) {
+  bSel = i; bMapSync(false);
+  $$('.bro', bdlg).forEach((r) => r.classList.toggle('pv', r.dataset.bi === String(i)));
+  const c = $('#bcard', bdlg)!, inf = infoOf(i);
+  c.innerHTML = `<div class="bct"><b>${isAr() ? flat[i].a : flat[i].e}</b>${inf ? `<small>${isAr() ? inf.addr[1] : inf.addr[0]}</small>` : ''}<span class="l3">${bStatus(flat[i].e)}${bStockChip(i)}</span></div><button type="button" class="btn btn-brand sm" data-bpick="${i}">${tr('bn.choose', 'Choose this branch')}</button>`;
+  c.hidden = false;
+  if (wideB()) $(`.bro[data-bi="${i}"]`, bdlg)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function bDestroyMap() { if (bMap) { bMap.remove(); bMap = null; } bPins = []; bUser = null; }
 function paintDialog() {
   if (!bdlg || bdlg.hidden) return;
   const L = (p: [string, string]) => (isAr() ? p[1] : p[0]);
   const list = $('#bdL', bdlg)!;
   bdlg.dataset.mode = bMode;
+  const eye = $('#bdE', bdlg)!, note = $('#bdN', bdlg)!, sub = $('#bdS', bdlg)!;
   if (bMode === 'branch') {
-    $('#bdE', bdlg)!.textContent = tr('bn.eye', 'CHOOSE YOUR BRANCH'); $('#bdT', bdlg)!.textContent = tr('bn.t', 'Pick the branch you fit at'); $('#bdN', bdlg)!.textContent = tr('bn.p', 'Fitting and stock vary by branch');
-    list.innerHTML = ([1, 2] as const).map((g) => grp(g) + `<div class="brows">${flat.map((b, i) => {
-      if (b.g !== g) return '';
-      const inf = branchInfo[b.e];
-      return `<button type="button" class="brow${selB === i ? ' on' : ''}" aria-pressed="${selB === i}" data-bi="${i}"><span class="bt"><b>${isAr() ? b.a : b.e}</b>${inf ? `<small><svg class="ic"><use href="#i-pin"></use></svg><span>${L(inf.addr)}</span></small><small><svg class="ic"><use href="#i-clock"></use></svg><span>${L(inf.hours)}</span></small>` : ''}</span>${ck}</button>`;
-    }).join('')}</div>`).join('');
-  } else {
-    $('#bdE', bdlg)!.textContent = tr('ar.eye', 'MOBILE WORKSHOP'); $('#bdT', bdlg)!.textContent = tr('ar.t', 'Where should we come to you?'); $('#bdN', bdlg)!.textContent = tr('ar.note', 'Your area is not listed? Call 19725.');
-    list.innerHTML = ([1, 2] as const).map((g) => grp(g) + `<div class="brows ar3">${areas.filter((a) => a.g === g).map((a) => `<button type="button" class="brow${selA === a.k ? ' on' : ''}" aria-pressed="${selA === a.k}" data-ak="${a.k}"><span class="bt"><b>${isAr() ? a.ar : a.en}</b><small><span>${tr('ar.fee', 'Visit fee')} ${money(a.fee)}</span></small></span>${ck}</button>`).join('')}</div>`).join('');
+    eye.hidden = true; note.hidden = true; sub.hidden = false;
+    $('#bdT', bdlg)!.textContent = tr('bn.t', 'Choose your branch'); sub.textContent = tr('bn.s', 'Stock and appointment times depend on the branch.');
+    if (!$('.bpk', bdlg) || bBuilt !== (isAr() ? 'ar' : 'en')) bBuild(); else bRefresh();
+    return;
   }
+  bDestroyMap(); bBuilt = '';
+  eye.hidden = false; note.hidden = false; sub.hidden = true;
+  $('#bdE', bdlg)!.textContent = tr('ar.eye', 'MOBILE WORKSHOP'); $('#bdT', bdlg)!.textContent = tr('ar.t', 'Where should we come to you?'); $('#bdN', bdlg)!.textContent = tr('ar.note', 'Your area is not listed? Call 19725.');
+  list.innerHTML = ([1, 2] as const).map((g) => grp(g) + `<div class="brows ar3">${areas.filter((a) => a.g === g).map((a) => `<button type="button" class="brow${selA === a.k ? ' on' : ''}" aria-pressed="${selA === a.k}" data-ak="${a.k}"><span class="bt"><b>${isAr() ? a.ar : a.en}</b><small><span>${tr('ar.fee', 'Visit fee')} ${money(a.fee)}</span></small></span>${ck}</button>`).join('')}</div>`).join('');
+  void L;
 }
 export function paintBranchUI() {
   paintDialog();
   $$('[data-branch-label]').forEach((f) => { const n = branchName(); if (n === null) { f.setAttribute('data-i18n', 'f.branch'); f.innerHTML = isAr() ? ar['f.branch'] : 'Choose branch'; } else { f.removeAttribute('data-i18n'); f.textContent = n; } });
   $$('[data-area-label]').forEach((f) => { const a = areaOf(); f.textContent = a ? (isAr() ? a.ar : a.en) : tr(f.dataset.areaLabel!, f.dataset.areaEn ?? 'At home'); });
 }
-function openDlg(m: 'branch' | 'area', cb?: () => void) { bMode = m; bOnPick = cb ?? null; bdlg.hidden = false; lockScroll(true); paintDialog(); }
-export function openBranch(cb?: () => void) { openDlg('branch', cb); }
+function openDlg(m: 'branch' | 'area', cb?: () => void, prod?: Product | null) {
+  bMode = m; bOnPick = cb ?? null; bdlg.hidden = false; lockScroll(true);
+  if (m === 'branch') { bq = ''; bFo = false; bFs = false; bView = 'list'; bLoc = null; bGeo = ''; bSel = -1; bProd = prod ?? null; bBuilt = ''; }
+  paintDialog();
+  if (m === 'branch' && matchMedia('(hover:hover) and (min-width:900px)').matches) $<HTMLInputElement>('#bsq', bdlg)?.focus();
+}
+export function openBranch(cb?: () => void, prod?: Product | null) { openDlg('branch', cb, prod); }
 export function openArea(cb?: () => void) { openDlg('area', cb); }
-function closeB() { if (bdlg.hidden) return; bdlg.hidden = true; lockScroll(false); }
+function closeB() { if (bdlg.hidden) return; bdlg.hidden = true; lockScroll(false); bDestroyMap(); }
+function choose(i: number) { closeB(); pickBranch(i); bOnPick?.(); }
 function initBranch() {
   bdlg = $('#bdlg')!;
   $$('[data-close]', bdlg).forEach((b) => b.addEventListener('click', closeB));
+  bdlg.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.id === 'bsq') { bq = t.value; bSel = -1; const c = $('#bcard', bdlg); if (c) c.hidden = true; bRefresh(); } });
   bdlg.addEventListener('click', (e) => {
-    const r = (e.target as Element).closest<HTMLElement>('.brow'); if (!r) return;
-    closeB();
-    if (r.dataset.bi) pickBranch(+r.dataset.bi); else if (r.dataset.ak) pickArea(r.dataset.ak);
-    bOnPick?.();
+    const t = e.target as Element;
+    const r = t.closest<HTMLElement>('.bro, .brow');
+    if (r) { if (r.dataset.bi) choose(+r.dataset.bi); else if (r.dataset.ak) { closeB(); pickArea(r.dataset.ak); bOnPick?.(); } return; }
+    const f = t.closest<HTMLElement>('[data-f]'), v = t.closest<HTMLElement>('[data-v]'), pk = t.closest<HTMLElement>('[data-bpick]');
+    if (pk) choose(+pk.dataset.bpick!);
+    else if (f) { if (f.dataset.f === 'open') bFo = !bFo; else bFs = !bFs; bRefresh(); }
+    else if (v) { bView = v.dataset.v as 'list' | 'map'; bRefresh(); if (bView === 'map') { bMapInit(); setTimeout(() => bMap?.invalidateSize(), 60); } }
+    else if (t.closest('[data-bnear]')) bLocate();
+    else if (t.closest('[data-bclear]')) { bq = ''; bFo = false; bFs = false; const i = $<HTMLInputElement>('#bsq', bdlg); if (i) i.value = ''; bRefresh(); }
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeB(); });
+  matchMedia('(min-width:900px)').addEventListener('change', () => { if (!bdlg.hidden && bMode === 'branch') { bRefresh(); bMapInit(); } });
   paintBranchUI();
 }
 /** Delegated: data-pick-branch opens the branch list, data-pick-area the Mobile Workshop areas. */
-document.addEventListener('click', (e) => { const t = e.target as Element; if (t.closest('[data-pick-branch]')) openBranch(); else if (t.closest('[data-pick-area]')) openArea(); });
+document.addEventListener('click', (e) => { const t = e.target as Element; const pb = t.closest<HTMLElement>('[data-pick-branch]'); if (pb) openBranch(undefined, pb.dataset.stockFor ? byId(pb.dataset.stockFor) ?? null : null); else if (t.closest('[data-pick-area]')) openArea(); });
 /** Area dropdown for forms; the visit fee shows under it once an area is picked. */
 export function areaSelect(err?: string) {
   const a = areaOf();
