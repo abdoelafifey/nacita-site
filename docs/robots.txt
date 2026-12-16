@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /shop/cart/
-Disallow: /shop/compare/
+Disallow: /nacita-site/shop/cart/
+Disallow: /nacita-site/shop/compare/
 
 Sitemap: https://nacita-site.vercel.app/sitemap.xml
