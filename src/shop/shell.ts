@@ -1,7 +1,7 @@
 import './shop.css';
 import './shell.css';
 import { branches } from '../branches';
-import { areas, branchInfo, branchGeo, branchOpen } from './areas';
+import { areas, areaGeo, branchInfo, branchGeo, branchOpen } from './areas';
 import { footerAr } from '../footer-ar';
 import { makes, years, widths, ratios, rims, findModel, carName, tireOf, fitSizes, modelSizes, type Car } from './cars';
 import { byId, sale, products, tradeOff, withOld, type Product } from './catalog';
@@ -495,7 +495,7 @@ export function earliest(): { day: 'today' | 'tomorrow'; time: string } {
 reg({
   'bn.s': 'هنعرض لك المتاح والمواعيد حسب الفرع.', 'bn.q': 'ابحث باسم الفرع أو المنطقة', 'bn.near': 'أقرب فرع ليا', 'bn.near.on': 'قريب مني', 'bn.finding': 'بنحدد مكانك…', 'bn.fo': 'مفتوح الآن', 'bn.sk.in': 'متوفر النهارده', 'bn.sk.low': 'كمية محدودة', 'bn.sk.out': 'مش متوفر هنا', 'bn.list': 'قايمة', 'bn.map': 'خريطة', 'bn.openu': 'مفتوح لحد', 'bn.closed': 'مقفول', 'bn.opens': 'بيفتح', 'bn.tom': 'بكرة', 'bn.km': 'كم', 'bn.yours': 'فرعك', 'bn.nearest': 'الأقرب ليك', 'bn.none': 'مفيش فرع بالاسم ده. جرّب اسم تاني.', 'bn.clear': 'امسح البحث والفلاتر', 'bn.choose': 'اختار الفرع ده', 'bn.loc': 'مرتّبين حسب قربهم منك. المسافات تقريبية.', 'bn.bad': 'مقدرناش نحدد مكانك. ابحث باسم منطقتك.',
 });
-reg({ 'ar.s': 'رسوم الزيارة بتختلف حسب المنطقة.', 'ar.q': 'ابحث عن منطقتك', 'ar.yours': 'منطقتك', 'ar.none': 'مفيش منطقة بالاسم ده. جرّب اسم تاني.' });
+reg({ 'bn.near.me': 'استخدم موقعي', 'ar.bad': 'مقدرناش نحدد مكانك. ابحث باسم منطقتك.', 'ar.far': 'شكلك برّه المناطق اللي بنغطيها. اختار أقرب منطقة، أو كلمنا على 19725.', 'ar.s': 'رسوم الزيارة بتختلف حسب المنطقة.', 'ar.q': 'ابحث عن منطقتك', 'ar.yours': 'منطقتك', 'ar.none': 'مفيش منطقة بالاسم ده. جرّب اسم تاني.' });
 let bdlg: HTMLElement, bOnPick: (() => void) | null = null, bMode: 'branch' | 'area' = 'branch';
 const ck = '<i class="ck"><svg class="ic"><use href="#i-check"></use></svg></i>';
 const grp = (g: 1 | 2) => `<span class="lab">${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}</span>`;
@@ -632,8 +632,19 @@ function aListHTML() {
 }
 function aBuild() {
   bDestroyMap(); bBuilt = 'a-' + (isAr() ? 'ar' : 'en');
-  $('#bdL', bdlg)!.innerHTML = `<div class="bpk apk"><div class="bt1"><label class="psr"><svg class="ic"><use href="#i-search"></use></svg><input id="asq" type="search" value="${esc(aq)}" placeholder="${tr('ar.q', 'Search for your area')}" autocomplete="off" enterkeyhint="search"/></label></div><div class="bbody"><div class="bsl" id="asL"></div></div></div>`;
+  $('#bdL', bdlg)!.innerHTML = `<div class="bpk apk"><div class="bt1"><label class="psr"><svg class="ic"><use href="#i-search"></use></svg><input id="asq" type="search" value="${esc(aq)}" placeholder="${tr('ar.q', 'Search for your area')}" autocomplete="off" enterkeyhint="search"/></label><button type="button" class="bnear" id="anear" data-anear aria-label="${tr('bn.near.me', 'Use my location')}"><svg class="ic"><use href="#i-locate"></use></svg><span>${tr('bn.near.me', 'Use my location')}</span></button></div><p class="bmsg" id="amsg" hidden></p><div class="bbody"><div class="bsl" id="asL"></div></div></div>`;
   aRefresh();
+}
+function aLocate() {
+  const m = $('#amsg', bdlg)!, btn = $('#anear span', bdlg)!, show = (t: string) => { m.hidden = !t; m.textContent = t; m.classList.add('bad'); };
+  if (!navigator.geolocation) { show(tr('ar.bad', 'We could not find your location. Search for your area instead.')); return; }
+  btn.textContent = tr('bn.finding', 'Finding you…'); show('');
+  navigator.geolocation.getCurrentPosition((p) => {
+    const r = Math.PI / 180; let best = '', bd = 1e9;
+    for (const a of areas) { const [la, ln] = areaGeo[a.k]; const h = Math.sin(((la - p.coords.latitude) * r) / 2) ** 2 + Math.cos(p.coords.latitude * r) * Math.cos(la * r) * Math.sin(((ln - p.coords.longitude) * r) / 2) ** 2; const d = 12742 * Math.asin(Math.sqrt(h)); if (d < bd) { bd = d; best = a.k; } }
+    if (bd > 35) { btn.textContent = tr('bn.near.me', 'Use my location'); show(tr('ar.far', 'It looks like you are outside our areas. Pick the closest one, or call 19725.')); return; }
+    closeB(); pickArea(best); bOnPick?.();
+  }, () => { btn.textContent = tr('bn.near.me', 'Use my location'); show(tr('ar.bad', 'We could not find your location. Search for your area instead.')); }, { timeout: 8000, maximumAge: 300000 });
 }
 function aRefresh() { const L = $('#asL', bdlg); if (L) L.innerHTML = aListHTML(); }
 function paintDialog() {
@@ -680,6 +691,7 @@ function initBranch() {
     else if (f) { if (f.dataset.f === 'open') bFo = !bFo; else bFs = !bFs; bRefresh(); }
     else if (v) { bView = v.dataset.v as 'list' | 'map'; bRefresh(); if (bView === 'map') { bMapInit(); setTimeout(() => bMap?.invalidateSize(), 60); } }
     else if (t.closest('[data-bnear]')) bLocate();
+    else if (t.closest('[data-anear]')) aLocate();
     else if (t.closest('[data-aclear]')) { aq = ''; const i = $<HTMLInputElement>('#asq', bdlg); if (i) i.value = ''; aRefresh(); }
     else if (t.closest('[data-bclear]')) { bq = ''; bFo = false; bFs = false; const i = $<HTMLInputElement>('#bsq', bdlg); if (i) i.value = ''; bRefresh(); }
   });
@@ -751,13 +763,22 @@ reg({
 });
 export const isoDay = (d: Date) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
 /** Day + time as two side-by-side selects. ds: days offered; sl: [key, startHour, EN label, AR label]. */
-export function whenFields(date: string, slot: string, errSlot: string | undefined, ds: Date[], sl: [string, number, string, string][]) {
+export function whenFields(date: string, slot: string, errSlot: string | undefined, ds: Date[], sl: [string, number, string, string][], open = '', cal = '') {
   const iso = isoDay, loc = isAr() ? 'ar-EG-u-nu-latn' : 'en-GB';
-  const today = iso(new Date()), tom = iso(new Date(Date.now() + 864e5));
-  const top = (d: Date) => { const k = iso(d); return k === today ? tr('wh.today', 'Today') : k === tom ? tr('wh.tom', 'Tomorrow') : d.toLocaleDateString(loc, { weekday: 'short' }); };
+  const today = iso(new Date()), tom = iso(new Date(Date.now() + 864e5)), ok = new Set(ds.map(iso));
+  const dlabel = (k: string) => { const d = new Date(k + 'T12:00'); const dm = d.toLocaleDateString(loc, { day: 'numeric', month: 'short' }); return k === today ? `${tr('wh.today', 'Today')} · ${dm}` : k === tom ? `${tr('wh.tom', 'Tomorrow')} · ${dm}` : `${d.toLocaleDateString(loc, { weekday: 'short' })} · ${dm}`; };
   const late = (h: number) => date === today && h <= new Date().getHours() + 1;
-  return `<div class="when2"><span class="wl">${tr('wh.day', 'Day')}</span><div class="wds" role="group">${ds.map((d) => `<button type="button" class="wd${iso(d) === date ? ' on' : ''}" data-wday="${iso(d)}" aria-pressed="${iso(d) === date}"><small>${top(d)}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(loc, { month: 'short' })}</small></button>`).join('')}</div>
-<span class="wl">${tr('wh.time', 'Time')}</span><div class="wss${errSlot ? ' bad' : ''}" role="group">${sl.map(([k, h, e, r]) => `<button type="button" class="ws${slot === k ? ' on' : ''}" data-wslot="${k}"${late(h) ? ' disabled' : ''} aria-pressed="${slot === k}">${isAr() ? r : e}</button>`).join('')}</div>${errSlot ? `<em class="er">${errSlot}</em>` : ''}</div>`;
+  const cur = sl.find(([k]) => k === slot);
+  const ym = cal || date.slice(0, 7), first = new Date(ym + '-01T12:00'), lastKey = iso(ds[ds.length - 1]);
+  const prev = ym > ds[0].getFullYear() + '-' + String(ds[0].getMonth() + 1).padStart(2, '0'), next = ym < lastKey.slice(0, 7);
+  const lead = (first.getDay() + 1) % 7, dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const wk = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 6 + i).toLocaleDateString(loc, { weekday: 'narrow' }));
+  const cells = Array.from({ length: lead }, () => '<i></i>').join('') + Array.from({ length: dim }, (_, i) => { const k = `${ym}-${String(i + 1).padStart(2, '0')}`; return `<button type="button" class="cd${k === date ? ' on' : ''}${k === today ? ' td' : ''}" data-wday="${k}"${ok.has(k) ? '' : ' disabled'}>${i + 1}</button>`; }).join('');
+  const calendar = open === 'day' ? `<div class="ddp cal" role="dialog"><div class="ch"><button type="button" class="cn" data-wcal="${prev ? 'prev' : ''}"${prev ? '' : ' disabled'} aria-label="${tr('wh.prev', 'Previous month')}"><svg class="ic flip"><use href="#i-chevl"></use></svg></button><b>${first.toLocaleDateString(loc, { month: 'long', year: 'numeric' })}</b><button type="button" class="cn" data-wcal="${next ? 'next' : ''}"${next ? '' : ' disabled'} aria-label="${tr('wh.next', 'Next month')}"><svg class="ic flip"><use href="#i-chevr"></use></svg></button></div><div class="cg cw">${wk.map((w) => `<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div></div>` : '';
+  const times = open === 'time' ? `<div class="ddp tl" role="listbox">${sl.map(([k, h, e, r]) => `<button type="button" role="option" class="to${slot === k ? ' on' : ''}" data-wslot="${k}"${late(h) ? ' disabled' : ''} aria-selected="${slot === k}">${isAr() ? r : e}</button>`).join('')}</div>` : '';
+  const chev = '<svg class="ic chv"><use href="#i-chev"></use></svg>';
+  return `<div class="two when2"><div class="fd dd${open === 'day' ? ' open' : ''}"><span>${tr('wh.day', 'Day')}</span><button type="button" class="asel" data-wdd="day" aria-expanded="${open === 'day'}"><svg class="ic"><use href="#i-cal"></use></svg><span class="an">${dlabel(date)}</span>${chev}</button>${calendar}</div>
+<div class="fd dd${errSlot ? ' bad' : ''}${open === 'time' ? ' open' : ''}"><span>${tr('wh.time', 'Time')}</span><button type="button" class="asel${cur ? '' : ' ph'}" data-wdd="time" aria-expanded="${open === 'time'}"><svg class="ic"><use href="#i-clock"></use></svg><span class="an">${cur ? (isAr() ? cur[3] : cur[2]) : tr('wh.pick', 'Select')}</span>${chev}</button>${times}${errSlot ? `<em>${errSlot}</em>` : ''}</div></div>`;
 }
 export function paintWish() {
   const n = wish.get().length; const b = $('#wishN');

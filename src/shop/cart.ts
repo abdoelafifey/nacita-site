@@ -66,7 +66,7 @@ function fitCard() {
   if (!f.date) f.date = firstDay();
   const m = fit(); const c = mycar.get(); const ds = days(); const hasOld = cart.totals().trade > 0;
   const o = (k: string, ic: string, t: string, s: string) => `<label class="fo${m === k ? ' on' : ''}"><input type="radio" name="fit" value="${k}"${m === k ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="ft"><b>${t}</b><small>${s}</small></span><i></i></label>`;
-  const when = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]));
+  const when = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]), ddOpen, calM);
   const det = m === 'branch'
     ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="fl">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>${when}`
     : m === 'home'
@@ -145,9 +145,10 @@ function render(anim = false) {
   if (anim && !reduce) gsap.from('.stage > *', { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'all' });
   if (done && anim && !reduce) { gsap.from('.chk', { scale: 0.4, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }); gsap.fromTo('.chk path', { strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.7, delay: 0.35, ease: 'power2.out' }); }
 }
+let ddOpen = '', calM = '';
 function repaintWhen() {
   const w = $('.when2'); if (!w) return;
-  const ds = days(); w.outerHTML = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]));
+  const ds = days(); w.outerHTML = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]), ddOpen, calM);
 }
 function validate() {
   errs = {}; const m = fit();
@@ -159,9 +160,12 @@ function validate() {
 }
 document.addEventListener('click', (e) => {
   const t = e.target as Element;
-  const wd = t.closest<HTMLElement>('[data-wday]'), ws = t.closest<HTMLElement>('[data-wslot]');
-  if (wd) { f.date = wd.dataset.wday!; if (f.slot && f.date === isoDay(new Date()) && +f.slot <= new Date().getHours() + 1) f.slot = ''; repaintWhen(); return; }
-  if (ws && !(ws as HTMLButtonElement).disabled) { f.slot = ws.dataset.wslot!; delete errs.slot; repaintWhen(); return; }
+  const wd = t.closest<HTMLElement>('[data-wday]'), ws = t.closest<HTMLElement>('[data-wslot]'), dd = t.closest<HTMLElement>('[data-wdd]'), wc = t.closest<HTMLElement>('[data-wcal]');
+  if (wc) { if (wc.dataset.wcal) { const [y, m] = (calM || f.date.slice(0, 7)).split('-').map(Number); const d = new Date(y, m - 1 + (wc.dataset.wcal === 'next' ? 1 : -1), 1); calM = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; repaintWhen(); } return; }
+  if (dd) { ddOpen = ddOpen === dd.dataset.wdd ? '' : dd.dataset.wdd!; calM = ''; repaintWhen(); return; }
+  if (wd && !(wd as HTMLButtonElement).disabled) { f.date = wd.dataset.wday!; if (f.slot && f.date === isoDay(new Date()) && +f.slot <= new Date().getHours() + 1) f.slot = ''; ddOpen = ''; repaintWhen(); return; }
+  if (ws && !(ws as HTMLButtonElement).disabled) { f.slot = ws.dataset.wslot!; delete errs.slot; ddOpen = ''; repaintWhen(); return; }
+  if (ddOpen && !t.closest('.dd')) { ddOpen = ''; repaintWhen(); }
   const q = t.closest<HTMLElement>('.ln2 [data-q]'); if (q) { const id = q.closest<HTMLElement>('.ln2')!.dataset.id!; const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); return; }
   if (t.closest('.ln2 [data-rm]')) { cart.remove(t.closest<HTMLElement>('.ln2')!.dataset.id!); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }

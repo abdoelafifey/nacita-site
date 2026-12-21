@@ -79,3 +79,10 @@ export function branchOpen(en: string): { open: true; until: number } | { open: 
   for (let k = 1; k <= 7; k++) { const n = start((dow + k) % 7); if (n !== null) return { open: false, days: k, at: n }; }
   return null;
 }
+
+/** Approximate [lat, lng] per area, used only for "use my location". Illustrative until NACITA confirms its coverage map. */
+export const areaGeo: Record<string, [number, number]> = {
+  heliopolis: [30.09, 31.32], nasr: [30.06, 31.34], newcairo: [30.03, 31.47], rehab: [30.06, 31.49], madinaty: [30.1, 31.64], shorouk: [30.12, 31.6], obour: [30.21, 31.46],
+  maadi: [29.96, 31.26], mokattam: [30.01, 31.3], downtown: [30.05, 31.24], zamalek: [30.06, 31.22], mohandessin: [30.06, 31.2], dokki: [30.04, 31.21], zayed: [30.02, 30.97], october: [29.97, 30.94],
+  smouha: [31.21, 29.94], sidigaber: [31.22, 29.94], stefano: [31.245, 29.97], miami: [31.27, 30.0], agami: [31.1, 29.78],
+};
