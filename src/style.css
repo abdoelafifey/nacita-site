@@ -736,6 +736,7 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
   .fld-row{display:flex;flex-direction:column;gap:18px}
 }
 
-/* Varien: logotype font, slogans and catch phrases only, English only (brand guidelines p.45) */
-html:not([dir=rtl]) .hero-h{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.02;font-size:clamp(36px,5.2vw,76px)}
-html:not([dir=rtl]) .stat .num,html:not([dir=rtl]) .net-stats .num{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0}
+html:not([dir=rtl]) :is(.stat .num,.net-stats .num){font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0}
+
+/* Varien for page and section titles, like the current NACITA store. English only; Arabic keeps IBM Plex Sans Arabic. */
+html:not([dir=rtl]) :is(main h1,main h2,.h1,.h2,.h3,.xh-h,.xbig,.hero-h,.cs-h){font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;font-size-adjust:.56;line-height:1.08}

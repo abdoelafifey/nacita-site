@@ -750,13 +750,6 @@ body.is-compare .tray{display:none}
 @media (max-width:480px){.dd .asel{gap:6px;padding:0 12px;font-size:14.5px}.dd .asel>.ic:first-child{display:none}}
 .acct.in{position:relative}.acct.in::after{content:"";position:absolute;top:1px;inset-inline-end:1px;width:10px;height:10px;border-radius:50%;background:var(--brand);border:2px solid #fff}
 /* emergency (comment 36) */
-.sosb{padding-inline:var(--gut);margin-top:18px}
-.sosb-in{max-width:var(--max,1320px);margin-inline:auto;display:flex;align-items:center;gap:18px;padding:16px 20px;border:1.5px solid #F4D79E;border-radius:22px;background:#FEF6E6}
-.sosb-i{width:46px;height:46px;border-radius:14px;background:#FBB040;display:grid;place-items:center;flex:none;color:var(--ink)}.sosb-i .ic{font-size:24px}
-.sosb-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.sosb-t b{font-size:18px;font-weight:600}.sosb-t span{color:var(--t2);font-size:15px}
-.sosb-a{display:flex;align-items:center;gap:20px;flex:none}
-.sosb-a .tlink{white-space:nowrap}
-@media (max-width:760px){.sosb-in{flex-wrap:wrap;gap:12px 14px;padding:16px}.sosb-t{flex-basis:calc(100% - 64px)}.sosb-a{width:100%;justify-content:space-between}.sosb-a .btn{flex:1}}
 .sos .pn{width:min(560px,100%)}
 .sos .bsub{font-size:15px;color:var(--t2);margin-top:6px}
 .sos-s h4{font-size:14px;font-weight:600;color:var(--t2);margin-bottom:10px}
@@ -783,9 +776,7 @@ body.is-compare .tray{display:none}
 .sos-no{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15px}.sos-no .ic{font-size:18px;flex:none;margin-top:2px}
 .sos-lt{font-size:14px;color:var(--t2);margin:0}.sos-lt a{font-weight:600;color:var(--brand-d);text-decoration:underline;text-underline-offset:3px}
 
-/* Varien: slogans and catch phrases only, English only */
-html:not([dir=rtl]) .hero-copy .h1,html:not([dir=rtl]) .mw-copy .h1{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.04}
-html:not([dir=rtl]) .hero-copy .h1{font-size:clamp(38px,5vw,64px)}
-/* Varien on section headings and badges, like the current NACITA store (English only) */
-html:not([dir=rtl]) main h2.h2{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(30px,3.6vw,46px)}
 html:not([dir=rtl]) .bdg{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:.02em}
+
+/* Varien for page and section titles, like the current NACITA store. English only; Arabic keeps IBM Plex Sans Arabic. */
+html:not([dir=rtl]) :is(main h1,main h2,.h1,.h2,.h3,.xh-h,.xbig,.hero-h,.cs-h){font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;font-size-adjust:.56;line-height:1.08}
