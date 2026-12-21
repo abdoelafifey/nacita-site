@@ -673,7 +673,7 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 .hdr.menu-open .lang button.on{background:#fff!important;color:var(--ink)!important}
 @media (max-width:560px){
   .hdr-in{gap:10px}.hdr-end{gap:8px}
-  .logo{width:148px;height:28px}
+  .logo{width:128px;height:24px}
   .lang button{padding:5px 10px}
 }
 /* fill empty space: tire makers card, branches column, callback form */
@@ -687,8 +687,8 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 @media (min-width:901px){.br2-l>:last-child{margin-top:0}.br2-l{justify-content:center;gap:32px}}
 
 /* header: group logo is wider than the old AutoCare one; clear primary action to the shop */
-.logo{width:230px}
-@media (max-width:900px){.logo{width:190px}}@media (max-width:560px){.logo{width:158px;height:26px}}
+.logo{width:176px}
+@media (max-width:900px){.logo{width:156px}}@media (max-width:560px){.logo{width:128px;height:24px}}
 .shopbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding-inline:18px 14px;border-radius:999px;background:var(--green);color:var(--deep);font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s,transform .25s}
 .shopbtn .ic{width:16px;height:16px;fill:none;stroke:currentColor}
 .shopbtn:hover{background:#1fc25c}
