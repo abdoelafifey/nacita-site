@@ -1,10 +1,12 @@
 import './cart.css';
-import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, orders, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, specDir, priceOrFree, areaOf, areaSelect, cardHTML, fits } from './shell';
+import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, orders, user, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, specDir, priceOrFree, areaOf, areaSelect, cardHTML, fits } from './shell';
 import { products, tradeOff, type Product } from './catalog';
 import { carName } from './cars';
 import { reduce } from './motion';
 
 reg({
+  'ck.you': 'بياناتك', 'ck.youp': 'عشان نأكدلك الموعد ونبعتلك تفاصيل الطلب.', 'ck.n': 'الاسم بالكامل', 'ck.ph': 'رقم الموبايل', 'ck.em': 'الإيميل', 'ck.emp': 'هنبعتلك عليه تأكيد الطلب، وبيه بتفتح حسابك.',
+  'ck.err.n': 'اكتب اسمك', 'ck.err.ph': 'اكتب رقم موبايل مصري صحيح، زي 01012345678', 'ck.err.em': 'اكتب إيميل صحيح', 'ck.youedit': 'تعديل', 'ck.youas': 'الطلب باسم', 'ck.acc.who': 'هنعمل الحساب بالبيانات اللي كتبتها:', 'ck.acc.cons': 'بالضغط على «ابعتلي الكود» إنت موافق إننا نعمل لك حساب بالبيانات دي ونبعتلك تأكيدات الطلبات والمواعيد.', 'ck.acc.in': 'طلبك اتحفظ في حسابك', 'ck.acc.inp': 'هتلاقيه في «حسابي» مع باقي طلباتك وحجوزاتك.', 'ck.acc.view': 'افتح حسابي',
   'ck.home': 'الرئيسية', 'ck.cart': 'السلة',
   'ck.empty': 'سلتك فاضية لسه', 'ck.emptyp': 'اختار إطارات أو بطارية، وهنركّبها لك في الفرع أو في بيتك.', 'ck.shop': 'تسوّق الإطارات', 'ck.bat': 'شوف البطاريات',
   'ck.title': 'سلتك', 'ck.items': 'منتجات', 'ck.item1': 'منتج', 'ck.rm': 'إزالة', 'ck.each': 'للقطعة', 'ck.free': 'إطار مجانًا', 'ck.nudge': 'ضيف إطار كمان والرابع مجانًا',
@@ -31,8 +33,22 @@ reg({
 
 
 /** One cart page: items, fitting and appointment, then Checkout (Shopify checkout in the live store). */
-let done = false, acc: 'ask' | 'code' | 'ok' | 'no' = 'ask', accEmail = '', accErr = '', accWait = 0, accTimer = 0;
+let done = false, acc: 'ask' | 'code' | 'ok' | 'no' | 'in' = 'ask', accEmail = '', accErr = '', accWait = 0, accTimer = 0;
 let orderNo = '';
+type Det = { name: string; phone: string; email: string };
+const det: Det = { name: '', phone: '', email: '' };
+let detEdit = false;
+try { const c = JSON.parse(localStorage.getItem('nacita-checkout') ?? '{}'); det.name = c.name ?? ''; det.phone = c.phone ?? ''; det.email = c.email ?? ''; } catch { /* ignore */ }
+{ const u = user.get(); if (u) { det.name = u.name || det.name; det.phone = u.phone || det.phone; det.email = u.email; } }
+const phoneOk = (v: string) => /^(\+?20|0)?1[0125]\d{8}$/.test(v.replace(/\s|-/g, ''));
+const detOk = () => !!det.name.trim() && phoneOk(det.phone) && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(det.email.trim());
+function youCard() {
+  const u = user.in(), collapsed = u && detOk() && !detEdit;
+  const fl = (k: keyof Det, label: string, type: string, ac: string, ph = '', hint = '') => `<label class="fd${errs[k] ? ' bad' : ''}"><span>${label}</span><input${k !== 'name' ? ' class="ltr"' : ''} name="det-${k}" type="${type}" autocomplete="${ac}" value="${esc(det[k])}"${ph ? ` placeholder="${ph}"` : ''}${type === 'tel' ? ' inputmode="tel"' : type === 'email' ? ' inputmode="email"' : ''}/>${hint && !errs[k] ? `<small class="hint">${hint}</small>` : ''}${errs[k] ? `<em>${errs[k]}</em>` : ''}</label>`;
+  return `<div class="card youc"><div class="fh"><h3>${tr('ck.you', 'Your details')}</h3>${collapsed ? '' : `<p>${tr('ck.youp', 'So we can confirm your appointment and send the order details.')}</p>`}</div>${collapsed
+    ? `<div class="you-s"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><span><small>${tr('ck.youas', 'Ordering as')}</small><b>${esc(det.name)}</b><small class="ltr">${esc(det.phone)} · ${esc(det.email)}</small></span><button type="button" data-youedit>${tr('ck.youedit', 'Edit')}</button></div>`
+    : `<div class="two">${fl('name', tr('ck.n', 'Full name'), 'text', 'name')}${fl('phone', tr('ck.ph', 'Mobile number'), 'tel', 'tel', '01XXXXXXXXX')}</div>${fl('email', tr('ck.em', 'Email'), 'email', 'email', 'name@email.com', u ? '' : tr('ck.emp', 'We email your order confirmation here, and it opens your account.'))}`}</div>`;
+}
 type Form = { date: string; slot: string };
 const f: Form = { date: '', slot: '' };
 const firstDay = () => isoDay(days()[0]);
@@ -94,11 +110,12 @@ function cartView() {
   const nudge = t.lines.find((l) => l.p.cat === 'tires' && l.qty % 4 === 3);
   return `<div class="ck-grid"><div class="main"><div class="hd2"><h1 class="h3">${tr('ck.title', 'Your cart')}</h1><span>${cart.count()} ${cart.count() === 1 ? tr('ck.item1', 'item') : tr('ck.items', 'items')}</span></div>${nudge ? `<span class="nudge"><svg class="ic"><use href="#i-tag"></use></svg>${tr('ck.nudge', 'Add one more tire and the 4th is free')}</span>` : ''}
 <div class="lines">${t.lines.map((l) => `<div class="ln2" data-id="${l.p.id}"><a class="im" href="/shop/product/?id=${l.p.id}"><img alt="" src="${l.p.img}"/></a><div class="in"><span class="lab">${esc(l.p.brand.toUpperCase())}</span><a class="nm ltr" href="/shop/product/?id=${l.p.id}">${esc(lineName(l.p))}</a><span class="sp ${specDir(l.p)}">${esc(lineSpec(l.p))}</span>${oldTick(l)}<div class="q"><button type="button" data-q="-1" aria-label="−"><svg class="ic"><use href="#i-minus"></use></svg></button><b>${l.qty}</b><button type="button" data-q="1" aria-label="+"><svg class="ic"><use href="#i-plus"></use></svg></button><button class="rm" type="button" data-rm>${tr('ck.rm', 'Remove')}</button></div></div><div class="pz"><b>${priceOrFree(l.line)}</b>${l.freeUnits ? `<span class="fr">${l.freeUnits} × ${tr('ck.free', 'free tire')}</span>` : `<small>${l.unit === 0 ? '' : money(l.unit) + ' ' + tr('ck.each', 'each')}</small>`}</div></div>`).join('')}</div>
-${fitCard()}<div class="nav2"><a class="tlink" href="/shop/products/?c=tires"><svg class="ic"><use href="#i-chevl"></use></svg><span>${tr('ck.cont', 'Continue shopping')}</span></a></div></div>${summary(t)}</div>${recs()}`;
+${fitCard()}${youCard()}<div class="nav2"><a class="tlink" href="/shop/products/?c=tires"><svg class="ic"><use href="#i-chevl"></use></svg><span>${tr('ck.cont', 'Continue shopping')}</span></a></div></div>${summary(t)}</div>${recs()}`;
 }
 let snap: ReturnType<typeof cart.totals> | null = null, snapFee = 0, snapMode: 'branch' | 'home' | 'none' = 'branch';
 function accBlock() {
   const c = mycar.get();
+  if (acc === 'in') return `<div class="card accb ok"><span class="ai"><svg class="ic"><use href="#i-check"></use></svg></span><div><h3>${tr('ck.acc.in', 'Your order is saved in your account')}</h3><p>${tr('ck.acc.inp', 'Find it in My account with your other orders and bookings.')}</p></div><a class="btn btn-out btn-s" href="/shop/account/">${tr('ck.acc.view', 'Open my account')}</a></div>`;
   if (acc === 'ok') return `<div class="card accb ok"><span class="ai"><svg class="ic"><use href="#i-check"></use></svg></span><div><h3>${tr('ck.acc.ok', 'Your account is ready')}</h3><p>${c ? tr('ck.acc.okp', 'Your order and car are saved in your account.') : tr('ck.acc.okp2', 'Your order is saved in your account. Add your car anytime to see what fits.')}</p></div></div>`;
   if (acc === 'no') return `<p class="accno">${tr('ck.acc.soon', 'You can create your account later from your order page.')}</p>`;
   if (acc === 'code') return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.ch', 'Enter the code we sent you')}</h3><p>${tr('ck.acc.cp', 'We sent a 6-digit code to')} <b class="ltr">${esc(accEmail)}</b></p></div></div>
@@ -107,7 +124,7 @@ function accBlock() {
 <p class="cknote" id="accdemo">${tr('ck.acc.spam', "Can't find it? Check your spam folder.")} ${tr('ck.acc.demo', 'Prototype: any 6 digits work.')}</p></div>`;
   return `<div class="card accb"><div class="ah"><span class="ai"><svg class="ic"><use href="#i-user"></use></svg></span><div><h3>${tr('ck.acc.h', 'Save your car and details for next time')}</h3><p>${tr('ck.acc.p', "No password. We email you a code to confirm it's you, and you sign in the same way every time.")}</p></div></div>
 <ul>${c ? `<li><svg class="ic"><use href="#i-car"></use></svg><span>${tr('ck.acc.b1', 'Your car is saved, so you see what fits right away')}<b class="ltr">${esc(carName(c, isAr()))}</b></span></li>` : `<li><svg class="ic"><use href="#i-car"></use></svg><span>${tr('ck.acc.b1', 'Your car is saved, so you see what fits right away')}</span></li>`}<li><svg class="ic"><use href="#i-tag"></use></svg><span>${tr('ck.acc.b2', 'Offers picked for your car')}</span></li><li><svg class="ic"><use href="#i-cal"></use></svg><span>${tr('ck.acc.b3', 'Your orders and bookings in one place')}</span></li></ul>
-<form class="accf" data-accform="email" novalidate><label class="fd${accErr ? ' bad' : ''}"><span>${tr('ck.acc.em', 'Email')}</span><input class="ltr" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com" value="${esc(accEmail)}"/>${accErr ? `<em>${accErr}</em>` : ''}</label><button class="btn btn-brand" type="submit">${tr('ck.acc.send', 'Send me the code')}</button></form>
+<p class="accwho">${tr('ck.acc.who', 'We create your account with these details:')} <b>${esc(det.name)}</b> · <b class="ltr">${esc(det.phone)}</b></p><form class="accf" data-accform="email" novalidate><label class="fd${accErr ? ' bad' : ''}"><span>${tr('ck.acc.em', 'Email')}</span><input class="ltr" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com" value="${esc(accEmail)}"/>${accErr ? `<em>${accErr}</em>` : ''}</label><p class="sg-consent">${tr('ck.acc.cons', 'By tapping "Send me the code" you agree that we create an account with these details and send you order and booking confirmations.')}</p><button class="btn btn-brand" type="submit">${tr('ck.acc.send', 'Send me the code')}</button></form>
 <div class="aa"><button class="tlink btnl" type="button" data-acc="no">${tr('ck.acc.no', 'Not now')}</button></div></div>`;
 }
 function accTick() {
@@ -123,10 +140,13 @@ document.addEventListener('submit', (e) => {
   } else {
     const v = (fm.elements.namedItem('code') as HTMLInputElement).value.replace(/\D/g, '');
     if (v.length !== 6) { accErr = tr('ck.acc.cerr', 'The code is 6 digits'); render(); const o = $<HTMLInputElement>('.otp'); if (o) { o.value = v; o.focus(); } return; }
-    accErr = ''; clearInterval(accTimer); acc = 'ok'; render(); say(tr('ck.acc.ok', 'Your account is ready'));
+    accErr = ''; clearInterval(accTimer); acc = 'ok'; user.set({ email: accEmail, name: det.name.trim(), phone: det.phone.trim() }); render(); say(tr('ck.acc.ok', 'Your account is ready'));
   }
 });
-document.addEventListener('input', (e) => { const o = e.target as HTMLInputElement; if (o.matches?.('.otp')) o.value = o.value.replace(/\D/g, '').slice(0, 6); });
+document.addEventListener('input', (e) => {
+  const o = e.target as HTMLInputElement; if (o.matches?.('.otp')) o.value = o.value.replace(/\D/g, '').slice(0, 6);
+  if (o.name?.startsWith('det-')) { const k = o.name.slice(4) as keyof Det; det[k] = o.value; if (errs[k]) { delete errs[k]; o.closest('.fd')?.classList.remove('bad'); o.closest('.fd')?.querySelector('em')?.remove(); } }
+});
 function doneView() {
   const t = snap!; const m = snapMode; const d = f.date ? fmtD(new Date(f.date), { weekday: 'long', day: 'numeric', month: 'long' }) : '';
   const sl = slots.find((s) => s[0] === f.slot); const sltxt = sl ? (isAr() ? sl[3] : sl[2]) : '';
@@ -155,6 +175,9 @@ function validate() {
   if (m === 'branch' && !branchName()) errs.branch = tr('ck.err.branch', 'Choose a branch first');
   if (m === 'home' && !areaOf()) errs.harea = tr('ck.err.area', 'Choose your area');
   if (m !== 'none' && !f.date) f.date = firstDay();
+  if (!det.name.trim()) errs.name = tr('ck.err.n', 'Enter your name');
+  if (!phoneOk(det.phone)) errs.phone = tr('ck.err.ph', 'Enter a valid mobile number');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(det.email.trim())) errs.email = tr('ck.err.em', 'Enter a valid email');
   if (m !== 'none' && !f.slot) errs.slot = tr('ck.err.slot', 'Choose a time');
   return !Object.keys(errs).length;
 }
@@ -169,11 +192,12 @@ document.addEventListener('click', (e) => {
   const q = t.closest<HTMLElement>('.ln2 [data-q]'); if (q) { const id = q.closest<HTMLElement>('.ln2')!.dataset.id!; const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); return; }
   if (t.closest('.ln2 [data-rm]')) { cart.remove(t.closest<HTMLElement>('.ln2')!.dataset.id!); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }
+  if (t.closest('[data-youedit]')) { detEdit = true; render(); return; }
   const a = t.closest<HTMLElement>('[data-acc]'); if (a) { acc = 'no'; accErr = ''; clearInterval(accTimer); render(); return; }
   const ad = t.closest<HTMLElement>('[data-accdo]'); if (ad) { accErr = ''; if (ad.dataset.accdo === 'change') { acc = 'ask'; clearInterval(accTimer); render(); $<HTMLInputElement>('[data-accform] input')?.focus(); } else { accTick(); render(); say(tr('ck.acc.sent', 'We sent you a new code')); $<HTMLInputElement>('.otp')?.focus(); } return; }
   if (t.closest('[data-checkout]')) {
     if (!validate()) { render(); $('.fitc .bad')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-    snap = cart.totals(); snapFee = visitFee(); snapMode = fit(); orderNo = 'NA-' + Math.floor(100000 + Math.random() * 900000); orders.add({ no: orderNo, at: new Date().toISOString(), mode: snapMode, total: snap.total + snapFee, car: mycar.get(), lines: snap.lines.map((l) => ({ id: l.p.id, qty: l.qty })) }); done = true; acc = 'ask'; accErr = ''; clearInterval(accTimer); cart.clear(); render(true); scrollTo({ top: 0 });
+    snap = cart.totals(); snapFee = visitFee(); snapMode = fit(); orderNo = 'NA-' + Math.floor(100000 + Math.random() * 900000); orders.add({ no: orderNo, at: new Date().toISOString(), mode: snapMode, total: snap.total + snapFee, car: mycar.get(), lines: snap.lines.map((l) => ({ id: l.p.id, qty: l.qty })) }); try { const c = JSON.parse(localStorage.getItem('nacita-checkout') ?? '{}'); localStorage.setItem('nacita-checkout', JSON.stringify({ ...c, name: det.name.trim(), phone: det.phone.trim(), email: det.email.trim() })); } catch { /* ignore */ } accEmail = det.email.trim(); done = true; acc = user.in() ? 'in' : 'ask'; accErr = ''; clearInterval(accTimer); cart.clear(); render(true); scrollTo({ top: 0 });
   }
 });
 document.addEventListener('change', (e) => {

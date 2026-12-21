@@ -186,6 +186,31 @@ export const fitting = {
   set(v: { mode: 'branch' | 'home' | 'none' }) { write('nacita-fit', v); },
 };
 
+/** Signed-in customer (prototype: kept on this device; the live store uses Shopify customer accounts with the same email-code sign-in). */
+export type User = { email: string; name: string; phone: string };
+export const user = {
+  get: () => read<User | null>('nacita-user', null),
+  in: () => !!read<User | null>('nacita-user', null),
+  set(u: User) { write('nacita-user', u); try { const s = JSON.parse(localStorage.getItem('nacita-checkout') ?? '{}'); localStorage.setItem('nacita-checkout', JSON.stringify({ ...s, name: u.name || s.name || '', phone: u.phone || s.phone || '' })); } catch { /* ignore */ } paintUser(); dispatchEvent(new Event('userchange')); },
+  out() { try { localStorage.removeItem('nacita-user'); } catch { /* ignore */ } paintUser(); dispatchEvent(new Event('userchange')); },
+};
+/** Service bookings made on this device. The live store reads these from the customer's account. */
+export type Booking = { ref: string; at: string; svc: string[]; where: 'branch' | 'home'; place: string; day: string; slot: string; total: number; car?: string; status: 'booked' | 'cancelled' };
+export const bookings = {
+  get: () => read<Booking[]>('nacita-bookings', []),
+  add(b: Booking) { write('nacita-bookings', [b, ...bookings.get().filter((x) => x.ref !== b.ref)].slice(0, 30)); },
+  cancel(ref: string) { write('nacita-bookings', bookings.get().map((b) => (b.ref === ref ? { ...b, status: 'cancelled' as const } : b))); },
+  set(l: Booking[]) { write('nacita-bookings', l); },
+};
+/** Start time of a booking: slot is "09" or "0930" (hour or hour+minute). */
+export const bookingStart = (b: Pick<Booking, 'day' | 'slot'>) => { const h = b.slot.length === 4 ? +b.slot.slice(0, 2) : +b.slot, m = b.slot.length === 4 ? +b.slot.slice(2) : 0; const d = new Date(b.day + 'T00:00'); d.setHours(h, m); return d; };
+export function paintUser() {
+  const a = document.querySelector<HTMLElement>('a.acct'); if (!a) return;
+  const u = user.get(); a.classList.toggle('in', !!u);
+  a.setAttribute('href', u ? '/shop/account/' : '/shop/signin/');
+  a.setAttribute('aria-label', u ? (isAr() ? 'حسابي' : 'My account') : (isAr() ? 'تسجيل الدخول' : 'Sign in'));
+}
+
 /* ---------------- toast ---------------- */
 let toastEl: HTMLElement, toastT: number | undefined;
 export function say(msg: string, action?: { href: string; label: string }) {
@@ -195,6 +220,7 @@ export function say(msg: string, action?: { href: string; label: string }) {
 
 /* ---------------- header / drawer / mega ---------------- */
 function initHeader() {
+  paintUser(); onLang(paintUser);
   const items = $$('#nav > li[data-mega]');
   let closeT: number | undefined;
   const closeAll = () => items.forEach((li) => { li.classList.remove('open'); li.querySelector('.nl')?.setAttribute('aria-expanded', 'false'); });
@@ -871,4 +897,5 @@ export function boot() {
   if (saved === 'ar' || new URLSearchParams(location.search).get('lang') === 'ar') setLang('ar'); else { paintBranchUI(); paintTray(); paintCartUI(); paintWish(); }
   paintCarChip(); paintEgp();
   reveal();
+  try { if (localStorage.getItem('nacita-flash') === 'out') { localStorage.removeItem('nacita-flash'); say(isAr() ? 'خرجت من حسابك' : 'You are signed out'); } } catch { /* ignore */ }
 }

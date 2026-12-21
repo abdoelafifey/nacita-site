@@ -98,3 +98,13 @@
 .sr .nm .ot{display:inline-flex;align-items:center;gap:4px;color:var(--brand-d);font-weight:600;font-size:12px}.sr .nm .ot .ic{font-size:12px;stroke-width:2.2}
 .cknote.warn{background:#FFF7E6;border-radius:12px;padding:10px 12px;color:var(--ink)}
 .dl .cknote{margin:8px 0 2px;font-size:13.5px}
+
+.youc{margin-top:18px;padding:clamp(20px,2.4vw,28px)}.youc .fh{margin-bottom:16px}.youc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.youc .fd .hint,.sg-card .fd .hint{display:block;color:var(--t3);font-size:12.5px;margin-top:6px}
+.you-s{display:flex;align-items:center;gap:14px}.you-s>span:nth-child(2){display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.you-s small{color:var(--t2);font-size:13.5px}.you-s b{font-size:16px}
+.you-s button{font-size:14px;font-weight:600;color:var(--brand-d);text-decoration:underline;text-underline-offset:3px}
+.accwho{font-size:14.5px;color:var(--t2);margin:2px 0 4px}.accwho b{color:var(--ink);font-weight:600}
+.accb .sg-consent{color:var(--t2);font-size:13px;line-height:1.55;margin:0}
+.accb.ok .btn-s{margin-inline-start:auto;flex:none}
+@media (max-width:560px){.youc .two{grid-template-columns:1fr}.accb.ok{flex-wrap:wrap}.accb.ok .btn-s{margin-inline-start:0}}
+.fd .hint{text-decoration:none!important;border:0;font-style:normal;font-weight:400}

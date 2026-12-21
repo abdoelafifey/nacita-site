@@ -1,0 +1,16 @@
+.sgp{padding-block:clamp(28px,5vw,72px) clamp(56px,7vw,104px)}
+.sg-card{max-width:520px;margin-inline:auto;padding:clamp(24px,4vw,40px);border-radius:28px;display:flex;flex-direction:column;gap:22px}
+.sg-i{width:52px;height:52px;border-radius:16px;background:#E9F6EE;display:grid;place-items:center;color:var(--brand-d)}.sg-i .ic{font-size:24px}
+.sg-h h1{margin:0 0 6px}.sg-h p{color:var(--t2);font-size:16px;line-height:1.55;margin:0}
+.sg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--subtle)}
+.sg-tabs button{height:44px;border-radius:12px;font-size:15px;font-weight:600;color:var(--t2);border:1.5px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.sg-tabs button.on{background:#fff;color:var(--ink);border-color:var(--line)}
+.sg-tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.sg-card .accf{display:flex;flex-direction:column;gap:14px}.sg-card .accf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sg-card .accf .btn{width:100%}
+.opt{font-weight:400;color:var(--t3);font-size:12.5px;margin-inline-start:4px}
+.fd .hint{display:block;color:var(--t3);font-size:12.5px;margin-top:6px}
+.sg-consent{color:var(--t2);font-size:13.5px;line-height:1.55;margin:0}
+@media (max-width:560px){.sg-card .accf .two{grid-template-columns:1fr}}
+
+.sg-card .fd{width:100%;max-width:none}

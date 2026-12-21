@@ -1,6 +1,6 @@
 import './cart.css';
 import './book.css';
-import { isoDay, $, boot, reg, tr, isAr, esc, gsap, mycar, onLang, setTitle, money, branchName, branchIdx, openCar, areaOf, areaSelect } from './shell';
+import { isoDay, $, boot, reg, tr, isAr, esc, gsap, mycar, user, bookings, onLang, setTitle, money, branchName, branchIdx, openCar, areaOf, areaSelect } from './shell';
 import { carName } from './cars';
 import { branches } from '../branches';
 import { branchInfo } from './areas';
@@ -85,8 +85,12 @@ const ic = (id: string, c = '') => `<svg class="ic${c ? ' ' + c : ''}"><use href
 const phoneOk = () => /^(\+?20|0)?1[0125]\d{8}$/.test(f.phone.replace(/\s|-/g, ''));
 
 /* ---------- steps: one open at a time, done steps fold to one line ---------- */
+/** Signed in with a name and number on file: the details step is skipped, the customer only picks service, place and time. */
+const LAST = () => (user.in() && f.name.trim() && phoneOk() ? 3 : 4);
+const STEPS = () => Array.from({ length: LAST() }, (_, i) => i + 1);
+const stepOf = (n: number) => fmt(tr('bk.stepof', 'Step {n} of 4').replace('4', String(LAST())), { n });
 const okStep = (n: number) => n === 1 ? sel.size > 0 : n === 2 ? (where === 'branch' ? branchIdx() !== null : !!areaOf() && !!f.addr.trim()) : n === 3 ? !!f.slot : !!f.name.trim() && phoneOk();
-const firstOpen = () => [1, 2, 3, 4].find((n) => !okStep(n)) ?? 4;
+const firstOpen = () => STEPS().find((n) => !okStep(n)) ?? LAST();
 let step = firstOpen();
 const reach = (n: number) => n <= firstOpen() || okStep(n);
 const stepT = (n: number) => [tr('bk.1', 'What do you need?'), tr('bk.2', 'Where?'), tr('bk.3', 'When?'), tr('bk.4', 'Your details')][n - 1];
@@ -137,7 +141,7 @@ function youHTML() {
 }
 
 const body = (n: number) => [svcHTML, whereHTML, whenHTML, youHTML][n - 1]();
-const act = (n: number) => n < 4 ? `<button type="button" class="btn btn-brand bk-go" data-next>${tr('bk.next', 'Continue')}${ic('i-arrow', 'flip')}</button>` : `<button type="button" class="btn btn-brand bk-go" data-submit data-mag>${tr('bk.confirm', 'Confirm booking')}</button>`;
+const act = (n: number) => n < LAST() ? `<button type="button" class="btn btn-brand bk-go" data-next>${tr('bk.next', 'Continue')}${ic('i-arrow', 'flip')}</button>` : `<button type="button" class="btn btn-brand bk-go" data-submit data-mag>${tr('bk.confirm', 'Confirm booking')}</button>`;
 function stepHTML(n: number) {
   const open = n === step, ok = okStep(n) && !open, can = !open && reach(n);
   const rc = recap(n);
@@ -149,18 +153,18 @@ function summary() {
   const rows = ch.length ? ch.map((s) => `<div class="sr2"><span>${tr('sv.' + s.id, s.en)}<small>${mins(s.min)}</small></span><b>${price(s)}</b></div>`).join('') : `<p class="none">${tr('bk.none', 'Pick at least one service')}</p>`;
   const fee = where === 'home' ? (a ? `<div class="sr2"><span>${tr('bk.visit', 'Visit fee')}</span><b>${money(a.fee)}</b></div>` : `<p class="vf">${ic('i-van')}${tr('bk.visitp', 'Pick your area to see the visit fee')}</p>`) : '';
   const place = placeTxt(); const when = f.slot ? `${dayLabel(f.date, { weekday: 'short', day: 'numeric', month: 'short' })} · ${slotLabel()}` : '';
-  const meta = `<div class="bk-meta">${c ? `<div>${ic('i-car')}<span>${esc(carName(c, isAr()))}</span></div>` : ''}<div class="${place ? '' : 'nil'}">${ic(where === 'home' ? 'i-van' : 'i-pin')}<span>${place ? esc(place) : '—'}</span></div><div class="${when ? '' : 'nil'}">${ic('i-clock')}<span>${when || '—'}</span></div></div>`;
+  const meta = `<div class="bk-meta">${LAST() === 3 ? `<div>${ic('i-user')}<span>${esc(f.name)} · <span class="ltr">${esc(f.phone)}</span></span></div>` : ''}${c ? `<div>${ic('i-car')}<span>${esc(carName(c, isAr()))}</span></div>` : ''}<div class="${place ? '' : 'nil'}">${ic(where === 'home' ? 'i-van' : 'i-pin')}<span>${place ? esc(place) : '—'}</span></div><div class="${when ? '' : 'nil'}">${ic('i-clock')}<span>${when || '—'}</span></div></div>`;
   const tt = ch.length ? `<div class="tt"><span>${tr('bk.total', 'Total')}<small>${where === 'home' ? tr('bk.payhm', 'Pay the technician after the service.') : tr('bk.paybr', 'Pay at the branch after the service.')}</small></span><b>${money(total())}</b></div>` : '';
   return `<aside class="sum bk-sum"><h3>${tr('bk.your', 'Your booking')}</h3>${meta}<div class="rows">${rows}${fee}</div>${tt}<div class="fr2">${ic('i-shield')}${tr('bk.free', 'Free vehicle inspection with every service')}</div></aside>`;
 }
 /** Mobile: the total and the next step stay in reach at the bottom of the screen. */
 function bar() {
   const n = chosen().length;
-  const l = n ? `<small>${n === 1 ? tr('bk.svc1', '1 service') : n === 2 && isAr() ? tr('bk.svc2', '2 services') : isAr() && n > 10 ? `${ard(n)} خدمة` : isAr() ? `${ard(n)} خدمات` : fmt(tr('bk.svcn', '{n} services'), { n })} · ${hm(fullMin())}</small><b>${money(total())}</b>` : `<small>${fmt(tr('bk.stepof', 'Step {n} of 4'), { n: step })}</small><b class="sm">${tr('bk.picks', 'Pick a service to continue')}</b>`;
-  return `<div class="bk-bar"><div>${l}</div>${step < 4 ? `<button type="button" class="btn btn-brand" data-next>${tr('bk.next', 'Continue')}</button>` : `<button type="button" class="btn btn-brand" data-submit>${tr('bk.confirm', 'Confirm booking')}</button>`}</div>`;
+  const l = n ? `<small>${n === 1 ? tr('bk.svc1', '1 service') : n === 2 && isAr() ? tr('bk.svc2', '2 services') : isAr() && n > 10 ? `${ard(n)} خدمة` : isAr() ? `${ard(n)} خدمات` : fmt(tr('bk.svcn', '{n} services'), { n })} · ${hm(fullMin())}</small><b>${money(total())}</b>` : `<small>${stepOf(step)}</small><b class="sm">${tr('bk.picks', 'Pick a service to continue')}</b>`;
+  return `<div class="bk-bar"><div>${l}</div>${step < LAST() ? `<button type="button" class="btn btn-brand" data-next>${tr('bk.next', 'Continue')}</button>` : `<button type="button" class="btn btn-brand" data-submit>${tr('bk.confirm', 'Confirm booking')}</button>`}</div>`;
 }
 function prog() {
-  return `<div class="bk-prog" aria-hidden="true"><span class="lb">${fmt(tr('bk.stepof', 'Step {n} of 4'), { n: step })}</span><div class="bars">${[1, 2, 3, 4].map((n) => `<i class="${n === step ? 'on' : n < step && okStep(n) ? 'ok' : ''}"></i>`).join('')}</div></div>`;
+  return `<div class="bk-prog" aria-hidden="true"><span class="lb">${stepOf(step)}</span><div class="bars">${STEPS().map((n) => `<i class="${n === step ? 'on' : n < step && okStep(n) ? 'ok' : ''}"></i>`).join('')}</div></div>`;
 }
 
 function render(anim = false) {
@@ -171,7 +175,7 @@ function render(anim = false) {
   if (done) { root.innerHTML = doneHTML(); if (!reduce) { gsap.from('.bk-tk', { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out' }); gsap.from('.chk', { scale: 0.4, opacity: 0, duration: 0.8, delay: 0.15, ease: 'back.out(1.8)' }); gsap.fromTo('.chk path', { strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.7, delay: 0.45 }); } return; }
   pickDay();
   const trust = `<ul class="bk-trust"><li>${ic('i-check')}${tr('bk.tr1', 'Confirmed instantly, no calls')}</li><li>${ic('i-card')}${tr('bk.tr2', 'Pay after the service')}</li><li>${ic('i-shield')}${tr('bk.tr3', 'Free inspection with every service')}</li></ul>`;
-  root.innerHTML = `<div class="bk-h"><h1 class="h2">${tr('bk.h', 'Book a service')}</h1><p>${tr('bk.p2', 'Pick the service, the place and a free time. Your booking is confirmed right away, with no call needed.')}</p>${trust}</div><div class="ck-grid bk-grid"><div class="main">${prog()}<div class="bk-steps">${[1, 2, 3, 4].map(stepHTML).join('')}</div></div>${summary()}</div>${bar()}`;
+  root.innerHTML = `<div class="bk-h"><h1 class="h2">${tr('bk.h', 'Book a service')}</h1><p>${tr('bk.p2', 'Pick the service, the place and a free time. Your booking is confirmed right away, with no call needed.')}</p>${trust}</div><div class="ck-grid bk-grid"><div class="main">${prog()}<div class="bk-steps">${STEPS().map(stepHTML).join('')}</div></div>${summary()}</div>${bar()}`;
   if (anim && !reduce) gsap.from(['.bk-prog', '.bk-st', '.bk-sum'], { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'all' });
 }
 /** Refresh the parts that follow from a choice, without rebuilding the open step's fields. */
@@ -194,12 +198,16 @@ function check(n: number) {
 function bad() { paint(); const e = $('.bk-st.open .bad, .bk-st.open .er'); e?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); (e?.querySelector('input,select') as HTMLElement | null)?.focus({ preventScroll: true }); }
 function next() {
   if (!check(step)) { bad(); return; }
-  const after = [1, 2, 3, 4].find((n) => n > step && !okStep(n)) ?? [1, 2, 3, 4].find((n) => !okStep(n)) ?? 4;
+  const after = STEPS().find((n) => n > step && !okStep(n)) ?? STEPS().find((n) => !okStep(n)) ?? LAST();
   go(after);
 }
 function submit() {
-  for (const n of [1, 2, 3, 4]) if (!check(n)) { if (n !== step) go(n); bad(); return; }
-  ref = 'BK-' + Math.floor(100000 + Math.random() * 900000); done = true; render(); scrollTo(0, 0);
+  for (const n of STEPS()) if (!check(n)) { if (n !== step) go(n); bad(); return; }
+  ref = 'BK-' + Math.floor(100000 + Math.random() * 900000);
+  const c0 = mycar.get(); bookings.add({ ref, at: new Date().toISOString(), svc: [...sel], where, place: where === 'branch' ? branchName() ?? '' : placeTxt(), day: f.date, slot: f.slot, total: total(), car: c0 ? carName(c0, false) : undefined, status: 'booked' });
+  try { const c = JSON.parse(localStorage.getItem('nacita-checkout') ?? '{}'); localStorage.setItem('nacita-checkout', JSON.stringify({ ...c, name: f.name.trim(), phone: f.phone.trim(), addr: f.addr })); } catch { /* ignore */ }
+  const u = user.get(); if (u && (!u.phone || !u.name)) user.set({ ...u, name: u.name || f.name.trim(), phone: u.phone || f.phone.trim() });
+  done = true; render(); scrollTo(0, 0);
 }
 
 function ics() {
