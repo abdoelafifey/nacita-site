@@ -145,6 +145,10 @@ function render(anim = false) {
   if (anim && !reduce) gsap.from('.stage > *', { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'all' });
   if (done && anim && !reduce) { gsap.from('.chk', { scale: 0.4, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }); gsap.fromTo('.chk path', { strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.7, delay: 0.35, ease: 'power2.out' }); }
 }
+function repaintWhen() {
+  const w = $('.when2'); if (!w) return;
+  const ds = days(); w.outerHTML = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]));
+}
 function validate() {
   errs = {}; const m = fit();
   if (m === 'branch' && !branchName()) errs.branch = tr('ck.err.branch', 'Choose a branch first');
@@ -153,13 +157,11 @@ function validate() {
   if (m !== 'none' && !f.slot) errs.slot = tr('ck.err.slot', 'Choose a time');
   return !Object.keys(errs).length;
 }
-document.addEventListener('change', (e) => {
-  const el = e.target as HTMLSelectElement;
-  if (el.matches('[data-datesel]')) { f.date = el.value; const sl = $<HTMLSelectElement>('[data-slotsel]'); if (sl && sl.selectedOptions[0]?.disabled) { f.slot = ''; sl.value = ''; } }
-  else if (el.matches('[data-slotsel]')) { f.slot = el.value; if (el.value) { delete errs.slot; el.closest('.fd')?.classList.remove('bad'); el.closest('.fd')?.querySelector('em')?.remove(); } }
-});
 document.addEventListener('click', (e) => {
   const t = e.target as Element;
+  const wd = t.closest<HTMLElement>('[data-wday]'), ws = t.closest<HTMLElement>('[data-wslot]');
+  if (wd) { f.date = wd.dataset.wday!; if (f.slot && f.date === isoDay(new Date()) && +f.slot <= new Date().getHours() + 1) f.slot = ''; repaintWhen(); return; }
+  if (ws && !(ws as HTMLButtonElement).disabled) { f.slot = ws.dataset.wslot!; delete errs.slot; repaintWhen(); return; }
   const q = t.closest<HTMLElement>('.ln2 [data-q]'); if (q) { const id = q.closest<HTMLElement>('.ln2')!.dataset.id!; const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); return; }
   if (t.closest('.ln2 [data-rm]')) { cart.remove(t.closest<HTMLElement>('.ln2')!.dataset.id!); return; }
   if (t.closest('[data-act=chcar]')) { openCar(); return; }

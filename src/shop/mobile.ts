@@ -1,6 +1,6 @@
 import { page, crumb, ctaBand, sectionHead, faq, ic, reg, tr, $, $$, gsap } from './x';
 import './mw.css';
-import { areaOf, earliest, isAr, money, pickArea } from './shell';
+import { areaBtnHTML, areaOf, earliest, isAr, money, pickArea } from './shell';
 import { areas } from './areas';
 import { ScrollTrigger, reduce } from './motion';
 
@@ -168,12 +168,12 @@ const result = () => {
   const e = earliest();
   return `<p class="ok">${ic('check')}<span>${tr('mw.cov', 'We cover')} ${isAr() ? a.ar : a.en}</span></p><dl><div><dt>${tr('mw.fee', 'Visit fee')}</dt><dd>${money(a.fee)}</dd></div><div><dt>${tr('mw.van', 'Earliest time')}</dt><dd>${e.day === 'today' ? tr('mw.today', 'Today') : tr('mw.tom', 'Tomorrow')} · ${e.time}</dd></div></dl>`;
 };
-const checker = () => `<div class="mwck"><span class="lab">${tr('mw.ck', 'Check your area')}</span><select class="sel" data-areasel aria-label="${tr('mw.ck', 'Check your area')}"><option value=""${areaOf() ? '' : ' selected'}>${tr('mw.ckp', 'Choose your area')}</option>${opts(1)}${opts(2)}</select><div class="mwr" id="mwR">${result()}</div>${allAreas()}</div>`;
+const checker = () => `<div class="mwck"><span class="lab">${tr('mw.ck', 'Check your area')}</span><button type="button" class="asel${areaOf() ? '' : ' ph'}" id="mwAs" data-pick-area aria-label="${tr('mw.ck', 'Check your area')}">${areaBtnHTML()}</button><div class="mwr" id="mwR">${result()}</div>${allAreas()}</div>`;
 
 /** Keep every place that shows the area in step: hero checker, job panel, visit card, area chips. */
 addEventListener('areachange', () => {
   const r = $('#mwR'); if (r) r.innerHTML = result();
-  const s = $<HTMLSelectElement>('.mwck [data-areasel]'); if (s) s.value = areaOf()?.k ?? '';
+  const s = $('#mwAs'); if (s) { s.innerHTML = areaBtnHTML(); s.classList.toggle('ph', !areaOf()); }
   const f = $('[data-mwfee]'); if (f) f.innerHTML = feeLine();
   const ft = $('#mwFt'); if (ft) ft.innerHTML = cardFoot();
   $$('[data-mwa]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mwa === areaOf()?.k)));

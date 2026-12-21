@@ -495,6 +495,7 @@ export function earliest(): { day: 'today' | 'tomorrow'; time: string } {
 reg({
   'bn.s': 'هنعرض لك المتاح والمواعيد حسب الفرع.', 'bn.q': 'ابحث باسم الفرع أو المنطقة', 'bn.near': 'أقرب فرع ليا', 'bn.near.on': 'قريب مني', 'bn.finding': 'بنحدد مكانك…', 'bn.fo': 'مفتوح الآن', 'bn.sk.in': 'متوفر النهارده', 'bn.sk.low': 'كمية محدودة', 'bn.sk.out': 'مش متوفر هنا', 'bn.list': 'قايمة', 'bn.map': 'خريطة', 'bn.openu': 'مفتوح لحد', 'bn.closed': 'مقفول', 'bn.opens': 'بيفتح', 'bn.tom': 'بكرة', 'bn.km': 'كم', 'bn.yours': 'فرعك', 'bn.nearest': 'الأقرب ليك', 'bn.none': 'مفيش فرع بالاسم ده. جرّب اسم تاني.', 'bn.clear': 'امسح البحث والفلاتر', 'bn.choose': 'اختار الفرع ده', 'bn.loc': 'مرتّبين حسب قربهم منك. المسافات تقريبية.', 'bn.bad': 'مقدرناش نحدد مكانك. ابحث باسم منطقتك.',
 });
+reg({ 'ar.s': 'رسوم الزيارة بتختلف حسب المنطقة.', 'ar.q': 'ابحث عن منطقتك', 'ar.yours': 'منطقتك', 'ar.none': 'مفيش منطقة بالاسم ده. جرّب اسم تاني.' });
 let bdlg: HTMLElement, bOnPick: (() => void) | null = null, bMode: 'branch' | 'area' = 'branch';
 const ck = '<i class="ck"><svg class="ic"><use href="#i-check"></use></svg></i>';
 const grp = (g: 1 | 2) => `<span class="lab">${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}</span>`;
@@ -613,11 +614,32 @@ function bPreview(i: number) {
   if (wideB()) $(`.bro[data-bi="${i}"]`, bdlg)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function bDestroyMap() { if (bMap) { bMap.remove(); bMap = null; } bPins = []; bUser = null; }
+
+/* ---- area picker (Mobile Workshop): same sheet as the branch picker, with the visit fee on every row ---- */
+let aq = '';
+const aName = (a: { en: string; ar: string }) => (isAr() ? a.ar : a.en);
+function aRow(a: (typeof areas)[number]) {
+  return `<button type="button" class="bro${selA === a.k ? ' on' : ''}" aria-pressed="${selA === a.k}" data-ak="${a.k}"><span class="bt"><span class="l1"><b>${aName(a)}</b></span></span><em class="pf">${money(a.fee)}</em>${ck}</button>`;
+}
+function aListHTML() {
+  const q = norm(aq), vis = areas.filter((a) => !q || norm(a.en + ' ' + a.ar).includes(q));
+  if (!vis.length) return `<div class="bnone"><p>${tr('ar.none', 'No area matches that.')}</p><button type="button" class="blk" data-aclear>${tr('bn.clear', 'Clear search and filters')}</button></div>`;
+  let h = '';
+  const mine = vis.find((a) => a.k === selA);
+  if (mine) h += `<span class="lab">${tr('ar.yours', 'Your area')}</span><div class="bro-g">${aRow(mine)}</div>`;
+  for (const g of [1, 2] as const) { const r = vis.filter((a) => a.g === g && a.k !== selA); if (r.length) h += grp(g) + `<div class="bro-g">${r.map(aRow).join('')}</div>`; }
+  return h + `<p class="anote">${tr('ar.note', 'Your area is not listed? Call 19725.')}</p>`;
+}
+function aBuild() {
+  bDestroyMap(); bBuilt = 'a-' + (isAr() ? 'ar' : 'en');
+  $('#bdL', bdlg)!.innerHTML = `<div class="bpk apk"><div class="bt1"><label class="psr"><svg class="ic"><use href="#i-search"></use></svg><input id="asq" type="search" value="${esc(aq)}" placeholder="${tr('ar.q', 'Search for your area')}" autocomplete="off" enterkeyhint="search"/></label></div><div class="bbody"><div class="bsl" id="asL"></div></div></div>`;
+  aRefresh();
+}
+function aRefresh() { const L = $('#asL', bdlg); if (L) L.innerHTML = aListHTML(); }
 function paintDialog() {
   if (!bdlg || bdlg.hidden) return;
-  const L = (p: [string, string]) => (isAr() ? p[1] : p[0]);
   const list = $('#bdL', bdlg)!;
-  bdlg.dataset.mode = bMode;
+  bdlg.dataset.mode = bMode; bdlg.dataset.pk = '1';
   const eye = $('#bdE', bdlg)!, note = $('#bdN', bdlg)!, sub = $('#bdS', bdlg)!;
   if (bMode === 'branch') {
     eye.hidden = true; note.hidden = true; sub.hidden = false;
@@ -625,11 +647,9 @@ function paintDialog() {
     if (!$('.bpk', bdlg) || bBuilt !== (isAr() ? 'ar' : 'en')) bBuild(); else bRefresh();
     return;
   }
-  bDestroyMap(); bBuilt = '';
-  eye.hidden = false; note.hidden = false; sub.hidden = true;
-  $('#bdE', bdlg)!.textContent = tr('ar.eye', 'MOBILE WORKSHOP'); $('#bdT', bdlg)!.textContent = tr('ar.t', 'Where should we come to you?'); $('#bdN', bdlg)!.textContent = tr('ar.note', 'Your area is not listed? Call 19725.');
-  list.innerHTML = ([1, 2] as const).map((g) => grp(g) + `<div class="brows ar3">${areas.filter((a) => a.g === g).map((a) => `<button type="button" class="brow${selA === a.k ? ' on' : ''}" aria-pressed="${selA === a.k}" data-ak="${a.k}"><span class="bt"><b>${isAr() ? a.ar : a.en}</b><small><span>${tr('ar.fee', 'Visit fee')} ${money(a.fee)}</span></small></span>${ck}</button>`).join('')}</div>`).join('');
-  void L;
+  eye.hidden = true; note.hidden = true; sub.hidden = false;
+  $('#bdT', bdlg)!.textContent = tr('ar.t', 'Where should we come to you?'); sub.textContent = tr('ar.s', 'The visit fee depends on your area.');
+  if (!$('.apk', bdlg) || bBuilt !== 'a-' + (isAr() ? 'ar' : 'en')) aBuild(); else aRefresh();
 }
 export function paintBranchUI() {
   paintDialog();
@@ -638,9 +658,10 @@ export function paintBranchUI() {
 }
 function openDlg(m: 'branch' | 'area', cb?: () => void, prod?: Product | null) {
   bMode = m; bOnPick = cb ?? null; bdlg.hidden = false; lockScroll(true);
+  bBuilt = ''; aq = '';
   if (m === 'branch') { bq = ''; bFo = false; bFs = false; bView = 'list'; bLoc = null; bGeo = ''; bSel = -1; bProd = prod ?? null; bBuilt = ''; }
   paintDialog();
-  if (m === 'branch' && matchMedia('(hover:hover) and (min-width:900px)').matches) $<HTMLInputElement>('#bsq', bdlg)?.focus();
+  if (matchMedia('(hover:hover) and (min-width:900px)').matches) $<HTMLInputElement>(m === 'branch' ? '#bsq' : '#asq', bdlg)?.focus();
 }
 export function openBranch(cb?: () => void, prod?: Product | null) { openDlg('branch', cb, prod); }
 export function openArea(cb?: () => void) { openDlg('area', cb); }
@@ -649,7 +670,7 @@ function choose(i: number) { closeB(); pickBranch(i); bOnPick?.(); }
 function initBranch() {
   bdlg = $('#bdlg')!;
   $$('[data-close]', bdlg).forEach((b) => b.addEventListener('click', closeB));
-  bdlg.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.id === 'bsq') { bq = t.value; bSel = -1; const c = $('#bcard', bdlg); if (c) c.hidden = true; bRefresh(); } });
+  bdlg.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.id === 'asq') { aq = t.value; aRefresh(); } else if (t.id === 'bsq') { bq = t.value; bSel = -1; const c = $('#bcard', bdlg); if (c) c.hidden = true; bRefresh(); } });
   bdlg.addEventListener('click', (e) => {
     const t = e.target as Element;
     const r = t.closest<HTMLElement>('.bro, .brow');
@@ -659,6 +680,7 @@ function initBranch() {
     else if (f) { if (f.dataset.f === 'open') bFo = !bFo; else bFs = !bFs; bRefresh(); }
     else if (v) { bView = v.dataset.v as 'list' | 'map'; bRefresh(); if (bView === 'map') { bMapInit(); setTimeout(() => bMap?.invalidateSize(), 60); } }
     else if (t.closest('[data-bnear]')) bLocate();
+    else if (t.closest('[data-aclear]')) { aq = ''; const i = $<HTMLInputElement>('#asq', bdlg); if (i) i.value = ''; aRefresh(); }
     else if (t.closest('[data-bclear]')) { bq = ''; bFo = false; bFs = false; const i = $<HTMLInputElement>('#bsq', bdlg); if (i) i.value = ''; bRefresh(); }
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeB(); });
@@ -668,10 +690,12 @@ function initBranch() {
 /** Delegated: data-pick-branch opens the branch list, data-pick-area the Mobile Workshop areas. */
 document.addEventListener('click', (e) => { const t = e.target as Element; const pb = t.closest<HTMLElement>('[data-pick-branch]'); if (pb) openBranch(undefined, pb.dataset.stockFor ? byId(pb.dataset.stockFor) ?? null : null); else if (t.closest('[data-pick-area]')) openArea(); });
 /** Area dropdown for forms; the visit fee shows under it once an area is picked. */
-export function areaSelect(err?: string) {
+export function areaBtnHTML() {
   const a = areaOf();
-  const opt = (g: 1 | 2) => `<optgroup label="${g === 1 ? tr('bn.cg', 'Cairo & Giza') : tr('bn.alx', 'Alexandria')}">${areas.filter((x) => x.g === g).map((x) => `<option value="${x.k}"${a?.k === x.k ? ' selected' : ''}>${isAr() ? x.ar : x.en}</option>`).join('')}</optgroup>`;
-  return `<label class="fd${err ? ' bad' : ''}"><span>${tr('ar.area', 'Area')}</span><select class="sel" data-areasel><option value=""${a ? '' : ' selected'}>${tr('ar.pick', 'Choose your area')}</option>${opt(1)}${opt(2)}</select>${err ? `<em>${err}</em>` : a ? `<small class="afee"><svg class="ic"><use href="#i-van"></use></svg><span>${tr('ar.fee', 'Visit fee')}: <b>${money(a.fee)}</b></span></small>` : ''}</label>`;
+  return `<svg class="ic"><use href="#i-pin"></use></svg><span class="an">${a ? aName(a) : tr('ar.pick', 'Choose your area')}</span>${a ? `<i class="fee">${money(a.fee)}</i>` : ''}<svg class="ic chv"><use href="#i-chev"></use></svg>`;
+}
+export function areaSelect(err?: string) {
+  return `<div class="fd${err ? ' bad' : ''}"><span>${tr('ar.area', 'Area')}</span><button type="button" class="asel${areaOf() ? '' : ' ph'}" data-pick-area>${areaBtnHTML()}</button>${err ? `<em>${err}</em>` : ''}</div>`;
 }
 document.addEventListener('change', (e) => { const s = e.target as HTMLSelectElement; if (s.matches('[data-areasel]')) pickArea(s.value || null); });
 
@@ -728,12 +752,12 @@ reg({
 export const isoDay = (d: Date) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
 /** Day + time as two side-by-side selects. ds: days offered; sl: [key, startHour, EN label, AR label]. */
 export function whenFields(date: string, slot: string, errSlot: string | undefined, ds: Date[], sl: [string, number, string, string][]) {
-  const iso = isoDay;
+  const iso = isoDay, loc = isAr() ? 'ar-EG-u-nu-latn' : 'en-GB';
   const today = iso(new Date()), tom = iso(new Date(Date.now() + 864e5));
-  const lbl = (d: Date) => { const k = iso(d); const loc = isAr() ? 'ar-EG-u-nu-latn' : 'en-GB'; const dm = d.toLocaleDateString(loc, { day: 'numeric', month: 'short' }); return k === today ? tr('wh.today', 'Today') : k === tom ? tr('wh.tom', 'Tomorrow') : `${d.toLocaleDateString(loc, { weekday: 'short' })} ${dm}`; };
+  const top = (d: Date) => { const k = iso(d); return k === today ? tr('wh.today', 'Today') : k === tom ? tr('wh.tom', 'Tomorrow') : d.toLocaleDateString(loc, { weekday: 'short' }); };
   const late = (h: number) => date === today && h <= new Date().getHours() + 1;
-  return `<div class="two when"><label class="fd"><span>${tr('wh.day', 'Day')}</span><select class="sel" data-datesel>${ds.map((d) => `<option value="${iso(d)}"${iso(d) === date ? ' selected' : ''}>${lbl(d)}</option>`).join('')}</select></label>
-<label class="fd${errSlot ? ' bad' : ''}"><span>${tr('wh.time', 'Time')}</span><select class="sel" data-slotsel><option value=""${slot ? '' : ' selected'}>${tr('wh.pick', 'Select')}</option>${sl.map(([k, h, e, r]) => `<option value="${k}"${slot === k ? ' selected' : ''}${late(h) ? ' disabled' : ''}>${isAr() ? r : e}</option>`).join('')}</select>${errSlot ? `<em>${errSlot}</em>` : ''}</label></div>`;
+  return `<div class="when2"><span class="wl">${tr('wh.day', 'Day')}</span><div class="wds" role="group">${ds.map((d) => `<button type="button" class="wd${iso(d) === date ? ' on' : ''}" data-wday="${iso(d)}" aria-pressed="${iso(d) === date}"><small>${top(d)}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString(loc, { month: 'short' })}</small></button>`).join('')}</div>
+<span class="wl">${tr('wh.time', 'Time')}</span><div class="wss${errSlot ? ' bad' : ''}" role="group">${sl.map(([k, h, e, r]) => `<button type="button" class="ws${slot === k ? ' on' : ''}" data-wslot="${k}"${late(h) ? ' disabled' : ''} aria-pressed="${slot === k}">${isAr() ? r : e}</button>`).join('')}</div>${errSlot ? `<em class="er">${errSlot}</em>` : ''}</div>`;
 }
 export function paintWish() {
   const n = wish.get().length; const b = $('#wishN');
