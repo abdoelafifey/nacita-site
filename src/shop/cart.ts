@@ -51,6 +51,7 @@ function youCard() {
 }
 type Form = { date: string; slot: string };
 const f: Form = { date: '', slot: '' };
+{ const q = new URLSearchParams(location.search), d = q.get('d'), tt = q.get('t'); if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) { f.date = d; if (tt && /^\d{2}$/.test(tt)) f.slot = tt; } }
 const firstDay = () => isoDay(days()[0]);
 let errs: Record<string, string> = {};
 const fit = () => fitting.get().mode;

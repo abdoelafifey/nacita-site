@@ -1,8 +1,10 @@
 import { $, $$, boot, reg, isAr, say, cardHTML, reveal, gsap, mycar, bindCarSelects, bindSizeSelects, carUrl, setTitle, onLang, fitting, countTo, areaOf, money, tr } from './shell';
 import { homeIds, byId } from './catalog';
 import { reduce, ScrollTrigger, scrollToEl } from './motion';
+import './sos';
 
 reg({
+  'sos.bar': 'عربيتك واقفة؟', 'sos.barp': 'إطار مثقوب أو بطارية فاضية. الورشة المتنقلة بتجيلك.', 'sos.go': 'اطلب مساعدة دلوقتي',
   // promo + header
   'pb.tag': 'عرض', 'pb.1': 'اشترِ 3 إطارات وخد الرابع مجانًا', 'pb.1l': 'تسوّق الإطارات', 'pb.2': 'خصم 25% على كل الإطارات، يتطبّق تلقائيًا في السلة', 'pb.2l': 'شاهد الإطارات', 'u.biz': 'للشركات', 'u.track': 'تتبّع طلبك',
   's.ph': 'ابحث بمقاس الإطار أو العربية أو المنتج', 't.mycar': 'سيارتي', 't.mycarv': 'أضف سيارتك',

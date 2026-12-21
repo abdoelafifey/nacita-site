@@ -1,7 +1,8 @@
 import './pdp.css';
-import { wish, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt, lineSpec, specDir, oldBat } from './shell';
+import { wish, lineName, $, $$, boot, reg, tr, isAr, esc, cardHTML, reveal, gsap, mycar, onLang, setTitle, money, openCar, addToCart, cart, compare, say, branchIdx, branchLabel, pickBranch, stockAt, otherBranches, earliest, fits, countTo, lockScroll, prodTxt, lineSpec, specDir, oldBat } from './shell';
 import { byId, products, sale, tradeOff, withOld, SPEED_KMH as SPEED, LOAD_KG as LOAD, type Product } from './catalog';
 import { carName } from './cars';
+import { openSos } from './sos';
 import { reduce, scrollToEl } from './motion';
 
 reg({
@@ -184,7 +185,7 @@ function mwCard() {
   const steps: [string, string, string][] = [['Request a visit', 'Pick the service, the address and a free window.', 'i-pin'], ['Confirmed right away', 'It reaches you by SMS and WhatsApp.', 'i-check'], ['The team arrives', 'We do the job and check before we leave.', 'i-van']];
   // photo per product type: tire fitting, battery check, oil change (site photos); [src, desktop focus, mobile focus]
   const img = ({ tires: ['/img/f/mw-van.webp', '14% 70%', '12% 72%'], bat: ['/img/x/s-battery.webp', '40% 55%', '45% 60%'], oil: ['/img/castrol.webp', '72% 55%', '70% 60%'] } as Record<string, string[]>)[k];
-  return `<div class="pmw"><div class="pmw-tx"><span class="pmw-eye"><svg class="ic"><use href="#i-van"></use></svg>${tr('pmw.eye', 'Mobile Workshop')}</span><h3>${tr('pmw.t', 'The workshop comes to you.')}</h3><p>${tr('pmw.p.' + k, lead)}</p><ol class="pmw-st">${steps.map(([t, d, ic], i) => `<li><i><svg class="ic"><use href="#${ic}"></use></svg></i><div><span class="ltr">0${i + 1}</span><b>${tr(`pmw.s${i + 1}`, t)}</b><small>${tr(`pmw.s${i + 1}p`, d)}</small></div></li>`).join('')}</ol><div class="pmw-cta"><a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('pmw.req', 'Request a visit')}</a><a class="pmw-more" href="/shop/mobile-workshop/">${tr('pmw.more', 'Learn more')}<svg class="ic flip"><use href="#i-arr"></use></svg></a></div></div><div class="pmw-img pmw-${k}"><img alt="" loading="lazy" src="${img[0]}" style="--op:${img[1]};--opm:${img[2]}"/><div class="pmw-fl"><i><svg class="ic"><use href="#i-phone"></use></svg></i><div><small>${tr('mw.fl1', 'Hotline')}</small><b class="ltr">19725</b><span>${tr('mw.fl2', 'Check your area')}</span></div></div></div></div>`;
+  return `<div class="pmw"><div class="pmw-tx"><span class="pmw-eye"><svg class="ic"><use href="#i-van"></use></svg>${tr('pmw.eye', 'Mobile Workshop')}</span><h3>${tr('pmw.t', 'The workshop comes to you.')}</h3><p>${tr('pmw.p.' + k, lead)}</p><ol class="pmw-st">${steps.map(([t, d, ic], i) => `<li><i><svg class="ic"><use href="#${ic}"></use></svg></i><div><span class="ltr">0${i + 1}</span><b>${tr(`pmw.s${i + 1}`, t)}</b><small>${tr(`pmw.s${i + 1}p`, d)}</small></div></li>`).join('')}</ol><div class="pmw-cta"><a class="btn btn-brand" href="/shop/book/?s=mobile">${tr('pmw.req', 'Request a visit')}</a>${hasFit ? `<button type="button" class="pmw-now" data-sosnow>${tr('sos.for', 'Need it now?')}</button>` : ''}<a class="pmw-more" href="/shop/mobile-workshop/">${tr('pmw.more', 'Learn more')}<svg class="ic flip"><use href="#i-arr"></use></svg></a></div></div><div class="pmw-img pmw-${k}"><img alt="" loading="lazy" src="${img[0]}" style="--op:${img[1]};--opm:${img[2]}"/><div class="pmw-fl"><i><svg class="ic"><use href="#i-phone"></use></svg></i><div><small>${tr('mw.fl1', 'Hotline')}</small><b class="ltr">19725</b><span>${tr('mw.fl2', 'Check your area')}</span></div></div></div></div>`;
 }
 function faqItems(): [string, string][] {
   const m = P.warranty;
@@ -327,6 +328,7 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-qother]')) { qOther = true; softUpdate(); return; }
   if (t.closest('[data-four]')) { cart.add(P.id, 4); added($('.gi.on')); return; }
   if (t.closest('#addBtn') || t.closest('[data-sadd]')) { if (!canAdd()) return; cart.add(P.id, qty, canTrade ? old : undefined); added($('.gi.on')); return; }
+  if (t.closest('[data-sosnow]')) { openSos({ svc: isTire ? 'fitting' : 'battery', product: { id: P.id, qty: isTire ? Math.max(qty, 1) : 1, name: lineName(P) } }); return; }
   if (t.closest('#buyBtn')) { if (!canBuy()) return; cart.add(P.id, qty, canTrade ? old : undefined); location.href = '/shop/cart/'; return; }
   if (t.closest('[data-cmpb]')) { if (!compare.toggle(P.id)) say(tr('cmp.max', 'You can compare up to 4 products')); return; }
   const wb = t.closest<HTMLElement>('[data-wish]'); if (wb) { const on = wish.toggle(P.id); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', String(on)); if (isB()) $('#tools')!.innerHTML = toolsB(); say(on ? tr('wish.on', 'Saved to your wishlist') : tr('wish.off', 'Removed from your wishlist')); return; }
