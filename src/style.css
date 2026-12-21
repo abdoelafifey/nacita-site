@@ -4,6 +4,7 @@
 @import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@font-face{font-family:'Varien';src:url('./fonts/Varien.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
 :root{
   --green:#18AE50; --brand:#18AE50; --green-d:#0B5E2C; --green-m:#119443; --green-s:#DDF3E5; --green-l:#8FD9A8; --lime:#A6CC39; --grey:#454F57;
@@ -734,3 +735,6 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 @media (max-width:640px){
   .fld-row{display:flex;flex-direction:column;gap:18px}
 }
+
+/* Varien: logotype font, slogans and catch phrases only, English only (brand guidelines p.45) */
+html:not([dir=rtl]) .hero-h{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.02;font-size:clamp(36px,5.2vw,76px)}
