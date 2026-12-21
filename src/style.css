@@ -6,7 +6,7 @@
 @import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 
 :root{
-  --green:#18AE50; --brand:#18AE50; --green-d:#0B5E2C; --green-m:#119443; --green-s:#DDF3E5; --green-l:#8FD9A8; --blue:#114D97; --blue-d:#0B3366; --lime:#A6CC39; --grey:#454F57;
+  --green:#18AE50; --brand:#18AE50; --green-d:#0B5E2C; --green-m:#119443; --green-s:#DDF3E5; --green-l:#8FD9A8; --lime:#A6CC39; --grey:#454F57;
   --ink:#14191C;--deep:#133829; --page:#F4F2F3; --subtle:#ECEAEB; --line:#DEDCDD; --t2:#454F57; --t3:#7E878D;
   --r:28px; --wrap:1320px; --sec:clamp(40px,4.5vw,72px);--sec-band:clamp(56px,7vw,112px); --pad:clamp(20px,4vw,48px);
   --font:'Open Sans Variable','Open Sans',system-ui,sans-serif;
@@ -634,15 +634,15 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 .l-ar{display:none}[dir=rtl] .l-ar{display:block}[dir=rtl] .l-en{display:none}
 .pre img{width:200px}
 
-/* ===== brand identity layer: shapes, pattern, blue ===== */
+/* ===== brand identity layer: shapes, pattern ===== */
 :root{--n1:polygon(0 0,66% 0,100% 62%,100% 100%,0 100%)}
 /* partner image cut with brand shape 1 (derived from the N) */
 .pt-r{border-radius:0;clip-path:polygon(0 0,100% 0,100% 78%,84% 100%,0 100%,0 0);position:relative}
 [dir=rtl] .pt-r{clip-path:polygon(0 0,100% 0,100% 100%,16% 100%,0 78%,0 0)}
-/* blue sections */
-.trade{background:var(--blue);position:relative;overflow:hidden}
+/* dark green sections */
+.trade{background:#133829;position:relative;overflow:hidden}
 .trade>*{position:relative;z-index:1}
-.net{background:var(--blue-d)}
+.net{background:#133829}
 .net-glow{background:radial-gradient(circle,rgba(24,174,80,.28),transparent 62%)}
 /* logo-inspired pattern: tiled N emblem, very low contrast */
 .trade::before{content:"";position:absolute;inset:0;z-index:0;background:url(/logos/emblem-white.svg) 0 0/92px auto;opacity:.05;transform:rotate(0deg);-webkit-mask-image:linear-gradient(100deg,#000 0%,transparent 70%);mask-image:linear-gradient(100deg,#000 0%,transparent 70%)}

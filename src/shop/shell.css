@@ -108,7 +108,7 @@
 .szo:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--page)}
 .szo:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 .mycar-sz .szc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.mycar-sz .szn{font-size:13px;color:var(--t3)}.mycar-sz .szn a{color:var(--blue);font-weight:600}
+.mycar-sz .szn{font-size:13px;color:var(--t3)}.mycar-sz .szn a{color:var(--brand-d);font-weight:600}
 @media (max-width:560px){.mycar-sz .szg{grid-template-columns:1fr 1fr}.mycar-sz .szg .oth{grid-column:1/-1}}
 .mycar .hdr{margin-bottom:0}
 .drawer .r-car{width:100%;text-align:start}.drawer .r-car>span{display:flex;flex-direction:column;gap:2px}.drawer .r-car small{font-size:14px;font-weight:400;color:var(--t3)}.drawer .r-car .ic{color:var(--ink)}

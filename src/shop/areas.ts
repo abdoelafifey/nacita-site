@@ -86,3 +86,10 @@ export const areaGeo: Record<string, [number, number]> = {
   maadi: [29.96, 31.26], mokattam: [30.01, 31.3], downtown: [30.05, 31.24], zamalek: [30.06, 31.22], mohandessin: [30.06, 31.2], dokki: [30.04, 31.21], zayed: [30.02, 30.97], october: [29.97, 30.94],
   smouha: [31.21, 29.94], sidigaber: [31.22, 29.94], stefano: [31.245, 29.97], miami: [31.27, 30.0], agami: [31.1, 29.78],
 };
+
+/** Closest listed area to a position, with the distance in km. Illustrative until NACITA confirms its coverage map. */
+export function nearestArea(lat: number, lng: number): { k: string; km: number } | null {
+  const r = Math.PI / 180; let best = '', bd = 1e9;
+  for (const x of areas) { const [la, ln] = areaGeo[x.k]; const h = Math.sin(((la - lat) * r) / 2) ** 2 + Math.cos(lat * r) * Math.cos(la * r) * Math.sin(((ln - lng) * r) / 2) ** 2; const d = 12742 * Math.asin(Math.sqrt(h)); if (d < bd) { bd = d; best = x.k; } }
+  return best ? { k: best, km: bd } : null;
+}

@@ -623,7 +623,7 @@ function bMapSync(fit = true) {
   const L = bLf, ids = bVisible(), vis = new Set(ids);
   bPins.forEach((m, i) => { m.setIcon(bPin(i)); if (vis.has(i)) { if (!bMap!.hasLayer(m)) m.addTo(bMap!); } else m.remove(); });
   if (bUser) { bUser.remove(); bUser = null; }
-  if (bLoc) bUser = L.circleMarker([bLoc.lat, bLoc.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#114D97', fillOpacity: 1 }).addTo(bMap);
+  if (bLoc) bUser = L.circleMarker([bLoc.lat, bLoc.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#133829', fillOpacity: 1 }).addTo(bMap);
   if (bSel >= 0 && !vis.has(bSel)) { bSel = -1; const c = $('#bcard', bdlg); if (c) c.hidden = true; }
   if (!fit) return;
   let pts = ids.map((i) => branchGeo[flat[i].e]);
