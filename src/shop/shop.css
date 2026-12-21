@@ -786,3 +786,6 @@ body.is-compare .tray{display:none}
 /* Varien: slogans and catch phrases only, English only */
 html:not([dir=rtl]) .hero-copy .h1,html:not([dir=rtl]) .mw-copy .h1{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.04}
 html:not([dir=rtl]) .hero-copy .h1{font-size:clamp(38px,5vw,64px)}
+/* Varien on section headings and badges, like the current NACITA store (English only) */
+html:not([dir=rtl]) main h2.h2{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.08;font-size:clamp(30px,3.6vw,46px)}
+html:not([dir=rtl]) .bdg{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:.02em}

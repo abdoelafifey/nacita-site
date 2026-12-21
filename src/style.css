@@ -738,3 +738,4 @@ body.swap main,body.swap .hdr,body.swap .ftr{opacity:0}
 
 /* Varien: logotype font, slogans and catch phrases only, English only (brand guidelines p.45) */
 html:not([dir=rtl]) .hero-h{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;line-height:1.02;font-size:clamp(36px,5.2vw,76px)}
+html:not([dir=rtl]) .stat .num,html:not([dir=rtl]) .net-stats .num{font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0}
