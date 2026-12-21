@@ -789,19 +789,19 @@ reg({
 });
 export const isoDay = (d: Date) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
 /** Day + time as two side-by-side selects. ds: days offered; sl: [key, startHour, EN label, AR label]. */
-export function whenFields(date: string, slot: string, errSlot: string | undefined, ds: Date[], sl: [string, number, string, string][], open = '', cal = '') {
+export function whenFields(date: string, slot: string, errSlot: string | undefined, ds: Date[], sl: [string, number, string, string][], open = '', cal = '', avail?: (day: string, k: string, h: number) => boolean, dayFull?: (day: string) => boolean) {
   const iso = isoDay, loc = isAr() ? 'ar-EG-u-nu-latn' : 'en-GB';
   const today = iso(new Date()), tom = iso(new Date(Date.now() + 864e5)), ok = new Set(ds.map(iso));
   const dlabel = (k: string) => { const d = new Date(k + 'T12:00'); const dm = d.toLocaleDateString(loc, { day: 'numeric', month: 'short' }); return k === today ? `${tr('wh.today', 'Today')} · ${dm}` : k === tom ? `${tr('wh.tom', 'Tomorrow')} · ${dm}` : `${d.toLocaleDateString(loc, { weekday: 'short' })} · ${dm}`; };
-  const late = (h: number) => date === today && h <= new Date().getHours() + 1;
+  const late = (h: number) => date === today && h <= new Date().getHours() + new Date().getMinutes() / 60 + 1;
   const cur = sl.find(([k]) => k === slot);
   const ym = cal || date.slice(0, 7), first = new Date(ym + '-01T12:00'), lastKey = iso(ds[ds.length - 1]);
   const prev = ym > ds[0].getFullYear() + '-' + String(ds[0].getMonth() + 1).padStart(2, '0'), next = ym < lastKey.slice(0, 7);
   const lead = (first.getDay() + 1) % 7, dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
   const wk = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 6 + i).toLocaleDateString(loc, { weekday: 'narrow' }));
-  const cells = Array.from({ length: lead }, () => '<i></i>').join('') + Array.from({ length: dim }, (_, i) => { const k = `${ym}-${String(i + 1).padStart(2, '0')}`; return `<button type="button" class="cd${k === date ? ' on' : ''}${k === today ? ' td' : ''}" data-wday="${k}"${ok.has(k) ? '' : ' disabled'}>${i + 1}</button>`; }).join('');
+  const cells = Array.from({ length: lead }, () => '<i></i>').join('') + Array.from({ length: dim }, (_, i) => { const k = `${ym}-${String(i + 1).padStart(2, '0')}`; return `<button type="button" class="cd${k === date ? ' on' : ''}${k === today ? ' td' : ''}" data-wday="${k}"${ok.has(k) && !(dayFull && dayFull(k)) ? '' : ' disabled'}>${i + 1}</button>`; }).join('');
   const calendar = open === 'day' ? `<div class="ddp cal" role="dialog"><div class="ch"><button type="button" class="cn" data-wcal="${prev ? 'prev' : ''}"${prev ? '' : ' disabled'} aria-label="${tr('wh.prev', 'Previous month')}"><svg class="ic flip"><use href="#i-chevl"></use></svg></button><b>${first.toLocaleDateString(loc, { month: 'long', year: 'numeric' })}</b><button type="button" class="cn" data-wcal="${next ? 'next' : ''}"${next ? '' : ' disabled'} aria-label="${tr('wh.next', 'Next month')}"><svg class="ic flip"><use href="#i-chevr"></use></svg></button></div><div class="cg cw">${wk.map((w) => `<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div></div>` : '';
-  const times = open === 'time' ? `<div class="ddp tl" role="listbox">${sl.map(([k, h, e, r]) => `<button type="button" role="option" class="to${slot === k ? ' on' : ''}" data-wslot="${k}"${late(h) ? ' disabled' : ''} aria-selected="${slot === k}">${isAr() ? r : e}</button>`).join('')}</div>` : '';
+  const times = open === 'time' ? `<div class="ddp tl" role="listbox">${sl.map(([k, h, e, r]) => `<button type="button" role="option" class="to${slot === k ? ' on' : ''}" data-wslot="${k}"${late(h) || (avail && !avail(date, k, h)) ? ' disabled' : ''} aria-selected="${slot === k}">${isAr() ? r : e}</button>`).join('')}</div>` : '';
   const chev = '<svg class="ic chv"><use href="#i-chev"></use></svg>';
   return `<div class="two when2"><div class="fd dd${open === 'day' ? ' open' : ''}"><span>${tr('wh.day', 'Day')}</span><button type="button" class="asel" data-wdd="day" aria-expanded="${open === 'day'}"><svg class="ic"><use href="#i-cal"></use></svg><span class="an">${dlabel(date)}</span>${chev}</button>${calendar}</div>
 <div class="fd dd${errSlot ? ' bad' : ''}${open === 'time' ? ' open' : ''}"><span>${tr('wh.time', 'Time')}</span><button type="button" class="asel${cur ? '' : ' ph'}" data-wdd="time" aria-expanded="${open === 'time'}"><svg class="ic"><use href="#i-clock"></use></svg><span class="an">${cur ? (isAr() ? cur[3] : cur[2]) : tr('wh.pick', 'Select')}</span>${chev}</button>${times}${errSlot ? `<em>${errSlot}</em>` : ''}</div></div>`;

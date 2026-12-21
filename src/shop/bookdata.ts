@@ -24,11 +24,16 @@ export const brTimes: [string, number, string, string][] = [9, 10, 11, 12, 13, 1
   const h12 = h > 12 ? h - 12 : h; const t = `${h12}:${m ? '30' : '00'}`;
   return [`${String(h).padStart(2, '0')}${m ? '30' : '00'}`, h + m / 60, `${t} ${h < 12 ? 'AM' : 'PM'}`, `${t} ${h < 12 ? 'ص' : 'م'}`] as [string, number, string, string];
 }));
-export const mwTimes: [string, number, string, string][] = [['09', 9, '9–11 AM', 'من 9 لـ 11 ص'], ['11', 11, '11 AM–1 PM', 'من 11 ص لـ 1 م'], ['13', 13, '1–3 PM', 'من 1 لـ 3 م'], ['15', 15, '3–5 PM', 'من 3 لـ 5 م'], ['17', 17, '5–7 PM', 'من 5 لـ 7 م']];
+export const mwTimes: [string, number, string, string][] = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((h) => {
+  const a = (x: number) => (x > 12 ? x - 12 : x), m = (x: number) => (x < 12 ? 'AM' : 'PM'), am = (x: number) => (x < 12 ? 'ص' : 'م');
+  const e = m(h) !== m(h + 1) ? `${a(h)} ${m(h)}–${a(h + 1)} ${m(h + 1)}` : `${a(h)}–${a(h + 1)} ${m(h + 1)}`;
+  const r = am(h) !== am(h + 1) ? `من ${a(h)} ${am(h)} لـ ${a(h + 1)} ${am(h + 1)}` : `من ${a(h)} لـ ${a(h + 1)} ${am(h + 1)}`;
+  return [String(h).padStart(2, '0'), h, e, r] as [string, number, string, string];
+});
 export const timesOf = (w: Where) => (w === 'home' ? mwTimes : brTimes);
 export const placeKeyOf = (w: Where) => (w === 'home' ? 'a' + (areaOf()?.k ?? '') : 'b' + (branchIdx() ?? ''));
 export const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-export const days = () => Array.from({ length: 10 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+export const days = () => Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
 /** A slot has passed when it starts within the hour. */
 export const past = (day: string, h: number) => day === isoDay(new Date()) && h <= new Date().getHours() + new Date().getMinutes() / 60 + 1;
 /** A slot is free unless it has passed or the demo marks it taken. */

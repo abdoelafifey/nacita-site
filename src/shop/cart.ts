@@ -2,6 +2,7 @@ import './cart.css';
 import { whenFields, isoDay, $, $$, boot, reg, tr, isAr, esc, reveal, gsap, mycar, orders, user, onLang, setTitle, money, cart, fitting, branchName, openBranch, openCar, say, countTo, lineName, lineSpec, specDir, priceOrFree, areaOf, areaSelect, cardHTML, fits } from './shell';
 import { products, tradeOff, type Product } from './catalog';
 import { carName } from './cars';
+import { days, timesOf, slotFree, dayFullOf, type Where } from './bookdata';
 import { reduce } from './motion';
 
 reg({
@@ -51,16 +52,16 @@ function youCard() {
 }
 type Form = { date: string; slot: string };
 const f: Form = { date: '', slot: '' };
-{ const q = new URLSearchParams(location.search), d = q.get('d'), tt = q.get('t'); if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) { f.date = d; if (tt && /^\d{2}$/.test(tt)) f.slot = tt; } }
-const firstDay = () => isoDay(days()[0]);
+{ const q = new URLSearchParams(location.search), d = q.get('d'), tt = q.get('t'); if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) { f.date = d; if (tt && /^\d{2,4}$/.test(tt)) f.slot = tt; } }
+const firstDay = () => { const w = whereOf(); return isoDay(days().find((d) => !dayFullOf(w, isoDay(d))) ?? days()[0]); };
 let errs: Record<string, string> = {};
 const fit = () => fitting.get().mode;
 /** Mobile Workshop visit fee for the picked area (demo fees until NACITA sends the real ones). */
 const visitFee = () => (fit() === 'home' ? areaOf()?.fee ?? 0 : 0);
 const aName = () => { const a = areaOf(); return a ? (isAr() ? a.ar : a.en) : ''; };
 const fmtD = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString(isAr() ? 'ar-EG-u-nu-latn' : 'en-GB', o);
-const days = () => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + (new Date().getHours() >= 15 ? 1 : 0)); return d; });
-const slots: [string, string, string, string][] = [['09', '11', '9–11 AM', '9–11 ص'], ['11', '13', '11 AM–1 PM', '11 ص–1 م'], ['13', '15', '1–3 PM', '1–3 م'], ['15', '17', '3–5 PM', '3–5 م'], ['17', '19', '5–7 PM', '5–7 م']];
+const slotsOf = (): [string, number, string, string][] => timesOf(fit() === 'home' ? 'home' : 'branch');
+const whereOf = (): Where => (fit() === 'home' ? 'home' : 'branch');
 const thumb = (l: ReturnType<typeof cart.totals>['lines'][number]) => `<span class="th"><span class="tb"><img alt="" src="${l.p.img}"/></span><u>${l.qty}</u></span>`;
 
 type TLine = ReturnType<typeof cart.totals>['lines'][number];
@@ -83,7 +84,8 @@ function fitCard() {
   if (!f.date) f.date = firstDay();
   const m = fit(); const c = mycar.get(); const ds = days(); const hasOld = cart.totals().trade > 0;
   const o = (k: string, ic: string, t: string, s: string) => `<label class="fo${m === k ? ' on' : ''}"><input type="radio" name="fit" value="${k}"${m === k ? ' checked' : ''}/><span class="fi"><svg class="ic"><use href="#${ic}"></use></svg></span><span class="ft"><b>${t}</b><small>${s}</small></span><i></i></label>`;
-  const when = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]), ddOpen, calM);
+  if (f.slot && !slotsOf().some((x) => x[0] === f.slot)) f.slot = '';
+  const when = whenFields(f.date, f.slot, errs.slot, ds, slotsOf(), ddOpen, calM, (d, k, h) => slotFree(whereOf(), d, k, h), (d) => dayFullOf(whereOf(), d));
   const det = m === 'branch'
     ? `<div class="bsel${errs.branch ? ' bad' : ''}"><span class="fl">${tr('ck.where.b', 'Branch')}</span><button type="button" data-pick-branch><svg class="ic"><use href="#i-pin"></use></svg>${branchName() ? esc(branchName()!) : tr('ck.pick', 'Choose branch')}<svg class="ic"><use href="#i-chev"></use></svg></button>${errs.branch ? `<em>${errs.branch}</em>` : ''}</div>${when}`
     : m === 'home'
@@ -150,7 +152,7 @@ document.addEventListener('input', (e) => {
 });
 function doneView() {
   const t = snap!; const m = snapMode; const d = f.date ? fmtD(new Date(f.date), { weekday: 'long', day: 'numeric', month: 'long' }) : '';
-  const sl = slots.find((s) => s[0] === f.slot); const sltxt = sl ? (isAr() ? sl[3] : sl[2]) : '';
+  const sl = timesOf(m === 'home' ? 'home' : 'branch').find((s) => s[0] === f.slot); const sltxt = sl ? (isAr() ? sl[3] : sl[2]) : '';
   const where = m === 'branch' ? branchName() ?? '' : m === 'home' ? aName() : '';
   return `<div class="done"><div class="chk"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg></div><h1 class="h3">${tr('ck.ok', 'Order received')}</h1><p>${m === 'none' ? tr('ck.okp2', 'We will text you when your order ships. Your order number:') : tr('ck.okp', 'Your time is confirmed and we sent the details by SMS and WhatsApp. Your order number:')} <b class="ltr">${orderNo}</b></p>
 ${accBlock()}
@@ -169,7 +171,7 @@ function render(anim = false) {
 let ddOpen = '', calM = '';
 function repaintWhen() {
   const w = $('.when2'); if (!w) return;
-  const ds = days(); w.outerHTML = whenFields(f.date, f.slot, errs.slot, ds, slots.map(([a, , e, r]) => [a, +a, e, r] as [string, number, string, string]), ddOpen, calM);
+  const ds = days(); w.outerHTML = whenFields(f.date, f.slot, errs.slot, ds, slotsOf(), ddOpen, calM, (d, k, h) => slotFree(whereOf(), d, k, h), (d) => dayFullOf(whereOf(), d));
 }
 function validate() {
   errs = {}; const m = fit();
@@ -187,7 +189,7 @@ document.addEventListener('click', (e) => {
   const wd = t.closest<HTMLElement>('[data-wday]'), ws = t.closest<HTMLElement>('[data-wslot]'), dd = t.closest<HTMLElement>('[data-wdd]'), wc = t.closest<HTMLElement>('[data-wcal]');
   if (wc) { if (wc.dataset.wcal) { const [y, m] = (calM || f.date.slice(0, 7)).split('-').map(Number); const d = new Date(y, m - 1 + (wc.dataset.wcal === 'next' ? 1 : -1), 1); calM = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; repaintWhen(); } return; }
   if (dd) { ddOpen = ddOpen === dd.dataset.wdd ? '' : dd.dataset.wdd!; calM = ''; repaintWhen(); return; }
-  if (wd && !(wd as HTMLButtonElement).disabled) { f.date = wd.dataset.wday!; if (f.slot && f.date === isoDay(new Date()) && +f.slot <= new Date().getHours() + 1) f.slot = ''; ddOpen = ''; repaintWhen(); return; }
+  if (wd && !(wd as HTMLButtonElement).disabled) { f.date = wd.dataset.wday!; { const sl = slotsOf().find((x) => x[0] === f.slot); if (sl && !slotFree(whereOf(), f.date, sl[0], sl[1])) f.slot = ''; } ddOpen = ''; repaintWhen(); return; }
   if (ws && !(ws as HTMLButtonElement).disabled) { f.slot = ws.dataset.wslot!; delete errs.slot; ddOpen = ''; repaintWhen(); return; }
   if (ddOpen && !t.closest('.dd')) { ddOpen = ''; repaintWhen(); }
   const q = t.closest<HTMLElement>('.ln2 [data-q]'); if (q) { const id = q.closest<HTMLElement>('.ln2')!.dataset.id!; const cur = cart.get().find((i) => i.id === id)!; cart.setQty(id, cur.qty + +q.dataset.q!); return; }

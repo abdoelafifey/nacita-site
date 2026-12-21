@@ -128,7 +128,7 @@ function whenHTML() {
     const k = isoDay(d); const full = dayFull(k);
     return `<button type="button" class="bk-day${k === f.date ? ' on' : ''}" data-day="${k}"${full ? ' disabled' : ''} aria-pressed="${k === f.date}"><small>${top(k, d)}</small><b>${d.getDate()}</b><small>${full ? tr('bk.full', 'Full') : d.toLocaleDateString(loc(), { month: 'short' })}</small></button>`;
   }).join('');
-  const ts = times().filter(([, h]) => !past(f.date, h));
+  const ts = times();
   const anyFree = ts.some(([k, h]) => free(f.date, k, h));
   const grp = (lbl: string, a: number, b: number) => { const g = ts.filter(([, h]) => h >= a && h < b); return g.length ? `<div class="bk-tg"><p>${lbl}</p><div class="bk-slots${where === 'home' ? ' wide' : ''}">${g.map(([k, h, e, r]) => { const ok = free(f.date, k, h); return `<button type="button" class="bk-slot${f.slot === k ? ' on' : ''}" data-slot="${k}"${ok ? '' : ' disabled'} aria-pressed="${f.slot === k}">${isAr() ? r : e}</button>`; }).join('')}</div></div>` : ''; };
   const grid = anyFree ? grp(tr('bk.morn', 'Morning'), 0, 12) + grp(tr('bk.aft', 'Afternoon'), 12, 17) + grp(tr('bk.eve', 'Evening'), 17, 24) : `<p class="bk-sub">${tr('bk.nofree', 'No free times on this day. Pick another day.')}</p>`;

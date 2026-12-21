@@ -780,3 +780,9 @@ html:not([dir=rtl]) .bdg{font-family:'Varien','Open Sans Variable',sans-serif;fo
 
 /* Varien for page and section titles, like the current NACITA store. English only; Arabic keeps IBM Plex Sans Arabic. */
 html:not([dir=rtl]) :is(main h1,main h2,.h1,.h2,.h3,.xh-h,.xbig,.hero-h,.cs-h){font-family:'Varien','Open Sans Variable',sans-serif;font-weight:400;letter-spacing:0;font-size-adjust:.56;line-height:1.08}
+/* FIT AT toggle: long branch/area names must never push the chevron out of the pill */
+.fit-t button{flex:1 1 auto;min-width:0;padding:6px 8px;gap:5px}
+.fit-t button>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fit-t button .ic{flex:none}
+.fit-t button{padding:6px 7px;gap:4px;font-size:13.5px}
+.fit-t button .ic{font-size:14px!important}
